@@ -58,18 +58,34 @@ namespace Foreshow.Reports.Install
             this.label14 = new System.Windows.Forms.Label();
             this.mgServer = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
-            this.groupBox4 = new System.Windows.Forms.GroupBox();
             this.txtLog = new System.Windows.Forms.RichTextBox();
             this.serialno = new System.Windows.Forms.MaskedTextBox();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.slideshow = new System.Windows.Forms.PictureBox();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.RSUser = new System.Windows.Forms.TextBox();
+            this.label5 = new System.Windows.Forms.Label();
+            this.RSPassword = new System.Windows.Forms.MaskedTextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.authRSWindowsRadio = new System.Windows.Forms.RadioButton();
+            this.authRSWebRadio = new System.Windows.Forms.RadioButton();
+            this.RSServer = new System.Windows.Forms.TextBox();
+            this.label11 = new System.Windows.Forms.Label();
+            this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.DBSetting.SuspendLayout();
             this.authBox.SuspendLayout();
             this.statusStrip1.SuspendLayout();
             this.mgServerGroup.SuspendLayout();
-            this.groupBox4.SuspendLayout();
-            this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.slideshow)).BeginInit();
+            this.tabControl1.SuspendLayout();
+            this.tabPage1.SuspendLayout();
+            this.tabPage2.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            this.groupBox2.SuspendLayout();
+            this.groupBox3.SuspendLayout();
             this.SuspendLayout();
             // 
             // DBSetting
@@ -86,7 +102,7 @@ namespace Foreshow.Reports.Install
             this.DBSetting.Size = new System.Drawing.Size(292, 223);
             this.DBSetting.TabIndex = 50;
             this.DBSetting.TabStop = false;
-            this.DBSetting.Text = "OperationsManagerDW 資訊";
+            this.DBSetting.Text = "ACS DB 資訊";
             // 
             // authBox
             // 
@@ -181,7 +197,7 @@ namespace Foreshow.Reports.Install
             this.DB.Name = "DB";
             this.DB.Size = new System.Drawing.Size(160, 20);
             this.DB.TabIndex = 2;
-            this.DB.Text = "OperationsManagerDW";
+            this.DB.Text = "OperationsManagerAC";
             this.DB.TextChanged += new System.EventHandler(this.DB_TextChanged);
             // 
             // DBServerPort
@@ -207,9 +223,9 @@ namespace Foreshow.Reports.Install
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(9, 80);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(74, 13);
+            this.label3.Size = new System.Drawing.Size(76, 13);
             this.label3.TabIndex = 0;
-            this.label3.Text = "DW資料庫：";
+            this.label3.Text = "ACS資料庫：";
             // 
             // label2
             // 
@@ -231,7 +247,7 @@ namespace Foreshow.Reports.Install
             // 
             // Exit
             // 
-            this.Exit.Location = new System.Drawing.Point(12, 437);
+            this.Exit.Location = new System.Drawing.Point(12, 459);
             this.Exit.Name = "Exit";
             this.Exit.Size = new System.Drawing.Size(292, 25);
             this.Exit.TabIndex = 12;
@@ -241,7 +257,7 @@ namespace Foreshow.Reports.Install
             // 
             // InstallReport
             // 
-            this.InstallReport.Location = new System.Drawing.Point(16, 405);
+            this.InstallReport.Location = new System.Drawing.Point(16, 427);
             this.InstallReport.Name = "InstallReport";
             this.InstallReport.Size = new System.Drawing.Size(113, 25);
             this.InstallReport.TabIndex = 10;
@@ -251,7 +267,7 @@ namespace Foreshow.Reports.Install
             // 
             // UninstallReport
             // 
-            this.UninstallReport.Location = new System.Drawing.Point(171, 405);
+            this.UninstallReport.Location = new System.Drawing.Point(171, 427);
             this.UninstallReport.Name = "UninstallReport";
             this.UninstallReport.Size = new System.Drawing.Size(113, 25);
             this.UninstallReport.TabIndex = 11;
@@ -263,7 +279,7 @@ namespace Foreshow.Reports.Install
             // 
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusmsg});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 473);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 500);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Size = new System.Drawing.Size(695, 22);
             this.statusStrip1.TabIndex = 9;
@@ -293,24 +309,24 @@ namespace Foreshow.Reports.Install
             // 
             // mgDomain
             // 
-            this.mgDomain.Location = new System.Drawing.Point(119, 44);
+            this.mgDomain.Location = new System.Drawing.Point(95, 44);
             this.mgDomain.Name = "mgDomain";
-            this.mgDomain.Size = new System.Drawing.Size(160, 20);
+            this.mgDomain.Size = new System.Drawing.Size(184, 20);
             this.mgDomain.TabIndex = 15;
             // 
             // mgUsername
             // 
-            this.mgUsername.Location = new System.Drawing.Point(119, 70);
+            this.mgUsername.Location = new System.Drawing.Point(95, 70);
             this.mgUsername.Name = "mgUsername";
-            this.mgUsername.Size = new System.Drawing.Size(160, 20);
+            this.mgUsername.Size = new System.Drawing.Size(184, 20);
             this.mgUsername.TabIndex = 16;
             // 
             // mgUserPassword
             // 
-            this.mgUserPassword.Location = new System.Drawing.Point(119, 95);
+            this.mgUserPassword.Location = new System.Drawing.Point(95, 95);
             this.mgUserPassword.Name = "mgUserPassword";
             this.mgUserPassword.PasswordChar = '*';
-            this.mgUserPassword.Size = new System.Drawing.Size(160, 20);
+            this.mgUserPassword.Size = new System.Drawing.Size(184, 20);
             this.mgUserPassword.TabIndex = 17;
             // 
             // label13
@@ -345,9 +361,9 @@ namespace Foreshow.Reports.Install
             // 
             // mgServer
             // 
-            this.mgServer.Location = new System.Drawing.Point(120, 16);
+            this.mgServer.Location = new System.Drawing.Point(95, 16);
             this.mgServer.Name = "mgServer";
-            this.mgServer.Size = new System.Drawing.Size(160, 20);
+            this.mgServer.Size = new System.Drawing.Size(185, 20);
             this.mgServer.TabIndex = 6;
             this.mgServer.Text = "localhost";
             this.mgServer.TextChanged += new System.EventHandler(this.mgServer_TextChanged);
@@ -361,24 +377,14 @@ namespace Foreshow.Reports.Install
             this.label7.TabIndex = 3;
             this.label7.Text = "SCOM Server：";
             // 
-            // groupBox4
-            // 
-            this.groupBox4.Controls.Add(this.txtLog);
-            this.groupBox4.Location = new System.Drawing.Point(311, 243);
-            this.groupBox4.Name = "groupBox4";
-            this.groupBox4.Size = new System.Drawing.Size(372, 219);
-            this.groupBox4.TabIndex = 70;
-            this.groupBox4.TabStop = false;
-            this.groupBox4.Text = "Log";
-            // 
             // txtLog
             // 
             this.txtLog.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.txtLog.ForeColor = System.Drawing.SystemColors.InactiveCaptionText;
-            this.txtLog.Location = new System.Drawing.Point(6, 20);
+            this.txtLog.Location = new System.Drawing.Point(2, 2);
             this.txtLog.Name = "txtLog";
             this.txtLog.ReadOnly = true;
-            this.txtLog.Size = new System.Drawing.Size(360, 193);
+            this.txtLog.Size = new System.Drawing.Size(371, 250);
             this.txtLog.TabIndex = 20;
             this.txtLog.Text = "";
             this.txtLog.WordWrap = false;
@@ -386,43 +392,178 @@ namespace Foreshow.Reports.Install
             // 
             // serialno
             // 
-            this.serialno.Location = new System.Drawing.Point(12, 373);
+            this.serialno.Location = new System.Drawing.Point(2, 19);
             this.serialno.Mask = "AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA";
             this.serialno.Name = "serialno";
-            this.serialno.Size = new System.Drawing.Size(292, 20);
+            this.serialno.Size = new System.Drawing.Size(278, 20);
             this.serialno.TabIndex = 7;
             this.serialno.Click += new System.EventHandler(this.serialno_Click);
             this.serialno.TextChanged += new System.EventHandler(this.serialno_TextChanged);
             // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.slideshow);
-            this.groupBox1.Location = new System.Drawing.Point(311, 14);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(372, 223);
-            this.groupBox1.TabIndex = 71;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "Sample";
-            // 
             // slideshow
             // 
-            this.slideshow.Location = new System.Drawing.Point(6, 15);
+            this.slideshow.Location = new System.Drawing.Point(1, 3);
             this.slideshow.Name = "slideshow";
-            this.slideshow.Size = new System.Drawing.Size(360, 199);
+            this.slideshow.Size = new System.Drawing.Size(369, 254);
             this.slideshow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.slideshow.TabIndex = 0;
             this.slideshow.TabStop = false;
             this.slideshow.Click += new System.EventHandler(this.slideshow_Click);
             // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.tabPage1);
+            this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Location = new System.Drawing.Point(312, 183);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(381, 281);
+            this.tabControl1.TabIndex = 72;
+            // 
+            // tabPage1
+            // 
+            this.tabPage1.Controls.Add(this.slideshow);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(373, 255);
+            this.tabPage1.TabIndex = 0;
+            this.tabPage1.Text = "Report Sample";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // tabPage2
+            // 
+            this.tabPage2.Controls.Add(this.txtLog);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Name = "tabPage2";
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(373, 255);
+            this.tabPage2.TabIndex = 1;
+            this.tabPage2.Text = "Installation Log";
+            this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // groupBox1
+            // 
+            this.groupBox1.Controls.Add(this.groupBox2);
+            this.groupBox1.Controls.Add(this.RSServer);
+            this.groupBox1.Controls.Add(this.label11);
+            this.groupBox1.Location = new System.Drawing.Point(312, 14);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(371, 159);
+            this.groupBox1.TabIndex = 72;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Reporting Service 資訊";
+            // 
+            // groupBox2
+            // 
+            this.groupBox2.Controls.Add(this.RSUser);
+            this.groupBox2.Controls.Add(this.label5);
+            this.groupBox2.Controls.Add(this.RSPassword);
+            this.groupBox2.Controls.Add(this.label8);
+            this.groupBox2.Controls.Add(this.authRSWindowsRadio);
+            this.groupBox2.Controls.Add(this.authRSWebRadio);
+            this.groupBox2.Location = new System.Drawing.Point(10, 47);
+            this.groupBox2.Name = "groupBox2";
+            this.groupBox2.Size = new System.Drawing.Size(355, 99);
+            this.groupBox2.TabIndex = 71;
+            this.groupBox2.TabStop = false;
+            this.groupBox2.Text = "驗證方式";
+            // 
+            // RSUser
+            // 
+            this.RSUser.Enabled = false;
+            this.RSUser.Location = new System.Drawing.Point(86, 36);
+            this.RSUser.Name = "RSUser";
+            this.RSUser.Size = new System.Drawing.Size(227, 20);
+            this.RSUser.TabIndex = 10;
+            // 
+            // label5
+            // 
+            this.label5.AutoSize = true;
+            this.label5.Enabled = false;
+            this.label5.Location = new System.Drawing.Point(43, 69);
+            this.label5.Name = "label5";
+            this.label5.Size = new System.Drawing.Size(43, 13);
+            this.label5.TabIndex = 8;
+            this.label5.Text = "密碼：";
+            // 
+            // RSPassword
+            // 
+            this.RSPassword.Enabled = false;
+            this.RSPassword.Location = new System.Drawing.Point(86, 66);
+            this.RSPassword.Name = "RSPassword";
+            this.RSPassword.PasswordChar = '*';
+            this.RSPassword.Size = new System.Drawing.Size(227, 20);
+            this.RSPassword.TabIndex = 11;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Enabled = false;
+            this.label8.Location = new System.Drawing.Point(7, 39);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(79, 13);
+            this.label8.TabIndex = 7;
+            this.label8.Text = "使用者名稱：";
+            // 
+            // authRSWindowsRadio
+            // 
+            this.authRSWindowsRadio.AutoSize = true;
+            this.authRSWindowsRadio.Checked = true;
+            this.authRSWindowsRadio.Location = new System.Drawing.Point(88, 17);
+            this.authRSWindowsRadio.Name = "authRSWindowsRadio";
+            this.authRSWindowsRadio.Size = new System.Drawing.Size(94, 17);
+            this.authRSWindowsRadio.TabIndex = 6;
+            this.authRSWindowsRadio.TabStop = true;
+            this.authRSWindowsRadio.Text = "Windows Auth";
+            this.authRSWindowsRadio.UseVisualStyleBackColor = true;
+            // 
+            // authRSWebRadio
+            // 
+            this.authRSWebRadio.AutoSize = true;
+            this.authRSWebRadio.Location = new System.Drawing.Point(214, 17);
+            this.authRSWebRadio.Name = "authRSWebRadio";
+            this.authRSWebRadio.Size = new System.Drawing.Size(99, 17);
+            this.authRSWebRadio.TabIndex = 6;
+            this.authRSWebRadio.Text = "Web Form Auth";
+            this.authRSWebRadio.UseVisualStyleBackColor = true;
+            // 
+            // RSServer
+            // 
+            this.RSServer.Location = new System.Drawing.Point(86, 21);
+            this.RSServer.Name = "RSServer";
+            this.RSServer.Size = new System.Drawing.Size(237, 20);
+            this.RSServer.TabIndex = 0;
+            this.RSServer.Text = "localhost";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Location = new System.Drawing.Point(7, 24);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(79, 13);
+            this.label11.TabIndex = 0;
+            this.label11.Text = "伺服器名稱：";
+            // 
+            // groupBox3
+            // 
+            this.groupBox3.Controls.Add(this.serialno);
+            this.groupBox3.Location = new System.Drawing.Point(12, 373);
+            this.groupBox3.Name = "groupBox3";
+            this.groupBox3.Size = new System.Drawing.Size(292, 48);
+            this.groupBox3.TabIndex = 73;
+            this.groupBox3.TabStop = false;
+            this.groupBox3.Text = "安裝序號";
+            // 
             // ScomInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(695, 495);
+            this.ClientSize = new System.Drawing.Size(695, 522);
+            this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.serialno);
+            this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.DBSetting);
-            this.Controls.Add(this.groupBox4);
             this.Controls.Add(this.mgServerGroup);
             this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.InstallReport);
@@ -430,7 +571,7 @@ namespace Foreshow.Reports.Install
             this.Controls.Add(this.Exit);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ScomInfo";
-            this.Text = "安裝Windows 系統資源使用客制化報表";
+            this.Text = "安裝 ACS 稽核報表";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.DBSetting.ResumeLayout(false);
@@ -441,9 +582,16 @@ namespace Foreshow.Reports.Install
             this.statusStrip1.PerformLayout();
             this.mgServerGroup.ResumeLayout(false);
             this.mgServerGroup.PerformLayout();
-            this.groupBox4.ResumeLayout(false);
-            this.groupBox1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.slideshow)).EndInit();
+            this.tabControl1.ResumeLayout(false);
+            this.tabPage1.ResumeLayout(false);
+            this.tabPage2.ResumeLayout(false);
+            this.groupBox1.ResumeLayout(false);
+            this.groupBox1.PerformLayout();
+            this.groupBox2.ResumeLayout(false);
+            this.groupBox2.PerformLayout();
+            this.groupBox3.ResumeLayout(false);
+            this.groupBox3.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -466,7 +614,6 @@ namespace Foreshow.Reports.Install
         private System.Windows.Forms.GroupBox mgServerGroup;
         private System.Windows.Forms.TextBox mgServer;
         private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.GroupBox groupBox4;
         private System.Windows.Forms.RichTextBox txtLog;
         private System.Windows.Forms.MaskedTextBox serialno;
         private System.Windows.Forms.Label label13;
@@ -483,8 +630,21 @@ namespace Foreshow.Reports.Install
         private System.Windows.Forms.Label DBUserlabel;
         private System.Windows.Forms.RadioButton authWindowsRadio;
         private System.Windows.Forms.RadioButton authSQLRadio;
-        private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.PictureBox slideshow;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.GroupBox groupBox2;
+        private System.Windows.Forms.TextBox RSUser;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.MaskedTextBox RSPassword;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.RadioButton authRSWindowsRadio;
+        private System.Windows.Forms.RadioButton authRSWebRadio;
+        private System.Windows.Forms.TextBox RSServer;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.GroupBox groupBox3;
     }
 }
 

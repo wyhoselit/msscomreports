@@ -10,9 +10,8 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Foreshow.Reports.Install</RootNamespace>
     <AssemblyName>ACSInstall</AssemblyName>
-    <SignAssembly>false</SignAssembly>
-    <AssemblyOriginatorKeyFile>
-    </AssemblyOriginatorKeyFile>
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>starfssign.pfx</AssemblyOriginatorKeyFile>
     <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
     <FileUpgradeFlags>
     </FileUpgradeFlags>
@@ -59,10 +58,10 @@
     <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestCertificateThumbprint>EE3AC145B1C3750EBA3131D8535B02E5C6E1DD1A</ManifestCertificateThumbprint>
+    <ManifestCertificateThumbprint>AF5A8C46F6AA05F87B5E7F59B7E7C5F0A2810DB2</ManifestCertificateThumbprint>
   </PropertyGroup>
   <PropertyGroup>
-    <ManifestKeyFile>ACS.Install_TemporaryKey.pfx</ManifestKeyFile>
+    <ManifestKeyFile>starfssign.pfx</ManifestKeyFile>
   </PropertyGroup>
   <PropertyGroup>
     <GenerateManifests>true</GenerateManifests>
@@ -109,18 +108,17 @@
       <SubType>Designer</SubType>
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
-    <None Include="ACS.Install_TemporaryKey.pfx" />
     <None Include="app.config" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <EmbeddedResource Include="Resources\Foreshow.Reports.System.Resource.Usage.mp" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <None Include="starfssign.pfx" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
@@ -141,25 +139,32 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
-    <None Include="Resources\FS_SRU_YearlyReport.sql" />
-    <None Include="Resources\FS_SRU_WeeklyReport.sql" />
-    <None Include="Resources\FS_SRU_MonthlyReport.sql" />
-    <None Include="Resources\FS_SRU_DiskReport.sql" />
-    <None Include="Resources\FS_SRU_DailyReport.sql" />
-    <None Include="Resources\FS_SRU_AnalysisReport.sql" />
+    <None Include="Resources\Audit.smdl" />
+    <None Include="Resources\Audit5.smdl" />
+    <None Include="Resources\FS_ACS_LoginFail.Trial.sql" />
+    <None Include="Resources\FS_ACS_LoginFail.sql" />
+    <None Include="Resources\FS_ACS_Login.Trail.sql" />
+    <None Include="Resources\FS_ACS_Login.sql" />
+    <None Include="Resources\FS_ACS_EVENTDESCRIPTION.sql" />
+    <None Include="Resources\FS_ACS_Domain_Tracking.Trial.sql" />
+    <None Include="Resources\FS_ACS_Domain_Tracking.sql" />
+    <None Include="Resources\FS_ACS_Domain_LoginLogout.Trial.sql" />
+    <None Include="Resources\FS_ACS_Domain_LoginLogout.sql" />
+    <None Include="Resources\FS_ACS_Domain_LoginFail.Trial.sql" />
+    <None Include="Resources\FS_ACS_Domain_LoginFail.sql" />
+    <None Include="Resources\FS_ACS_Domain_Authorization_Changed.Trial.sql" />
+    <None Include="Resources\FS_ACS_Domain_Authorization_Changed.sql" />
+    <None Include="Resources\FS_ACS_Domain_Access_Fail.Trial.sql" />
+    <None Include="Resources\FS_ACS_Domain_Access_Fail.sql" />
+    <None Include="Resources\FS_ACS_ParseText2Table.sql" />
+    <None Include="Resources\FS_ACS_DelimitedSplit8K.sql" />
+    <EmbeddedResource Include="Resources\Foreshow.Reports.ACS.mp" />
     <None Include="Resources\img\主機及伺服器資源統計表.png" />
     <None Include="Resources\img\主機及伺服器資源使用週報表.png" />
     <None Include="Resources\img\主機及伺服器資源使用月報表.png" />
     <None Include="Resources\img\主機及伺服器資源使用日報表.png" />
     <None Include="Resources\img\主機及伺服器資源使用年報表.png" />
     <None Include="Resources\img\伺服器磁碟空間使用資源統計表.png" />
-    <None Include="Resources\FS_SRU_PerfHourly.Trial.sql" />
-    <None Include="Resources\FS_SRU_PerfDaily.Trail.sql" />
-    <None Include="Resources\FS_SRU_PerfHourly.sql" />
-    <None Include="Resources\FS_SRU_PerfDaily.sql" />
-    <None Include="Resources\FS_SRU_GetLDInfo.sql" />
-    <None Include="Resources\FS_SRU_GetGroupList.sql" />
-    <None Include="Resources\FS_SRU_ParseText2Table.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj">

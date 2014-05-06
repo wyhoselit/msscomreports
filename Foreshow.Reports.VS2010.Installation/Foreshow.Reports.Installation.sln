@@ -7,7 +7,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FSSCOMReportKeyGen", "Sourc
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Foreshow.Reports.Helper", "Source\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj", "{4D278C27-FFAC-44FF-A891-1FD345F4C88C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ACS.Install", "Source\Foreshow.Reports.ACS.Install\ACS.Install.csproj", "{AE69EBD0-7C08-451F-8B16-DCF0C3CB51D5}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ACS.Install.Faceout", "Source\Foreshow.Reports.ACS.Install\ACS.Install.Faceout.csproj", "{AE69EBD0-7C08-451F-8B16-DCF0C3CB51D5}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "System.Event", "Source\System.Event\System.Event.csproj", "{A1A69ED1-4C95-48A1-A933-29FB21C859EF}"
 EndProject
@@ -20,6 +20,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Unix.Resource.Usage", "Source\Unix.Resource.Usage\Unix.Resource.Usage.csproj", "{A481121D-743E-4FFA-8A10-667E0BEDC908}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "System.Performance.TrendComparation", "Source\System.Performance.TrendComparation\System.Performance.TrendComparation.csproj", "{0504DCEB-FC6A-4C7B-AB9F-B5E779ED1A47}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ACS.Install", "Source\ACS.Install\ACS.Install.csproj", "{D6F91234-2688-4828-9C48-1B69FC517828}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -217,15 +219,35 @@ Global
 		{0504DCEB-FC6A-4C7B-AB9F-B5E779ED1A47}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
 		{0504DCEB-FC6A-4C7B-AB9F-B5E779ED1A47}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{0504DCEB-FC6A-4C7B-AB9F-B5E779ED1A47}.Release|x86.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.DebugLocal|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.DebugLocal|Mixed Platforms.Build.0 = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.DebugLocal|x86.ActiveCfg = Debug|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Production|Any CPU.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Production|Any CPU.Build.0 = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Production|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Production|Mixed Platforms.Build.0 = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Production|x86.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{D6F91234-2688-4828-9C48-1B69FC517828}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		BuildVersion_UseGlobalSettings = True
-		BuildVersion_StartDate = 2011/11/23
-		BuildVersion_BuildVersioningStyle = None.None.None.None
-		BuildVersion_UpdateFileVersion = True
 		BuildVersion_UpdateAssemblyVersion = True
+		BuildVersion_UpdateFileVersion = True
+		BuildVersion_BuildVersioningStyle = None.None.None.None
+		BuildVersion_StartDate = 2011/11/23
+		BuildVersion_UseGlobalSettings = True
 	EndGlobalSection
 EndGlobal

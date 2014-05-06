@@ -32,6 +32,12 @@
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+  </PropertyGroup>
+  <PropertyGroup>
+    <AssemblyOriginatorKeyFile>starfssign.pfx</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="Microsoft.EnterpriseManagement.Core">
       <HintPath>..\References\Microsoft.EnterpriseManagement.Core.dll</HintPath>
@@ -92,6 +98,8 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
+    <None Include="starfs.pfx" />
+    <None Include="starfssign.pfx" />
     <None Include="Web References\ReportingService\ActiveState1.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>

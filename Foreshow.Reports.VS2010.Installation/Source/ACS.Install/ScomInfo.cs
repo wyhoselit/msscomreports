@@ -7,10 +7,12 @@ using System.Globalization;
 using System.Linq;
 using System.Net;
 using System.Reflection;
+using System.Resources;
 using System.Threading;
 using System.Windows.Forms;
 using Foreshow.Reports.Helper;
 using Foreshow.Reports.Helper.Model;
+using Foreshow.Reports.Helper.ReportingService;
 using Foreshow.Reports.Install.Properties;
 using Microsoft.Win32;
 
@@ -20,29 +22,31 @@ namespace Foreshow.Reports.Install
     {
         #region [Private Variables]
 
+        private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
         private static readonly string LogName = Process.GetCurrentProcess().ProcessName;
         private readonly LogString _myLogger = LogString.GetLogString(LogName);
-        private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
 
         /// <summary>
         ///     Variable to hold the ConnectionString for each report.
         /// </summary>
-        ///
-        private Dictionary<RadioButton, LoginType> radioButtonToLoginType;
+        private readonly Dictionary<RadioButton, LoginType> radioButtonToLoginType;
+
+        private readonly List<String> samples = new List<string>();
+        private int _currentSample;
 
         private LoginType _dbLoginType = LoginType.WindowsUser;
 
         private OperationStatus _installationStatus;
+        private LoginType _rsLoginType = LoginType.WindowsUser;
+        private volatile bool _stopThread;
         private OperationStatus _trialVersion;
 
         private OperationStatus _unstallationStatus;
 
         //http://stackoverflow.com/questions/1481569/how-to-start-thread-if-button-pressed-and-stop-it-if-pressed-again
-        private volatile bool _stopThread = false;
-        private int _currentSample = 0;
 
         private Thread _workThread;
-        private List<String> samples = new List<string>();
+        private Dictionary<RadioButton, LoginType> rsradioButtonToLoginType;
 
         #endregion [Private Variables]
 
@@ -58,7 +62,11 @@ namespace Foreshow.Reports.Install
                     {authWindowsRadio, LoginType.WindowsUser},
                     {authSQLRadio, LoginType.SqlLogin}
                 };
-
+            rsradioButtonToLoginType = new Dictionary<RadioButton, LoginType>
+                {
+                    {authRSWindowsRadio, LoginType.WindowsUser},
+                    {authRSWebRadio, LoginType.WebForm}
+                };
             _myLogger.ReverseOrder = false; // Append new items
             _myLogger.Timestamp = false; // No timestamp
 
@@ -67,9 +75,9 @@ namespace Foreshow.Reports.Install
 
             // Add update callback delegate
             _myLogger.OnLogUpdate += LogUpdate;
-            
-
         }
+
+        #region Sildeshow
 
         private void RunSlideshow()
         {
@@ -81,7 +89,6 @@ namespace Foreshow.Reports.Install
             {
                 StopSlide();
             }
-
         }
 
         private void StartSlide()
@@ -89,10 +96,9 @@ namespace Foreshow.Reports.Install
             if (_workThread == null)
             {
                 _stopThread = false;
-                _workThread = new Thread(new ThreadStart(ShowSample));
-                _workThread.Start();            
+                _workThread = new Thread(ShowSample);
+                _workThread.Start();
             }
-
         }
 
         private void StopSlide()
@@ -103,62 +109,59 @@ namespace Foreshow.Reports.Install
                 _workThread.Join(); // This makes the code here pause until the Thread exits.
                 _workThread = null;
             }
-
         }
 
         private void GetSample()
         {
             //http://stackoverflow.com/questions/13592150/load-image-from-resources
 
-            var list = Properties.Resources.ResourceManager.GetResourceSet(CultureInfo.CurrentUICulture, true, true);
-            
-            foreach (System.Collections.DictionaryEntry img in list)
+            ResourceSet list = Resources.ResourceManager.GetResourceSet(CultureInfo.CurrentUICulture, true, true);
+
+            foreach (DictionaryEntry img in list)
             {
                 //System.Diagnostics.Debug.WriteLine(img.Value.GetType());
                 //http://stackoverflow.com/questions/983030/type-checking-typeof-gettype-or-is
 
-                if (img.Value is System.Drawing.Bitmap)
+                if (img.Value is Bitmap)
                 {
                     samples.Add(img.Key.ToString());
                 }
                 //use img.Value to get the bitmap
             }
         }
-  
+
         private void ShowSample()
         {
             while (!_stopThread)
             {
-
-
                 string nextimg = samples.ToArray()[_currentSample];
                 Debug.Print(nextimg);
-                object image = Properties.Resources.ResourceManager.GetObject(nextimg);
+                object image = Resources.ResourceManager.GetObject(nextimg);
                 if (image is Image)
                 {
                     slideshow.Image = image as Image;
-                    Thread.Sleep(2000); 
+                    Thread.Sleep(2000);
                 }
                 _currentSample++;
                 if (samples.ToArray().Length == _currentSample) _currentSample = 0;
-
             }
             //http://www.codeproject.com/Articles/21097/PictureBox-Zoom
             //http://stackoverflow.com/questions/10915958/how-to-zoom-inout-an-image-in-c-sharp
             //Size newSize = new Size((int)(originalBitmap.Width * zoomFactor), (int)(originalBitmap.Height * zoomFactor));
             //Bitmap bmp = new Bitmap(originalBitmap, newSize);
-
         }
+
+        #endregion
 
         private void LogUpdate()
         {
             Invoke(new UpdateDelegate(
                        delegate
-                       {
-                           txtLog.Text = _myLogger.Log;
-                           txtLog.SelectionStart = txtLog.TextLength;
-                           txtLog.ScrollToCaret();
-                       })
+                           {
+                               txtLog.Text = _myLogger.Log;
+                               txtLog.SelectionStart = txtLog.TextLength;
+                               txtLog.ScrollToCaret();
+                           })
                 );
         }
 
@@ -172,21 +175,21 @@ namespace Foreshow.Reports.Install
             FillDefaultValue();
             GetSample();
             RunSlideshow();
-
         }
 
         private void InstallReport_Click(object sender, EventArgs e)
         {
             ProcessRunning();
 
-            var header = "安裝 Foreshow 客制報表？";
+            string header = "安裝 Foreshow 客制報表？";
             string message = "DB:\t\t\t" + DBServer.Text;
+            message += "\nReporting Service:\t" + RSServer.Text;
             message += "\nManagement Group:\t" + mgServer.Text;
             message += "\nSerial no: \t" + serialno.Text;
 
             if (ComfrimFormError(header, message)) return;
 
-            CheckLicence(GetManagementServer(), "Foreshow.Reports.System.Resource.Usage.mp");
+            CheckLicence(GetManagementServer(), "Foreshow.Reports.ACS.mp");
             if (!_installationStatus.Status)
             {
                 return;
@@ -205,6 +208,18 @@ namespace Foreshow.Reports.Install
                 }
 
                 #endregion InstallDB
+
+                #region Install RS Resource
+
+                InstallRSResource();
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    Uninstall();
+                    return;
+                }
+
+                #endregion
 
                 IMPHelper mpHelper = new MpHelper(GetManagementServer());
                 _installationStatus = mpHelper.ImportAssemblyMP(Assembly.GetExecutingAssembly());
@@ -226,72 +241,6 @@ namespace Foreshow.Reports.Install
             ProcessCompleted();
         }
 
-        #region UserInputAction
-
-        private void switchLoginType()
-        {
-            Debug.WriteLine("From Dictionary: " + _dbLoginType.ToString());
-
-            if (_dbLoginType == LoginType.SqlLogin)
-            {
-                DBUserlabel.Enabled = true;
-                DBPasswordLabel.Enabled = true;
-                DBPassword.Enabled = true;
-                DBUser.Enabled = true;
-                DBUser.Select();
-            }
-            else
-            {
-                DBUserlabel.Enabled = false;
-                DBPasswordLabel.Enabled = false;
-                DBPassword.Enabled = false;
-                DBUser.Enabled = false;
-            }
-        }
-
-        private void authButtons_CheckedChanged(object sender, EventArgs e)
-        {
-            var radioButton = sender as RadioButton;
-            if (radioButton.IsNull()) return; //Not a radio button
-            if (!radioButton.Checked) return; //Radio button isn't checked
-
-            _dbLoginType = GetLoginTypeUsingDictionary(radioButton);
-            switchLoginType();
-        }
-
-        private LoginType SelectedLoginType
-        {
-            //http://stackoverflow.com/questions/9283142/return-enum-value-based-on-selection
-
-            get
-            {
-                RadioButton selectedRadioButton =
-                    authBox.Controls
-                           .OfType<RadioButton>().SingleOrDefault(radioButton => radioButton.Checked);
-                return GetLoginTypeUsingDictionary(selectedRadioButton);
-            }
-        }
-
-        private LoginType GetLoginTypeUsingDictionary(RadioButton selectedRadioButton)
-        {
-            if (selectedRadioButton.IsNull()) return LoginType.WindowsUser;
-
-            LoginType loginTypeFromDictionary;
-            return
-                radioButtonToLoginType.TryGetValue(selectedRadioButton, out loginTypeFromDictionary)
-                    ? loginTypeFromDictionary
-                    : LoginType.WindowsUser;
-        }
-
-        private void Exit_Click(object sender, EventArgs e)
-        {
-            StopSlide();
-
-            Application.Exit();
-        }
-
-        #endregion UserInputAction
-
         private void Form1_FormClosing(object sender, FormClosingEventArgs e)
         {
             StopSlide();
@@ -300,6 +249,43 @@ namespace Foreshow.Reports.Install
             _myLogger.OnLogUpdate -= LogUpdate;
             // Save all logs.
             LogString.PersistAll();
+        }
+
+        private void serialno_TextChanged(object sender, EventArgs e)
+        {
+            if (!serialno.Text.Equals("    -    -    -    -    -    -    -"))
+            {
+                InstallReport.Text = serialno.Text.Equals(Trialsn) ? "安裝測試版本" : "安裝報表";
+            }
+            else
+            {
+                InstallReport.Text = "收集相關資訊及序號";
+            }
+        }
+
+        private void txtLog_Click(object sender, EventArgs e)
+        {
+            copyTxtLog();
+        }
+
+        private void copyTxtLog()
+        {
+            if (txtLog.Text.Length > 0)
+            {
+                txtLog.SelectAll();
+                Clipboard.SetText(txtLog.Text);
+                MessageBox.Show("已經將訊息複製到剪貼簿.");
+            }
+        }
+
+        private void serialno_Click(object sender, EventArgs e)
+        {
+            serialno.Text = "";
+        }
+
+        private void slideshow_Click(object sender, EventArgs e)
+        {
+            RunSlideshow();
         }
 
         #region [Uninstall]
@@ -417,11 +403,11 @@ namespace Foreshow.Reports.Install
 
         private DBSetting GetDBsetting()
         {
-            var dbSetting = new DBSetting()
-            {
-                DataSource = DBServer.Text + ((DBServerPort.Text.IsEmpty()) ? "" : "," + DBServerPort.Text),
-                Database = DB.Text
-            };
+            var dbSetting = new DBSetting
+                {
+                    DataSource = DBServer.Text + ((DBServerPort.Text.IsEmpty()) ? "" : "," + DBServerPort.Text),
+                    Database = DB.Text
+                };
 
             if (_dbLoginType == LoginType.SqlLogin)
             {
@@ -442,28 +428,54 @@ namespace Foreshow.Reports.Install
             return dbSetting;
         }
 
+        private ReportingServiceSetting GetRSsetting()
+        {
+            var rsSetting = new ReportingServiceSetting
+                {
+                    ServerPort = RSServer.Text
+                };
+
+            if (_rsLoginType == LoginType.WebForm)
+            {
+                rsSetting.Auth = LoginType.WebForm;
+                rsSetting.UserName = RSUser.Text;
+                rsSetting.Password = RSPassword.Text;
+                if (rsSetting.UserName.IsEmpty() || rsSetting.Password.IsEmpty())
+                {
+                    //must have value
+                    _installationStatus.Status = false;
+                    _installationStatus.Message += "\nWeb Form 認證方式必須要填入 Web Form 使用者名稱及密碼";
+                }
+            }
+            else
+            {
+                rsSetting.Auth = LoginType.WindowsUser;
+            }
+            return rsSetting;
+        }
+
         private static List<string> GetSPNames()
         {
             var spName = new List<string>();
-            spName.Add("FS_SRU_GetGroupList");
-            spName.Add("FS_SRU_PerfDaily");
-            spName.Add("FS_SRU_PerfHourly");
 
-            spName.Add("FS_SRU_MonthlyReport");
-            spName.Add("FS_SRU_WeeklyReport");
-            spName.Add("FS_SRU_YearlyReport");
-            spName.Add("FS_SRU_DailyReport");
-            spName.Add("FS_SRU_AnalysisReport");
+            spName.Add("FS_ACS_Domain_Access_Fail");
+            spName.Add("FS_ACS_Domain_Authorization_Changed");
+            spName.Add("FS_ACS_Domain_LoginFail");
+            spName.Add("FS_ACS_Domain_LoginLogout");
+            spName.Add("FS_ACS_Domain_Tracking");
+            spName.Add("FS_ACS_Login");
+            spName.Add("FS_ACS_LoginFail");
 
-            spName.Add("FS_SRU_GetLDInfo");
-            spName.Add("FS_SRU_DiskReport");
+
             return spName;
         }
 
         private static List<string> GetFunctionNames()
         {
             var functionName = new List<string>();
-            functionName.Add("FS_SRU_ParseText2Table");
+            functionName.Add("FS_ACS_DelimitedSplit8K");
+            functionName.Add("FS_ACS_EVENTDESCRIPTION");
+            functionName.Add("FS_ACS_ParseText2Table");
             return functionName;
         }
 
@@ -484,8 +496,9 @@ namespace Foreshow.Reports.Install
             if (_installationStatus.IsNotNull())
             {
                 if (_installationStatus.Status)
-                    MessageBox.Show("已完成 安裝....\n {0}".FormatString(_installationStatus.Message), "Installed", MessageBoxButtons.OK,
-                                   MessageBoxIcon.Information);
+                    MessageBox.Show("已完成 安裝....\n {0}".FormatString(_installationStatus.Message), "Installed",
+                                    MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
                 else
                 {
                     if (serialno.Text.Equals("    -    -    -    -    -    -    -"))
@@ -498,7 +511,8 @@ namespace Foreshow.Reports.Install
 
             if (_unstallationStatus.IsNotNull())
                 if (_unstallationStatus.Status)
-                    MessageBox.Show("已完成 解除安裝...\n {0}".FormatString(_unstallationStatus.Message), "Uninstalled", MessageBoxButtons.OK,
+                    MessageBox.Show("已完成 解除安裝...\n {0}".FormatString(_unstallationStatus.Message), "Uninstalled",
+                                    MessageBoxButtons.OK,
                                     MessageBoxIcon.Information);
             Exit.Enabled = true;
             InstallReport.Enabled = true;
@@ -542,7 +556,8 @@ namespace Foreshow.Reports.Install
                 if (optStatus.ExceptionMessage.IsNotNull())
                     _myLogger.Add("Exception Message: {0}".FormatString(optStatus.ExceptionMessage.ChangeNewLine()));
                 if (optStatus.ExceptionInnerMessage.IsNotNull())
-                    _myLogger.Add("Exception Inner Message: {0}".FormatString(optStatus.ExceptionInnerMessage.ChangeNewLine()));
+                    _myLogger.Add(
+                        "Exception Inner Message: {0}".FormatString(optStatus.ExceptionInnerMessage.ChangeNewLine()));
             }
             else
             {
@@ -600,6 +615,65 @@ namespace Foreshow.Reports.Install
             return;
         }
 
+        private void InstallRSResource()
+        {
+            if (_installationStatus.Status)
+            {
+                _myLogger.AddLine();
+
+                DBSetting acsDB = GetDBsetting();
+                _myLogger.Add("Start Install for Reporting Service.");
+                ReportingServiceSetting RSSetting = GetRSsetting();
+                IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(RSSetting);
+                //Create Datasource.
+
+                _myLogger.Add("Start Create Datasource.");
+                var acsDBdataSource = new DataSourceSetting {DbSetting = acsDB};
+                acsDBdataSource.Name = "FSACSDB";
+                acsDBdataSource.Parent = "/";
+                _installationStatus = reportingServiceHelper.CreateDataSource(acsDBdataSource);
+
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+
+                _myLogger.AddLine();
+
+                _myLogger.Add("Start Create Report Audit Model.");
+                var report = new Reportmodel();
+                report.Folder = "/";
+                report.Hidden = true;
+                report.ItemType = ItemTypeEnum.Model;
+                report.ReportDefinition = Resources.Audit;
+                report.ReportName = "FSAudit";
+                report.Reference = acsDBdataSource.Parent + acsDBdataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(report);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.AddLine();
+
+                _myLogger.Add("Start Create Report Audit5 Model.");
+                report = new Reportmodel();
+                report.Folder = "/";
+                report.Hidden = true;
+                report.ItemType = ItemTypeEnum.Model;
+                report.ReportDefinition = Resources.Audit5;
+                report.ReportName = "FSAudit5";
+                report.Reference = acsDBdataSource.Parent + acsDBdataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(report);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+            }
+        }
+
         private void InstallStoreProcedure(DBSetting databaseSetting)
         {
             if (_installationStatus.Status)
@@ -621,34 +695,34 @@ namespace Foreshow.Reports.Install
                 ISQLHelper sqlHelper = new SqlHelper(databaseSetting);
                 List<string> functionNames = GetFunctionNames();
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_ParseText2Table);
+                sqlHelper.CreateStoreProcedure(Resources.FS_ACS_DelimitedSplit8K);
+                sqlHelper.CreateStoreProcedure(Resources.FS_ACS_EVENTDESCRIPTION);
+                sqlHelper.CreateStoreProcedure(Resources.FS_ACS_ParseText2Table);
 
                 List<string> spNames = GetSPNames();
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetGroupList);
-
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetLDInfo);
-
-
                 // If Trial 
-                if (! (_trialVersion.Status || serialno.Text.Equals(Trialsn)) )
+                if (! (_trialVersion.Status || serialno.Text.Equals(Trialsn)))
                 {
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly);  
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Access_Fail);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Authorization_Changed);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_LoginFail);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_LoginLogout);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Tracking);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Login);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_LoginFail);
                 }
                 else
                 {
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily_Trail);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Access_Fail_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Authorization_Changed_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_LoginFail_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_LoginLogout_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Tracking_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Login_Trail);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_ACS_LoginFail_Trial);
                 }
 
-
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_MonthlyReport);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_WeeklyReport);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_YearlyReport);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DailyReport);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_AnalysisReport);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DiskReport);
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
                 if (!_installationStatus.Status)
@@ -674,7 +748,7 @@ namespace Foreshow.Reports.Install
             _myLogger.Add("Remove MPs");
             ManagementServer managementServer = GetManagementServer();
             IMPHelper mpHelper = new MpHelper(managementServer);
-            _unstallationStatus = mpHelper.UninstallMP("Foreshow.Reports.System.Resource.Usage");
+            _unstallationStatus = mpHelper.UninstallMP("Foreshow.Reports.ACS");
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add("Uninstall MP Error: {0}".FormatString(_unstallationStatus.Message));
@@ -686,9 +760,98 @@ namespace Foreshow.Reports.Install
             else
             {
                 _myLogger.Add(_unstallationStatus.Message.IsNull()
-                                     ? "MP Remove Sucessfully."
-                                     : _unstallationStatus.Message);
+                                  ? "MP Remove Sucessfully."
+                                  : _unstallationStatus.Message);
             }
+
+            _myLogger.Add("Delete Datasource");
+            IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(GetRSsetting());
+            var report = new Reportmodel();
+            report.Folder = "/";
+            report.ReportName = "FSAudit";
+            report.ItemType = ItemTypeEnum.Model;
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall Resource FSAudit Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource FSAudit Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? " Resource FSAudit Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+            _myLogger.Add(_installationStatus.Message);
+
+            report.ReportName = "FSAudit5";
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall Resource FSAudit5 Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource FSAudit5 Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? " Resource FSAudit5 Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+            _myLogger.Add(_unstallationStatus.Message);
+
+            report.ReportName = "FSACSDB";
+
+            report.ItemType = ItemTypeEnum.DataSource;
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall Resource FSACSDB Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource FSACSDB Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? " FSACSDB Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+            _myLogger.Add(_unstallationStatus.Message);
+
+            report.ReportName = "Foreshow.Reports.ACS";
+
+            report.ItemType = ItemTypeEnum.Folder;
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add(
+                    "Uninstall Resource Foreshow.Reports.ACS Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource Foreshow.Reports.ACS Exception:\n {0}".FormatString(
+                            _unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? " Foreshow.Reports.ACS File Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+            _myLogger.Add(_unstallationStatus.Message);
+
+            _myLogger.AddLine();
 
             _myLogger.AddLine();
             _myLogger.Add("Remove StoreProcedure....");
@@ -744,9 +907,9 @@ namespace Foreshow.Reports.Install
 
             //try
             //{
-            var operationManagerVersion = registryHelper.RegistryRead(Registry.LocalMachine,
-                                                           @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup"
-                                                           , @"CurrentVersion");
+            OperationStatus operationManagerVersion = registryHelper.RegistryRead(Registry.LocalMachine,
+                                                                                  @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup"
+                                                                                  , @"CurrentVersion");
 
             if (!operationManagerVersion.Status)
             {
@@ -756,11 +919,11 @@ namespace Foreshow.Reports.Install
             }
             else
             {
-                mgServerGroup.Text += " : ver {0}".FormatString((string)operationManagerVersion.OperationID);
+                mgServerGroup.Text += " : ver {0}".FormatString((string) operationManagerVersion.OperationID);
             }
 
             //if Management Server get DBServerName
-            var dbservername = (string)registryHelper.RegistryRead(Registry.LocalMachine,
+            var dbservername = (string) registryHelper.RegistryRead(Registry.LocalMachine,
                                                                     @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup",
                                                                     "DataWarehouseDBServerName").OperationID;
             //string reportingServerUrl = registryHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting", "ReportingServerUrl").OperationID.ToString();
@@ -770,7 +933,7 @@ namespace Foreshow.Reports.Install
                                             @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting",
                                             "SRSInstance").OperationID;
 
-            var defaultSdkServiceMachine =
+            string defaultSdkServiceMachine =
                 (string)
                 registryHelper.RegistryRead(Registry.LocalMachine,
                                             @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting",
@@ -787,43 +950,71 @@ namespace Foreshow.Reports.Install
 
         #endregion DefaultValue
 
-        private delegate void UpdateDelegate();
+        #region UserInputAction
 
-        private void serialno_TextChanged(object sender, EventArgs e)
+        private LoginType SelectedLoginType
         {
-            if (!serialno.Text.Equals("    -    -    -    -    -    -    -"))
+            //http://stackoverflow.com/questions/9283142/return-enum-value-based-on-selection
+            get
             {
-                InstallReport.Text = serialno.Text.Equals(Trialsn) ? "安裝測試版本" : "安裝報表";
+                RadioButton selectedRadioButton =
+                    authBox.Controls
+                           .OfType<RadioButton>().SingleOrDefault(radioButton => radioButton.Checked);
+                return GetLoginTypeUsingDictionary(selectedRadioButton);
+            }
+        }
+
+        private void switchLoginType()
+        {
+            Debug.WriteLine("From Dictionary: " + _dbLoginType.ToString());
+
+            if (_dbLoginType == LoginType.SqlLogin)
+            {
+                DBUserlabel.Enabled = true;
+                DBPasswordLabel.Enabled = true;
+                DBPassword.Enabled = true;
+                DBUser.Enabled = true;
+                DBUser.Select();
             }
             else
             {
-                InstallReport.Text = "收集相關資訊及序號";
+                DBUserlabel.Enabled = false;
+                DBPasswordLabel.Enabled = false;
+                DBPassword.Enabled = false;
+                DBUser.Enabled = false;
             }
         }
 
-        private void txtLog_Click(object sender, EventArgs e)
+        private void authButtons_CheckedChanged(object sender, EventArgs e)
         {
-            copyTxtLog();
+            var radioButton = sender as RadioButton;
+            if (radioButton.IsNull()) return; //Not a radio button
+            if (!radioButton.Checked) return; //Radio button isn't checked
+
+            _dbLoginType = GetLoginTypeUsingDictionary(radioButton);
+            switchLoginType();
         }
 
-        private void copyTxtLog()
+        private LoginType GetLoginTypeUsingDictionary(RadioButton selectedRadioButton)
         {
-            if (txtLog.Text.Length > 0)
-            {
-                txtLog.SelectAll();
-                Clipboard.SetText(txtLog.Text);
-                MessageBox.Show("已經將訊息複製到剪貼簿.");
-            }
+            if (selectedRadioButton.IsNull()) return LoginType.WindowsUser;
+
+            LoginType loginTypeFromDictionary;
+            return
+                radioButtonToLoginType.TryGetValue(selectedRadioButton, out loginTypeFromDictionary)
+                    ? loginTypeFromDictionary
+                    : LoginType.WindowsUser;
         }
 
-        private void serialno_Click(object sender, EventArgs e)
+        private void Exit_Click(object sender, EventArgs e)
         {
-            serialno.Text = "";
+            StopSlide();
+
+            Application.Exit();
         }
 
-        private void slideshow_Click(object sender, EventArgs e)
-        {
-            RunSlideshow();
-        }
+        #endregion UserInputAction
+
+        private delegate void UpdateDelegate();
     }
 }

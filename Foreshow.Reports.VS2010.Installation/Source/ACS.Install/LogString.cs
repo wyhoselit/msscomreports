@@ -8,19 +8,19 @@ namespace Foreshow.Reports.Install
     {
         #region Internal Class Fields
 
-        private string m_strName;
-        private string m_strLog = string.Empty;
-        private bool m_bTimestamp = true;
+        private readonly string m_strName;
         private bool m_bLineTerminate = true;
-        private int m_nMaxChars = 32000;
         private bool m_bReverseOrder = true;
+        private bool m_bTimestamp = true;
+        private int m_nMaxChars = 32000;
+        private string m_strLog = string.Empty;
 
         #endregion Internal Class Fields
 
         #region Internal Static Fields
 
         // Table of LogString instances
-        private static Hashtable m_LogsTable = new Hashtable();
+        private static readonly Hashtable m_LogsTable = new Hashtable();
 
         #endregion Internal Static Fields
 
@@ -30,23 +30,26 @@ namespace Foreshow.Reports.Install
         private LogString(string name)
         {
             m_strName = name;
-            ReadLog();  // Read existing
+            ReadLog(); // Read existing
         }
 
         // Generate the log file name
         //
-        private string FileName { get { return m_strName + ".log"; } }
+        private string FileName
+        {
+            get { return m_strName + ".log"; }
+        }
 
         // Read the log file if it exists.
         //
         private void ReadLog()
         {
             if (!File.Exists(FileName)) return;
-            lock (m_strLog)          // lock resource
+            lock (m_strLog) // lock resource
             {
                 using (StreamReader sr = File.OpenText(FileName))
                 {
-                    m_strLog = sr.ReadToEnd();  // read entire file
+                    m_strLog = sr.ReadToEnd(); // read entire file
                     sr.Close();
                 }
             }
@@ -59,11 +62,11 @@ namespace Foreshow.Reports.Install
             if (File.Exists(FileName)) File.Delete(FileName); // remove existing
             // Don't create file if log is empty.
             if (m_strLog.Length == 0) return;
-            lock (m_strLog)        // lock resource
+            lock (m_strLog) // lock resource
             {
                 using (StreamWriter sw = File.CreateText(FileName))
                 {
-                    sw.Write(m_strLog);         // write entire contents
+                    sw.Write(m_strLog); // write entire contents
                     sw.Close();
                 }
             }
@@ -78,9 +81,9 @@ namespace Foreshow.Reports.Install
         public static LogString GetLogString(string name)
         {
             // If it exists, return the existing log.
-            if (m_LogsTable.ContainsKey(name)) return (LogString)m_LogsTable[name];
+            if (m_LogsTable.ContainsKey(name)) return (LogString) m_LogsTable[name];
             // Create and return a new log.
-            LogString rv = new LogString(name);
+            var rv = new LogString(name);
             m_LogsTable.Add(name, rv); // add to table
             return rv;
         }
@@ -91,7 +94,7 @@ namespace Foreshow.Reports.Install
             // If must exist
             if (m_LogsTable.ContainsKey(name))
             {
-                LogString l = (LogString)m_LogsTable[name];
+                var l = (LogString) m_LogsTable[name];
                 l.Clear(); // remove file
                 m_LogsTable.Remove(name); // remove from table
             }
@@ -125,7 +128,6 @@ namespace Foreshow.Reports.Install
         // called whenever a new entry is added to a log.
         //
         public delegate void LogUpdateDelegate();
-        public event LogUpdateDelegate OnLogUpdate;
 
         // Option: Add timestamp to each log entry. Default=true
         //
@@ -170,7 +172,7 @@ namespace Foreshow.Reports.Install
         {
             get
             {
-                lock (m_strLog)  // lock the resource
+                lock (m_strLog) // lock the resource
                 {
                     return m_strLog;
                 }
@@ -178,7 +180,12 @@ namespace Foreshow.Reports.Install
         }
 
         // Name of this log.
-        public string Name { get { return m_strName; } }
+        public string Name
+        {
+            get { return m_strName; }
+        }
+
+        public event LogUpdateDelegate OnLogUpdate;
 
         #endregion Public Class Properties
 
@@ -206,11 +213,11 @@ namespace Foreshow.Reports.Install
             {
                 if (m_bReverseOrder)
                 {
-                    m_strLog = toadd + m_strLog;    // new entry on top
+                    m_strLog = toadd + m_strLog; // new entry on top
                 }
                 else
                 {
-                    m_strLog += toadd;              // new entry at the end
+                    m_strLog += toadd; // new entry at the end
                 }
                 // Limit string length
                 if (m_strLog.Length > m_nMaxChars)
@@ -249,8 +256,7 @@ namespace Foreshow.Reports.Install
 
         public void AddLine()
         {
-            this.Add("=========================================================");
+            Add("=========================================================");
         }
-
     }
 }

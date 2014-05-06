@@ -118,44 +118,62 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="FS_SRU_AnalysisReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_AnalysisReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="Audit" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Audit.smdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="FS_SRU_DailyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_DailyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="Audit5" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\Audit5.smdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="FS_SRU_DiskReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_DiskReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_DelimitedSplit8K" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_DelimitedSplit8K.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_GetGroupList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Access_Fail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Access_Fail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_GetLDInfo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_GetLDInfo.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Access_Fail_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Access_Fail.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_MonthlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_MonthlyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Authorization_Changed" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Authorization_Changed.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Authorization_Changed_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Authorization_Changed.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_PerfDaily" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfDaily.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_LoginFail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_LoginFail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_PerfDaily_Trail" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfDaily.Trail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_LoginFail_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_LoginFail.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_PerfHourly" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfHourly.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_LoginLogout" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_LoginLogout.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_PerfHourly_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfHourly.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_LoginLogout_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_LoginLogout.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_WeeklyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_WeeklyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Tracking" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Tracking.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="FS_SRU_YearlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_YearlyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  <data name="FS_ACS_Domain_Tracking_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Domain_Tracking.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_EVENTDESCRIPTION" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_EVENTDESCRIPTION.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_Login" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Login.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_LoginFail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_LoginFail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_LoginFail_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_LoginFail.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_Login_Trail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_Login.Trail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_ACS_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_ACS_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
   <data name="主機及伺服器資源使用年報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\img\主機及伺服器資源使用年報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

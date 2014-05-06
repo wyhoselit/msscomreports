@@ -1,0 +1,1 @@
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Debug\Reports.System.Usage.exe.config

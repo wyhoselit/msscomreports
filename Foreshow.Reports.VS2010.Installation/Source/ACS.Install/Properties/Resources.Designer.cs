@@ -61,86 +61,46 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
-        ////*
-        ///EXEC 	[dbo].[FS_SRU_AnalysisReport]
-        ///		@StartDate = &apos;2013/5/20&apos;,
-        ///		@EndDate = &apos;2013/5/27&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@SLAOnly = N&apos;False&apos;,
-        ///		@DISKSLA = 90,
-        ///		@CPUSLA = 60,
-        ///		@MEMSLA = 60,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committe [rest of string was truncated]&quot;;.
+        ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
-        internal static string FS_SRU_AnalysisReport {
+        internal static byte[] Audit {
             get {
-                return ResourceManager.GetString("FS_SRU_AnalysisReport", resourceCulture);
+                object obj = ResourceManager.GetObject("Audit", resourceCulture);
+                return ((byte[])(obj));
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
-        ////*
-        ///EXEC 	[dbo].[FS_SRU_DailyReport]
-        ///		@StartDate = &apos;2013/5/20&apos;,
-        ///		@EndDate = &apos;2013/5/21&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committed Bytes In Use,PercentMemoryUsed&apos;,
-        ///		@Aggregation = &apos;Hourly&apos;
-        ///*/
-        ///-- ========= [rest of string was truncated]&quot;;.
+        ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
-        internal static string FS_SRU_DailyReport {
+        internal static byte[] Audit5 {
             get {
-                return ResourceManager.GetString("FS_SRU_DailyReport", resourceCulture);
+                object obj = ResourceManager.GetObject("Audit5", resourceCulture);
+                return ((byte[])(obj));
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
-        ////*
-        ///EXEC 	[dbo].[FS_SRU_DiskReport]
-        ///		@StartDate = &apos;2013/5/20&apos;,
-        ///		@EndDate = &apos;2013/5/25&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@SLAOnly =&apos;False&apos;,
-        ///		@Aggregation = &apos;Hourly&apos;
-        ///*/
-        ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name [rest of string was truncated]&quot;;.
+        ///   Looks up a localized string similar to  IF OBJECT_ID(&apos;dbo.FS_ACS_DelimitedSplit8K&apos;) IS NOT NULL 
+        ///	DROP FUNCTION dbo.FS_ACS_DelimitedSplit8K
+        /// GO
+        /// /*
+        /// CREATE FUNCTION dbo.FS_ACS_DelimitedSplit8K
+        ////***************************************************************************************************
+        /// Purpose:
+        /// Split a given string at a given delimiter and return a list of the split elements (items).
+        ///
+        /// Usage Example:
+        /// SELECT *
+        ///   FROM dbo.FS_ACS_DelimitedSplit8K(@StringToSplit, @Delimiter)
+        ///
+        /// Returns:
+        /// iTVF containing the following:
+        /// ItemN [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_DiskReport {
+        internal static string FS_ACS_DelimitedSplit8K {
             get {
-                return ResourceManager.GetString("FS_SRU_DiskReport", resourceCulture);
+                return ResourceManager.GetString("FS_ACS_DelimitedSplit8K", resourceCulture);
             }
         }
         
@@ -152,21 +112,205 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/17
+        ///-- 560,565,567-572,4656
         ////*
-        ///exec FS_SRU_GetGroupList
-        ///*/
-        ///-- Date:		2010/12/15
+        ///
+        ///Todo: cant multi Exclude
+        ///
+        ///EXEC	[dbo].[FS_ACS_Domain_Access_Fail]
+        ///		@StartDate =  &apos;2014/3/13&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2014/3/14&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = &apos;&lt;ALL&gt;&apos;
+        ///		,@user_SID = NULL  -- N&apos;%500&apos;
+        ///		,@UserDomain = &apos;&apos;
+        ///		,@UserAccount = &apos;&apos;
+        ///		,@ObjectExclude = &apos;C:\Windows\WinSxS\x [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_Access_Fail {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_Access_Fail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
         ///-- =============================================
-        ///--IF OBJECT_ID ( &apos;dbo.FS_SRU_GetGroupList&apos;, &apos;P&apos; ) IS NOT NULL 
-        ///--    DROP PROCEDURE dbo.FS_SRU_GetGroupList;
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/17
+        ///-- 560,565,567-572,4656
+        ////*
+        ///
+        ///Todo: cant multi Exclude
+        ///
+        ///EXEC	[dbo].[FS_ACS_Domain_Access_Fail]
+        ///		@StartDate =  &apos;2014/3/13&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2014/3/14&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = &apos;&lt;ALL&gt;&apos;
+        ///		,@user_SID = NULL  -- N&apos;%500&apos;
+        ///		,@UserDomain = &apos;&apos;
+        ///		,@UserAccount = &apos;&apos;
+        ///		,@ObjectExclude = &apos;C:\Windows\WinSxS\x [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_Access_Fail_Trial {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_Access_Fail_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/16
+        ///--608,609,612,624,626-639,641-644,4720,4727-4735,4737,4741,47424754-4758,4764,4722-4726,4738,4765-4767,4780,4781,4794,5376,5377
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_Authorization_Changed]	
+        ///		@StartDate =  &apos;2012/9/27&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2014/10/4&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL --&apos;ROGZIQ\ROGK-K13$,ROGZIQ\ROG$&apos; [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_Authorization_Changed {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_Authorization_Changed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/16
+        ///--608,609,612,624,626-639,641-644,4720,4727-4735,4737,4741,47424754-4758,4764,4722-4726,4738,4765-4767,4780,4781,4794,5376,5377
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_Authorization_Changed]	
+        ///		@StartDate =  &apos;2012/9/27&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2014/10/4&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL --&apos;ROGZIQ\ROGK-K13$,ROGZIQ\ROG$&apos; [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_Authorization_Changed_Trial {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_Authorization_Changed_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/17
+        ///-- User_SID all record as S-1-0-0
+        ////*
+        ///
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_LoginFail]
+        ///		@StartDate =  &apos;2012/10/2&apos; --dateadd(dd,-2,getdate()),
+        ///		,@EndDate =  &apos;2012/10/3&apos; --dateadd(dd,0,getdate()),
+        ///		,@EventMachine = NULL -- &apos;SCOM%&apos; -- NULL
+        ///		,@user_SID = NULL --N&apos;S-_-0-0&apos; -- N&apos;%18&apos; --&apos;[N/A]&apos; --N&apos;&lt;ALL&gt;&apos;
+        ///		,@UserDomain = NULL --&apos;FORE%,slow%&apos; --NULL --NUL [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_LoginFail {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_LoginFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/17
+        ///-- User_SID all record as S-1-0-0
+        ////*
+        ///
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_LoginFail]
+        ///		@StartDate =  &apos;2012/10/2&apos; --dateadd(dd,-2,getdate()),
+        ///		,@EndDate =  &apos;2012/10/3&apos; --dateadd(dd,0,getdate()),
+        ///		,@EventMachine = NULL -- &apos;SCOM%&apos; -- NULL
+        ///		,@user_SID = NULL --N&apos;S-_-0-0&apos; -- N&apos;%18&apos; --&apos;[N/A]&apos; --N&apos;&lt;ALL&gt;&apos;
+        ///		,@UserDomain = NULL --&apos;FORE%,slow%&apos; --NULL --NUL [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_LoginFail_Trial {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_LoginFail_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to --USE [OperationsManagerAC]
         ///--GO
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_GetGroupList&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetGroupLi [rest of string was truncated]&quot;;.
+        ///
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/5/17
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_LoginLogout]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
+        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
+        ///		, [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_GetGroupList {
+        internal static string FS_ACS_Domain_LoginLogout {
             get {
-                return ResourceManager.GetString("FS_SRU_GetGroupList", resourceCulture);
+                return ResourceManager.GetString("FS_ACS_Domain_LoginLogout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to --USE [OperationsManagerAC]
+        ///--GO
+        ///
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/5/17
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Domain_LoginLogout]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
+        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
+        ///		, [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Domain_LoginLogout_Trial {
+            get {
+                return ResourceManager.GetString("FS_ACS_Domain_LoginLogout_Trial", resourceCulture);
             }
         }
         
@@ -178,64 +322,214 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2012/03/01
+        ///-- Date:		2014/4/11
         ///-- =============================================
-        ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_GetLDInfo&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetLDInfo] AS RETURN 1&apos;)
-        ///	END
-        ///GO
-        ///
-        ///ALTER PROCEDURE dbo.FS_SRU_GetLDInfo
-        ///    @TopHostId nvarchar(max) = NULL,
-        ///	@Path nvarchar(max) = NULL,
-        ///	@Drive nvarchar(m [rest of string was truncated]&quot;;.
+        ///--IF OBJECT_ID ( &apos;dbo.FS_ACS_Domain_Tracking&apos;, &apos;P&apos; ) IS NOT NULL 
+        ///--    DROP PROCEDURE dbo.FS_ACS_Domain_Tracking;
+        ////*
+        ///528,538,540,551,
+        ///562,560,563,564,566,
+        ///608,609,
+        ///612,
+        ///624,626,627,628,629,
+        ///630,631,632,633,634,635,636,637,638,639,
+        ///641,642,643,644,
+        ///660,
+        ///4624,
+        ///4634,
+        ///4647,
+        ///4656,
+        ///4662,
+        ///472 [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_GetLDInfo {
+        internal static string FS_ACS_Domain_Tracking {
             get {
-                return ResourceManager.GetString("FS_SRU_GetLDInfo", resourceCulture);
+                return ResourceManager.GetString("FS_ACS_Domain_Tracking", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
         ///GO
         ///SET QUOTED_IDENTIFIER ON
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
+        ///-- Date:		2014/4/11
+        ///-- =============================================
+        ///--IF OBJECT_ID ( &apos;dbo.FS_ACS_Domain_Tracking&apos;, &apos;P&apos; ) IS NOT NULL 
+        ///--    DROP PROCEDURE dbo.FS_ACS_Domain_Tracking;
         ////*
-        ///EXEC 	[dbo].[FS_SRU_MonthlyReport]
-        ///		@StartDate = &apos;2013/5/1&apos;,
-        ///		@EndDate = &apos;2013/5/30&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committed Bytes In Use,PercentMemoryUsed&apos;,
-        ///		@Aggregation = &apos;Daily&apos;
-        ///*/
-        ///-- ========= [rest of string was truncated]&quot;;.
+        ///528,538,540,551,
+        ///562,560,563,564,566,
+        ///608,609,
+        ///612,
+        ///624,626,627,628,629,
+        ///630,631,632,633,634,635,636,637,638,639,
+        ///641,642,643,644,
+        ///660,
+        ///4624,
+        ///4634,
+        ///4647,
+        ///4656,
+        ///4662,
+        ///472 [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_MonthlyReport {
+        internal static string FS_ACS_Domain_Tracking_Trial {
             get {
-                return ResourceManager.GetString("FS_SRU_MonthlyReport", resourceCulture);
+                return ResourceManager.GetString("FS_ACS_Domain_Tracking_Trial", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_SRU_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
-        ///    DROP Function dbo.FS_SRU_ParseText2Table;
+        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_ACS_EVENTDESCRIPTION&apos;, N&apos;FN&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_ACS_EVENTDESCRIPTION;
         ///GO
         ///
         ///SET QUOTED_IDENTIFIER OFF 
         ///GO
         ///SET ANSI_NULLS OFF 
         ///GO
-        ///create   function dbo.FS_SRU_ParseText2Table 
+        ///
+        ///CREATE FUNCTION FS_ACS_EVENTDESCRIPTION
+        ///(@EventID int, @SF char(1))
+        ///RETURNS nvarchar(1000)
+        ///AS
+        ///BEGIN
+        ///declare @Return nvarchar(1000)
+        ///
+        ///select @Return = 
+        ///	CASE @EVENTID
+        ///		WHEN 528 
+        ///			THEN N&apos;使用者已成功的登入電腦&apos;
+        ///		WHEN 529 
+        ///			THEN N&apos;登入失敗。嘗試以不明的使用者名稱，或已知使用者名稱與錯誤密碼登入。&apos;
+        ///
+        ///		WHEN 530 
+        ///			THEN N&apos;登入失敗。使用者帳戶嘗試於允許的時間之外登入。&apos;
+        ///		WHEN 53 [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_EVENTDESCRIPTION {
+            get {
+                return ResourceManager.GetString("FS_ACS_EVENTDESCRIPTION", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to --USE [OperationsManagerAC]
+        ///--GO
+        ///
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/14
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Login]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
+        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
+        ///		,@UserAccount  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Login {
+            get {
+                return ResourceManager.GetString("FS_ACS_Login", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to --USE [OperationsManagerAC]
+        ///--GO
+        ///
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/14
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_Login]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
+        ///		,@EventMachine = NULL
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
+        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
+        ///		,@UserAccount  [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_Login_Trail {
+            get {
+                return ResourceManager.GetString("FS_ACS_Login_Trail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/15
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_LoginFail]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate()),
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate()),
+        ///		,@EventMachine = NULL -- &apos;SCOM%&apos; -- NULL
+        ///		,@user_SID = NULL --N&apos;S-_-0-0&apos; -- N&apos;%18&apos; --&apos;[N/A]&apos; --N&apos;&lt;ALL&gt;&apos;
+        ///		,@UserDomain = &apos;slowhand&apos; -- &apos;Foreshow%&apos;-- &apos;FORE%,slow%&apos; --NULL --NULL
+        ///		,@UserAccount = &apos;s [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_LoginFail {
+            get {
+                return ResourceManager.GetString("FS_ACS_LoginFail", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/4/15
+        ////*
+        ///
+        ///EXEC	 [dbo].[FS_ACS_LoginFail]
+        ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate()),
+        ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate()),
+        ///		,@EventMachine = NULL -- &apos;SCOM%&apos; -- NULL
+        ///		,@user_SID = NULL --N&apos;S-_-0-0&apos; -- N&apos;%18&apos; --&apos;[N/A]&apos; --N&apos;&lt;ALL&gt;&apos;
+        ///		,@UserDomain = NULL --&apos;slowhand&apos; -- &apos;Foreshow%&apos;-- &apos;FORE%,slow%&apos; --NULL --NULL
+        ///		,@UserAccou [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_ACS_LoginFail_Trial {
+            get {
+                return ResourceManager.GetString("FS_ACS_LoginFail_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_ACS_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_ACS_ParseText2Table;
+        ///GO							    
+        ///
+        ///SET QUOTED_IDENTIFIER OFF 
+        ///GO
+        ///SET ANSI_NULLS OFF 
+        ///GO
+        ///create   function dbo.FS_ACS_ParseText2Table
         /// (
         /// @p_SourceText  varchar(8000)
         /// ,@p_Delimeter varchar(100) = &apos;,&apos; --default to comma delimited.
@@ -250,182 +544,11 @@ namespace Foreshow.Reports.Install.Properties {
         /// )
         ///AS
         ////*
-        ///************************************ [rest of string was truncated]&quot;;.
+        ///************************** [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_ParseText2Table {
+        internal static string FS_ACS_ParseText2Table {
             get {
-                return ResourceManager.GetString("FS_SRU_ParseText2Table", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 
-        ///SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2010/1/19
-        ///-- =============================================
-        ///--IF OBJECT_ID ( &apos;dbo.FS_SRU_PerfDaily&apos;, &apos;P&apos; ) IS NOT NULL 
-        ///--    DROP PROCEDURE dbo.FS_SRU_PerfDaily;
-        ///-- GO
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfDaily&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfDaily] AS RETURN 1&apos;)
-        ///	END
-        ///GO
-        ///
-        ///ALTER
-        /// PROCEDU [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_PerfDaily {
-            get {
-                return ResourceManager.GetString("FS_SRU_PerfDaily", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 
-        ///SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/4
-        ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfDaily&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfDaily] AS RETURN 1&apos;)
-        ///	END
-        ///GO
-        ///
-        ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfDaily
-        ///	@StartDate datetime,
-        ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Null,
-        ///	@ [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_PerfDaily_Trail {
-            get {
-                return ResourceManager.GetString("FS_SRU_PerfDaily_Trail", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 
-        ///SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2010/12/15
-        ///-- =============================================
-        ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfHourly&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfHourly] AS RETURN 1&apos;)
-        ///	END
-        ///GO
-        ///
-        ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfHourly
-        ///	@StartDate datetime,
-        ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Nu [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_PerfHourly {
-            get {
-                return ResourceManager.GetString("FS_SRU_PerfHourly", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to 
-        ///SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/4
-        ///-- =============================================
-        ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfHourly&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfHourly] AS RETURN 1&apos;)
-        ///	END
-        ///GO
-        ///
-        ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfHourly
-        ///	@StartDate datetime,
-        ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Null [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_PerfHourly_Trial {
-            get {
-                return ResourceManager.GetString("FS_SRU_PerfHourly_Trial", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
-        ////*
-        ///EXEC 	[dbo].[FS_SRU_WeeklyReport]
-        ///		@StartDate = &apos;2013/5/20&apos;,
-        ///		@EndDate = &apos;2013/5/27&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committed Bytes In Use,PercentMemoryUsed&apos;,
-        ///		@Aggregation = &apos;Hourly&apos;
-        ///*/
-        ///-- ======== [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_WeeklyReport {
-            get {
-                return ResourceManager.GetString("FS_SRU_WeeklyReport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to SET ANSI_NULLS ON
-        ///GO
-        ///SET QUOTED_IDENTIFIER ON
-        ///GO
-        ///-- =============================================
-        ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/3/6
-        ////*
-        ///EXEC 	[dbo].[FS_SRU_YearlyReport]
-        ///		@StartDate = &apos;2013/1/1&apos;,
-        ///		@EndDate = &apos;2013/12/31&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committed Bytes In Use,PercentMemoryUsed&apos;,
-        ///		@Aggregation = &apos;Daily&apos;
-        ///*/
-        ///-- ========= [rest of string was truncated]&quot;;.
-        /// </summary>
-        internal static string FS_SRU_YearlyReport {
-            get {
-                return ResourceManager.GetString("FS_SRU_YearlyReport", resourceCulture);
+                return ResourceManager.GetString("FS_ACS_ParseText2Table", resourceCulture);
             }
         }
         

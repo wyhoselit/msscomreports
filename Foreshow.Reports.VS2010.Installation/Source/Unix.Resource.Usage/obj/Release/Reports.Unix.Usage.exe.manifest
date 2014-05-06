@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.30132" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.27502" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Unix.Usage.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -44,26 +44,26 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.dll" size="266240">
-      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.26935" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.dll" size="267264">
+      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.27385" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>+xe17Rk90c2BJNPQneFpHwTwusI=</dsig:DigestValue>
+        <dsig:DigestValue>UVizkZz/YoOaIgN7U/3aqTyuBIc=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.XmlSerializers.dll" size="538112">
-      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.26935" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.XmlSerializers.dll" size="538624">
+      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.27385" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>dJuIsXYl7Z7p5fGzcHzm3xAAMFU=</dsig:DigestValue>
+        <dsig:DigestValue>i1VeDNKjsH6Vdk1ejN7uq8VN7RM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Unix.Usage.exe" size="2603008">
-      <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.30132" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Unix.Usage.exe" size="2603520">
+      <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.27502" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>wrv5RFIX0RPA6w9pryO8DPiJ8t4=</dsig:DigestValue>
+        <dsig:DigestValue>PHv5oFwsgz90amSMABbhU2dhh+c=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

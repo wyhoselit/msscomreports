@@ -7,14 +7,14 @@
     <framework targetVersion="4.0" profile="Full" supportedRuntime="4.0.30319" />
   </compatibleFrameworks>
   <dependency>
-    <dependentAssembly dependencyType="install" codebase="Reports.System.Perf.exe.manifest" size="7599">
+    <dependentAssembly dependencyType="install" codebase="Reports.System.Perf.exe.manifest" size="7735">
       <assemblyIdentity name="Reports.System.Perf.exe" version="1.0.0.4" publicKeyToken="0000000000000000" language="neutral" processorArchitecture="msil" type="win32" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>x4+yRpR84CwYnJVTwLdg2D55dzs=</dsig:DigestValue>
+        <dsig:DigestValue>Ffk+g2K37H17H3Xahv/1nhSgdaY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
