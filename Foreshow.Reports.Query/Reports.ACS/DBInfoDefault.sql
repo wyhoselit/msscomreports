@@ -1,0 +1,1 @@
+SELECT DBServer = @@SERVERNAME , DBName=db_name()

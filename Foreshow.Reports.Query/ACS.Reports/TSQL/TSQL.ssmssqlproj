@@ -1,0 +1,137 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="TSQL">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="(local):DEVSCOM2K7\slowhand_huang">
+          <Created>2011-05-06T11:40:06.9042792+08:00</Created>
+          <Type>SQL</Type>
+          <Server>(local)</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+        <ConnectionNode Name="10.0.0.113:sa">
+          <Created>2011-01-27T10:20:09.9746093+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.0.0.113</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>OperationsManagerAC</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - 查詢</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.58.58.165:sa">
+          <Created>2011-10-26T14:48:12.3349609+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.58.58.165</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="LABSQL2008:">
+          <Created>2011-01-26T18:21:55.2638641+08:00</Created>
+          <Type>SQL</Type>
+          <Server>LABSQL2008</Server>
+          <UserName />
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="AdtServer.dvAll.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>AdtServer.dvAll.sql</FullPath>
+        </FileNode>
+        <FileNode Name="AdtServer.dvAll5.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>AdtServer.dvAll5.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_LoginLogout.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_Domain_LoginLogout.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Authorization_Changed.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_Authorization_Changed.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Access_Fail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local):True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_Domain_Access_Fail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_WellKnownSID.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_WellKnownSID.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_LoginLogout_UNION.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_LoginLogout_UNION.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Access_Fail_Case.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_Access_Fail_Case.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Access_Fail_UNION.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_Access_Fail_UNION.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Tracking.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.58.58.165:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.58.58.165</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_Tracking.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_LoginFail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.0.0.113:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.0.0.113</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_LoginFail.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items>
+        <FileNode Name="Report.Parameter">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Report.Parameter</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

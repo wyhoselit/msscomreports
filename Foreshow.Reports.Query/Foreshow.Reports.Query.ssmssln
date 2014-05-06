@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 9.00
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Resource.Usage", "System.Resource.Usage\System.Resource.Usage.ssmssqlproj", "{05D00F0B-B4BA-48E2-B506-23381C42940C}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Resource.Performance", "Resource.Performance\Resource.Performance.ssmssqlproj", "{E7586728-FD49-4427-A238-F247A47F8F85}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Events.Analysis", "System.Events.Analysis\System.Events.Analysis.ssmssqlproj", "{3016F881-B0EC-485F-A7A5-B3CB7645EF28}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "SQLServerMaintenance", "SQLServerMaintenance\SQLServerMaintenance.ssmssqlproj", "{DECD1673-057D-42E8-838A-A9955A5F0538}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Unix.Resource.Usage", "Unix.Resource.Usage\Unix.Resource.Usage.ssmssqlproj", "{61F1E312-49D7-4B7E-A41F-B15CE3101373}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Performance.TrendComparation", "System.Performance.TrendComparation\System.Performance.TrendComparation.ssmssqlproj", "{7950CD7F-BD2C-4B12-B8FA-BD84D0344B13}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Reports.ACS", "Reports.ACS\Reports.ACS.ssmssqlproj", "{BFB61D4F-5F42-4A8B-8073-0655479E0F5D}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Default|Default = Default|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{05D00F0B-B4BA-48E2-B506-23381C42940C}.Default|Default.ActiveCfg = Default
+		{E7586728-FD49-4427-A238-F247A47F8F85}.Default|Default.ActiveCfg = Default
+		{3016F881-B0EC-485F-A7A5-B3CB7645EF28}.Default|Default.ActiveCfg = Default
+		{DECD1673-057D-42E8-838A-A9955A5F0538}.Default|Default.ActiveCfg = Default
+		{61F1E312-49D7-4B7E-A41F-B15CE3101373}.Default|Default.ActiveCfg = Default
+		{7950CD7F-BD2C-4B12-B8FA-BD84D0344B13}.Default|Default.ActiveCfg = Default
+		{BFB61D4F-5F42-4A8B-8073-0655479E0F5D}.Default|Default.ActiveCfg = Default
+		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

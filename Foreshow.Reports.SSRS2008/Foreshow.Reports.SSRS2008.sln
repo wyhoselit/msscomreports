@@ -1,0 +1,166 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 10.00
+# Visual Studio 2008
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.ACS", "Source\Foreshow.Reports.ACS\Foreshow.Reports.ACS.rptproj", "{05BF6F66-F9C7-4616-9616-357C4C8B0169}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.SQL.Resource.Usage", "Source\Foreshow.Reports.SQL.Resource.Usage\Foreshow.Reports.SQL.Resource.Usage.rptproj", "{5EDFFE7B-A025-474C-838F-AD0540E74DF5}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.System.Event", "Source\Foreshow.Reports.System.Event\Foreshow.Reports.System.Event.rptproj", "{07E97CF7-3133-4053-8941-46EBB9A55B65}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.System.Resource.Performance", "Source\Foreshow.Reports.System.Resource.Performance\Foreshow.Reports.System.Resource.Performance.rptproj", "{C0383D99-D0A5-4702-832D-A5A185632DF7}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.System.Resource.Usage", "Source\Foreshow.Reports.System.Resource.Usage\Foreshow.Reports.System.Resource.Usage.rptproj", "{3AC1E133-7ECA-45B0-907D-8ABD44842473}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "SCOM.ACS.Default", "Source\SCOM.ACS.Default\SCOM.ACS.Default.rptproj", "{AB8E3754-2340-4207-938E-3F70BB357295}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "SCOM.Default", "Source\SCOM.Default\SCOM.Default.rptproj", "{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "SCOM.ACS.Default.2012", "Source\SCOM.ACS.Default.2012\SCOM.ACS.Default.2012.rptproj", "{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "SCOM.Debug", "Source\SCOM.Debug\SCOM.Debug.rptproj", "{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.Unix.Resource.Usage", "Source\Foreshow.Reports.Unix.Resource.Usage\Foreshow.Reports.Unix.Resource.Usage.rptproj", "{95172126-2D41-4D65-8206-B13C4623F3BB}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "System.Performance.TrendComparation", "Source\System.Performance.TrendComparation\System.Performance.TrendComparation.rptproj", "{5D429012-B528-46F7-9450-C9C6B8925AEA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Default = Debug|Default
+		DebugLocal|Default = DebugLocal|Default
+		Production|Default = Production|Default
+		Release|Default = Release|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Debug|Default.ActiveCfg = Debug
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Debug|Default.Build.0 = DebugLocal
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Debug|Default.Deploy.0 = DebugLocal
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.DebugLocal|Default.Build.0 = DebugLocal
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Production|Default.ActiveCfg = Production
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Production|Default.Build.0 = Production
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Production|Default.Deploy.0 = Production
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Release|Default.ActiveCfg = Production
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Release|Default.Build.0 = Production
+		{05BF6F66-F9C7-4616-9616-357C4C8B0169}.Release|Default.Deploy.0 = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Debug|Default.ActiveCfg = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Debug|Default.Build.0 = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Debug|Default.Deploy.0 = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.DebugLocal|Default.Build.0 = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Production|Default.ActiveCfg = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Production|Default.Build.0 = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Production|Default.Deploy.0 = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Release|Default.ActiveCfg = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Release|Default.Build.0 = Production
+		{5EDFFE7B-A025-474C-838F-AD0540E74DF5}.Release|Default.Deploy.0 = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Debug|Default.ActiveCfg = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Debug|Default.Build.0 = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Debug|Default.Deploy.0 = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.DebugLocal|Default.Build.0 = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Production|Default.ActiveCfg = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Production|Default.Build.0 = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Production|Default.Deploy.0 = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Release|Default.ActiveCfg = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Release|Default.Build.0 = Production
+		{07E97CF7-3133-4053-8941-46EBB9A55B65}.Release|Default.Deploy.0 = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Debug|Default.ActiveCfg = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Debug|Default.Build.0 = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Debug|Default.Deploy.0 = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.DebugLocal|Default.Build.0 = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Production|Default.ActiveCfg = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Production|Default.Build.0 = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Production|Default.Deploy.0 = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Release|Default.ActiveCfg = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Release|Default.Build.0 = Production
+		{C0383D99-D0A5-4702-832D-A5A185632DF7}.Release|Default.Deploy.0 = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Debug|Default.ActiveCfg = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Debug|Default.Build.0 = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Debug|Default.Deploy.0 = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.DebugLocal|Default.Build.0 = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Production|Default.ActiveCfg = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Production|Default.Build.0 = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Production|Default.Deploy.0 = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Release|Default.ActiveCfg = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Release|Default.Build.0 = Production
+		{3AC1E133-7ECA-45B0-907D-8ABD44842473}.Release|Default.Deploy.0 = Production
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Debug|Default.ActiveCfg = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Debug|Default.Build.0 = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Debug|Default.Deploy.0 = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.DebugLocal|Default.Build.0 = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Production|Default.ActiveCfg = Release
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Production|Default.Build.0 = Release
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Production|Default.Deploy.0 = Release
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Release|Default.ActiveCfg = Release
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Release|Default.Build.0 = Release
+		{AB8E3754-2340-4207-938E-3F70BB357295}.Release|Default.Deploy.0 = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Debug|Default.ActiveCfg = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Debug|Default.Build.0 = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Debug|Default.Deploy.0 = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.DebugLocal|Default.Build.0 = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Production|Default.ActiveCfg = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Production|Default.Build.0 = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Production|Default.Deploy.0 = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Release|Default.ActiveCfg = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Release|Default.Build.0 = Release
+		{86CDC2C5-8B4C-48B9-88EE-369797E8F9F2}.Release|Default.Deploy.0 = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Debug|Default.ActiveCfg = DebugLocal
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Debug|Default.Build.0 = DebugLocal
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.DebugLocal|Default.Build.0 = DebugLocal
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Production|Default.ActiveCfg = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Production|Default.Build.0 = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Production|Default.Deploy.0 = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Release|Default.ActiveCfg = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Release|Default.Build.0 = Release
+		{F376E7FF-6954-4DFD-B88C-75EE77EE3EBC}.Release|Default.Deploy.0 = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Debug|Default.ActiveCfg = DebugLocal
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Debug|Default.Build.0 = DebugLocal
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.DebugLocal|Default.Build.0 = DebugLocal
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Production|Default.ActiveCfg = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Production|Default.Build.0 = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Production|Default.Deploy.0 = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Release|Default.ActiveCfg = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Release|Default.Build.0 = Release
+		{D4A2A29F-BAE9-4114-9FEC-32A7E899B47A}.Release|Default.Deploy.0 = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Debug|Default.ActiveCfg = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Debug|Default.Build.0 = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Debug|Default.Deploy.0 = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.DebugLocal|Default.Build.0 = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Production|Default.ActiveCfg = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Production|Default.Build.0 = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Production|Default.Deploy.0 = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Release|Default.ActiveCfg = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Release|Default.Build.0 = Release
+		{95172126-2D41-4D65-8206-B13C4623F3BB}.Release|Default.Deploy.0 = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Debug|Default.ActiveCfg = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Debug|Default.Build.0 = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Debug|Default.Deploy.0 = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.DebugLocal|Default.Build.0 = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Production|Default.ActiveCfg = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Production|Default.Build.0 = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Production|Default.Deploy.0 = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Release|Default.ActiveCfg = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Release|Default.Build.0 = Release
+		{5D429012-B528-46F7-9450-C9C6B8925AEA}.Release|Default.Deploy.0 = Release
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

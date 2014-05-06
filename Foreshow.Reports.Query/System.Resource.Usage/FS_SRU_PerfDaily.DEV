@@ -1,0 +1,111 @@
+ DECLARE @startdate as datetime 
+ DECLARE @EndDate as datetime 
+
+Declare @UserGroup nchar(100)
+Declare @PerfHours nchar(100)
+Declare @SLAOnly  nchar(10)
+Declare @Path nchar(100)
+Declare @ObjectName nchar(100);
+Declare @countername nchar(100);
+
+
+select @StartDate = DATEADD(dd,-7, GETDATE()) , @SLAOnly = 'false',@PerfHours = '0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23'
+select @StartDate = '2013/5/20',@EndDate = '2013/5/27'
+select @ObjectName = N'Processor Information,Processor,LogicalDisk'  
+select @countername = N'% Processor Time,% Free Space' 
+
+--Start SSRS
+
+
+
+
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  --remove hour min sec....
+  
+if @StartDate is not null set @StartDate = DATEADD(dd, 0, DATEDIFF(dd, 0, @StartDate ))
+  
+--remove hour min sec....
+if @EndDate is not null set @EndDate = DATEADD(dd, 0, DATEDIFF(dd, 0, @EndDate ))
+else
+	set @EndDate = GETDATE()
+	
+
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+Declare @TopLevelhost TABLE
+(
+	TopLevelHostManagedEntityRowId int
+) 
+
+insert into @TopLevelhost (TopLevelHostManagedEntityRowId)
+(
+select toplevelhostmanagedentityrowid from vmanagedentity where 
+ managedentityrowid in (
+	select  targetmanagedentityrowid from vRelationship 
+		where( 
+		sourcemanagedentityrowid in (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',')) 
+		OR 
+		( @UserGroup='-1' or @UserGroup is null )
+		)
+   )
+)
+select 
+TopHost =  (select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)
+,vME.ManagedEntityRowId
+,vME.ManagedEntityTypeRowId
+,vME.TopLevelHostManagedEntityRowId
+,vME.FullName
+,vMe.Path
+,vME.Name
+,vMe.DisplayName
+,vMe.ManagedEntityDefaultName
+,vRule.RuleRowId
+,vRule.RuleSystemName
+,vRule.RuleDefaultName
+,vRule.RuleDefaultDescription
+,vPerformanceRule.ObjectName
+,vPerformanceRule.CounterName
+,vPerformanceRule.MultiInstanceInd
+,LastReceivedDateTime = Dateadd(minute,@localZoneOffset ,vPerformanceRule.LastReceivedDateTime)
+,vPerformanceRuleInstance.InstanceName
+,Datetime = Dateadd(minute,@localZoneOffset ,vPerf.Datetime) 
+,vPerf.SampleCount
+,vPerf.AverageValue
+,vPerf.MinValue
+,vPerf.MaxValue
+,vPerf.StandardDeviation
+ FROM     Perf.vPerfDaily as vPerf  
+INNER JOIN  
+			   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
+ INNER JOIN  
+			   vManagedEntity vME ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
+and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) ))
+and (@UserGroup is NULL OR
+	 @UserGroup = '-1' OR
+	(
+	TopLevelHostManagedEntityRowID IN  ( 
+	select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
+	)
+)
+INNER JOIN  
+			   vRule ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+ INNER JOIN  
+			   vPerformanceRule ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SRU_ParseText2Table(@CounterName,',')))
+and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SRU_ParseText2Table(@ObjectName,',')) ) )
+where 
+(DATEADD(dd, 0, DATEDIFF(dd, 0,  Dateadd(minute,@localZoneOffset ,vPerf.Datetime)  )) between @StartDate and @EndDate) 
+
+
+
+
+
+
+  
+  
+  

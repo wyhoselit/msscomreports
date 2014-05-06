@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>Data Warehouse Main</Name>
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=10.2.0.15;Initial Catalog=OperationsManagerDWMJIB</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>c197f15c-49a8-45c0-9078-9461aaeb784c</DataSourceID>
+</RptDataSource>

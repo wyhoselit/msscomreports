@@ -1,0 +1,110 @@
+/*
+,@Default_NumList
+
+="小計:"+ FormatPercent( Fields!EventMachineTotal.Value/Fields!Total.Value,0)
+
+=Fields!EventMachineTotal.Value
+=Fields!EventMachineTotal.Value
+=Fields!Total.Value - Fields!EventMachineTotal.Value
+=Fields!Total.Value
+
+
+DomainList
+
+select Domain = stuff( 
+(SELECT  
+ ','+ left(Description, charindex(N'\',Description)-1) 
+FROM           dtMachine
+GROUP BY  left(Description, charindex(N'\',Description)-1)
+for xml path('')
+) ,1,1,'')
+
+
+wellKnownSID
+
+select sid = '[ALL]',name = '[ALL]',description='',Type=''
+UNION ALL
+select sid = '[N/A]',name = '[Dont Use SID]',description='',Type=''
+UNION ALL
+select sid,name,description,Type from FS_WellKnownSID() where type = 'account'
+--------------------------------------------------------------------------------------
+
+@User_SID
+@target_SID
+
+
+----------------------------------------------------------------------------------------------
+StartDate
+
+=iif(isnothing(Parameters!StartDate.Value),
+Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
+,Parameters!StartDate.Value
+)
+
+EndDate
+
+=iif(isnothing(Parameters!EndDate.Value),
+Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
+,Parameters!EndDate.Value
+)
+
+User_SID
+
+=iif(instr(Join(Parameters!User_SID.Value,"@"),"[ALL]")>0 ,"[ALL]"
+, iif(instr(Join(Parameters!User_SID.Value,"@"),"[N/A]")>0,"",Join(Parameters!User_SID.Value,",") ) )
+
+target_SID
+
+=iif(instr(Join(Parameters!target_SID.Value,"@"),"[ALL]")>0 ,"[ALL]"
+, iif(instr(Join(Parameters!target_SID.Value,"@"),"[N/A]")>0,"",Join(Parameters!target_SID.Value,",") ) )
+
+--------------------------------------------------------------------------------
+從
+StartDate
+ 到
+EndDate
+
+ 包含作業人員已知SID
+User_SID
+=Join(Parameters!User_SID.Label ,",")
+
+
+ 包含目標人員已知SID
+target_SID
+=Join(Parameters!target_SID.Label ,",")
+
+
+Domain
+
+
+="[" & Parameters!UserDomain.Value & "]\[" &Parameters!UserAccount.Value  & "]"
+=Parameters!TargetDomain.Value & "\" & Parameters!TargetUser.Value
+
+
+--------------------------------------------------------------
+=Format(CDate(
+iif(isnothing(Parameters!StartDate.Value),
+Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
+,Parameters!StartDate.Value)
+),"yyyy/MM/dd HH:mm:ss")
+
+
+=Format(CDate(
+iif(isnothing(Parameters!EndDate.Value),
+Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
+,Parameters!EndDate.Value)
+),"yyyy/MM/dd HH:mm:ss")
+
+
+
+包含已知SID
+Join(Parameters!User_SID.Label ,",")
+------------------------------------------------------------------------------------------
+
+="Win 主機 " & UCase(Parameters!Domain.Value) & " 網域特殊權限帳號使用之登入登出紀錄"
+
+
+
+
+
+*/

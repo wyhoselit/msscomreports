@@ -1,0 +1,74 @@
+/*
+<Root>
+  <Property Guid="59C3F8D5-7B63-8198-F348-F9274E5309D1">False</Property> //已壓縮?
+  <Property Guid="5D0624B0-2899-8948-924D-3E4CB24C21F5">本機固定式磁碟</Property> //裝置描述
+  <Property Guid="AF13C36E-9197-95F7-393C-84AA6638FEC9">C:</Property> //路徑名稱
+  <Property Guid="AFB4F9E6-BF48-1737-76AD-C9B3EC325B97">C:</Property> //裝置識別碼?
+  <Property Guid="D2F59577-E34B-FC94-7ABA-38229C3DC2DC">3</Property> //磁碟機類型
+  <Property Guid="689ECCA5-08F6-26C3-00E1-3F656A2AD05D">NTFS</Property>  //FileSystem
+  <Property Guid="E0B1C8BE-C004-F892-3528-D9321D185910">C:</Property> //裝置名稱?
+  <Property Guid="5C324096-D928-76DB-E9E7-E629DCC261B1">SCOM2007R2-W2K3.fshvlab.com.tw</Property> //路徑名稱
+  <Property Guid="2CF20752-9EE0-1347-A432-8388C7FA3115">false</Property> //配額已停用
+  <Property Guid="60C0B971-D523-6564-0BE5-E8649E194A25">52427898880</Property> //大小 (位元組) (字串)
+  <Property Guid="A90BE2DA-CEB3-7F1C-4C8A-6D09A6644650">49999</Property> //大小 (MB) (數字)
+  <Property Guid="C5CACD91-20F7-FF98-1534-0F61CF10B603">True</Property> //支援磁碟配額?
+  <Property Guid="8B9AFC00-601D-0AEC-4A14-AAC7864FFED8">True</Property> //支援檔案基礎的壓縮?
+</Root>
+
+*/
+
+SELECT    
+TopLevelHostManagedEntityRowId 
+,Path
+    ,[Server] = p.PropertyXml.value('(/Root//Property[@Guid="5C324096-D928-76DB-E9E7-E629DCC261B1"])[1]','nvarchar(max)') 
+    ,[Disk Drive] = p.PropertyXml.value('(/Root//Property[@Guid="E0B1C8BE-C004-F892-3528-D9321D185910"])[1]','nvarchar(max)') 
+   ,[Disk Capacity MB] = p.PropertyXml.value('(/Root//Property[@Guid="A90BE2DA-CEB3-7F1C-4C8A-6D09A6644650"])[1]','nvarchar(max)') 
+
+  ,[Disk TypeNumber] = p.PropertyXml.value('(/Root//Property[@Guid="D2F59577-E34B-FC94-7ABA-38229C3DC2DC"])[1]','nvarchar(max)') 
+  ,[Disk Type] = p.PropertyXml.value('(/Root//Property[@Guid="5D0624B0-2899-8948-924D-3E4CB24C21F5"])[1]','nvarchar(max)') 
+ ,[File System] = p.PropertyXml.value('(/Root//Property[@Guid="689ECCA5-08F6-26C3-00E1-3F656A2AD05D"])[1]','nvarchar(max)') 
+  ,p.PropertyXml 
+FROM         vManagedEntity e
+left join vManagedEntityProperty p on p.managedentityrowid = e.ManagedEntityRowId 
+
+WHERE     (FullName LIKE '%logicaldisk%' )
+
+
+SELECT     
+  *
+FROM         vManagedEntity e
+left join vManagedEntityProperty p on p.managedentityrowid = e.ManagedEntityRowId 
+
+WHERE     (FullName LIKE '%logicaldisk%' )
+
+
+
+/*
+'data(/@Value [1]
+
+select 
+xmldata.value('data(/Batch/Presentations/Presentation/Slides/Slide[@ID="43"]/SlideVariables/SlideVariable/@Value)[1]','varchar(50)') v1,
+xmldata.value('data(/Batch/Presentations/Presentation/Slides/Slide[@ID="43"]/SlideVariables/SlideVariable/@Value)[2]','varchar(50)') v2,
+xmldata.value('data(/Batch/Presentations/Presentation/Slides/Slide[@ID="43"]/SlideVariables/SlideVariable/@Value)[3]','varchar(50)') v3,
+xmldata.value('data(/Batch/Presentations/Presentation/Slides/Slide[@ID="43"]/SlideVariables/SlideVariable/@Value)[4]','varchar(50)') v4
+FROM myDBTable
+
+
+<Batch>
+<Presentations>
+<Presentation>
+<Slides>
+<Slide ID='43'>
+<SlideVariables>
+<SlideVariable Name='v1' Value='1234'>
+<SlideVariable Name='v2' Value='2234'>
+<SlideVariable Name='v3' Value='3234'>
+<SlideVariable Name='v4' Value='4234'>
+</SlideVariables>
+</Slide>
+</Slides>
+</Presentation>
+</Presentations>
+</Batch>
+
+*/

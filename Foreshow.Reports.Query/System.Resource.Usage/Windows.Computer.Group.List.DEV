@@ -1,0 +1,29 @@
+declare @GroupList Table
+(
+ManagedEntityRowID int,
+ManagedEntityTypeRowID int,
+FullName nvarchar(max),
+DisplayName nvarchar(max)
+)
+
+insert into @GroupList
+exec FS_SRU_getGrouplist
+
+SELECT   '[ALL]' as Name
+UNION
+
+select  Name from vmanagedentity where
+name is not null and
+managedentityrowid in
+(select toplevelhostmanagedentityrowid from vmanagedentity where
+managedentityrowid in (
+select  targetmanagedentityrowid from vRelationship
+where
+(sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList where FullName Like '%Windows%'
+and FullName <> 'Microsoft.SystemCenter.DataWarehouse')
+
+)
+)
+)
+Group By Name
+Order by Name

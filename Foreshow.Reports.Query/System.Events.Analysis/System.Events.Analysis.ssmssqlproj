@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="System.Events.Analysis">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="10.2.1.111:slowhand">
+          <Created>2014-03-05T14:12:35.4199+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.1.111</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName />
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="FS_EVENTS.DEV.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_EVENTS.DEV.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_EVENTS.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_EVENTS.sql</FullPath>
+        </FileNode>
+        <FileNode Name="fn_ParseText2Table_Event.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>fn_ParseText2Table_Event.sql</FullPath>
+        </FileNode>
+        <FileNode Name="System.Event.Analysis.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>System.Event.Analysis.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

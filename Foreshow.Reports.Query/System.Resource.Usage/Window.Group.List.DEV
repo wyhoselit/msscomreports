@@ -1,0 +1,16 @@
+declare @GroupList Table
+(
+ ManagedEntityRowID int,
+ManagedEntityTypeRowID int,
+FullName nvarchar(max),
+DisplayName nvarchar(max)
+)
+
+insert into @GroupList
+exec FS_SRU_getGrouplist
+
+
+select  ManagedEntityRowID,DisplayName from @GroupList
+where FullName like '%.Windows.%' or fullname like 'Group_%'
+or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
+order by DisplayName

@@ -1,0 +1,138 @@
+ DECLARE @startdate as datetime 
+ DECLARE @enddate as datetime 
+
+select @StartDate =DATEADD(day,-7,GETDATE()) , @EndDate = GETDATE()
+
+
+if @EndDate is null set @EndDate = GETDATE()
+
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+
+
+Declare @LevelList as varchar(100)
+
+Declare @TempEvent TABLE
+(
+	Path nvarchar(max),
+	Level tinyint,
+	Time datetime,
+	RepeatCount int
+) 
+insert into @TempEvent (Path, Level , Time, RepeatCount)
+(select vManagedEntity.Path,EventLevelId,MAX(DateTime) AS LastOccuranceTime, COUNT(*) AS RepeatCount from vManagedEntity
+inner join Event.vEventRule ON Event.vEventRule.ManagedEntityRowId = vManagedEntity.ManagedEntityRowId
+INNER JOIN Event.vEvent ON Event.vEventRule.EventOriginId = Event.vEvent.EventOriginId
+WHERE (DATEADD(dd, 0, Dateadd(minute,@localZoneOffset ,datetime)) >= @StartDate and DATEADD(dd, 0, DATEDIFF(dd, 0,Dateadd(minute,@localZoneOffset ,datetime) ) )  <= @EndDate)
+
+group by vManagedEntity.Path,EventLevelId)
+Declare  @TempPerf TABLE
+ (
+	Path nvarchar(max),
+	Object nvarchar(max),
+	countername nvarchar(max),
+	Time datetime,
+	SampleCount int,
+	averagevalue float
+ )	
+insert into @TempPerf (Path, Object, countername,Time,SampleCount, averagevalue)
+select  path, objectname,countername,  max (datetime) as Datetime, sum(samplecount) as samplecount ,avg(averagevalue) as averagevalue  FROM     Perf.vPerfHourly as vPerf 
+INNER JOIN
+			   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId = vPerf.PerformanceRuleInstanceRowId 
+INNER JOIN
+			   vManagedEntity ON vPerf.ManagedEntityRowId = vManagedEntity.ManagedEntityRowId
+INNER JOIN
+			   vManagedEntityType ON vManagedEntityType.ManagedEntityTypeRowId = vManagedEntity.ManagedEntityTypeRowId INNER JOIN
+			   vManagementGroup ON vManagementGroup.ManagementGroupRowId = vManagedEntity.ManagementGroupRowId INNER JOIN
+			   vRule ON vPerformanceRuleInstance.RuleRowId = vRule.RuleRowId INNER JOIN
+			   vPerformanceRule ON vPerformanceRuleInstance.RuleRowId = vPerformanceRule.RuleRowId
+where ( ( ( ObjectName = 'Processor Information' or objectname = 'Processor'  )  and countername ='% Processor Time' and instancename = '_Total' )
+or (objectname = 'memory' and  ( countername = '% Committed Bytes In Use' or countername = 'PercentMemoryUsed' ) )  --and countername = '% Committed Bytes In Use'
+or (objectname = 'LogicalDisk' and countername = '% Free Space')) 
+ and ((DATEADD(dd, 0, DATEDIFF(dd, 0, Dateadd(minute,@localZoneOffset ,datetime) )) >= @StartDate and DATEADD(dd, 0, DATEDIFF(dd, 0, Dateadd(minute,@localZoneOffset ,datetime) ))  <= @EndDate) 
+
+ ) 
+group by path, objectname,countername
+
+ Declare  @Report TABLE
+ (
+	Server nvarchar(max)
+	,OSVersion nvarchar(max)
+           ,OSVersionOrg nvarchar(max)
+	,IPList nvarchar(max)
+           ,PhysicalMemory float
+           ,HDDSize float
+ )	
+
+insert into @report (Server, OSVersion,OSVersionOrg, PhysicalMemory ,HDDSize,IPList)
+
+select Path
+, max(Convert(nvarchar(max),OSVersion)) +', '+ max(Convert(nvarchar(max),ServicePack)) +', '+ max(Convert(nvarchar(max),SerialNumber))
+, max(Convert(nvarchar(max),OSVersion))
+,PhysicalMemory = max(Convert(float,PhysicalMemory))
+,LogicalDisk = sum(Convert(float,LogicalDisk))
+,NetworkIP = 
+STUFF( 
+	(
+ SELECT      
+           ','+Replace(T2.PropertyXML.value('.','nvarchar(256)') ,';',',') --Replace(T2.PropertyXML.value('.','nvarchar(256)') ,';',',') -- T2.PropertyXML.value('.','nvarchar(256)')  -
+ FROM         vManagedEntity e2 
+ left join vManagedEntityProperty p2 on p2.managedentityrowid = e2.ManagedEntityRowId  
+ CROSS APPLY p2.PropertyXml.nodes('/Root/Property') AS T2(PropertyXML) 
+ WHERE  todatetime is null and e2.path = temp2.path and   (Fullname LIKE '%NetworkAdapter%') 
+ and T2.PropertyXML.value('@Guid','uniqueidentifier')IN ('49F247CD-D683-260F-D3D3-179D8D78A401') 
+ and T2.PropertyXML.value('.','nvarchar(256)') is not null
+ and T2.PropertyXML.value('.','nvarchar(256)') !='' 
+and  not T2.PropertyXML.value('.','nvarchar(256)') like '%0.0.0.0%'
+ order by T2.PropertyXML.value('.','nvarchar(256)') 
+ FOR XML PATH('')  
+	
+ ) ,1,1,'')
+FROM
+(
+SELECT     
+  Path
+,          [ServicePack] = CASE
+          WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = 'BF125622-640E-901C-7C53-A32391FBA2A5') THEN
+          T.PropertyXML.value('.','nvarchar(256)') END
+,          [OSVersion] = CASE
+          WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = 'AFB4F9E6-BF48-1737-76AD-C9B3EC325B97') THEN
+          T.PropertyXML.value('.','nvarchar(256)') END
+,          [SerialNumber] = CASE
+          WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = 'A90B3983-32EA-70D8-D41C-0F5A3957639A') THEN
+          T.PropertyXML.value('.','nvarchar(256)') END
+,          [PhysicalMemory] = CASE
+          WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = 'D2012547-6EEF-FFCF-EF83-316AEFF4F079') THEN
+          T.PropertyXML.value('.','nvarchar(256)') END
+,          [LogicalDisk] = CASE
+          WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = '60C0B971-D523-6564-0BE5-E8649E194A25') THEN
+          T.PropertyXML.value('.','nvarchar(256)') END
+FROM         vManagedEntity e
+left join vManagedEntityProperty p on p.managedentityrowid = e.ManagedEntityRowId 
+CROSS APPLY p.PropertyXml.nodes('/Root/Property') AS T(PropertyXML)
+WHERE     (FullName LIKE 'Microsoft.Windows.OperatingSystem:%' or FullName LIKE 'microsoft.windows.%logicaldisk%' )
+and T.PropertyXML.value('@Guid','uniqueidentifier')IN ('BF125622-640E-901C-7C53-A32391FBA2A5'
+,'AFB4F9E6-BF48-1737-76AD-C9B3EC325B97'
+,'A90B3983-32EA-70D8-D41C-0F5A3957639A'
+,'D2012547-6EEF-FFCF-EF83-316AEFF4F079'
+,'60C0B971-D523-6564-0BE5-E8649E194A25')
+) temp2  where 1 =1
+
+group by Path
+
+
+
+
+
+
+
+select Server,OSVersion,PhysicalMemory, isnull( IPList, '') as IPList , isnull( HDDSize, 0) as HDSize
+,isnull( (select averagevalue from @TempPerf where Path = r.Server and Object ='LogicalDisk') ,0) as HDDFree
+,isnull( (select top 1 averagevalue from @TempPerf where Path = r.Server and Object like 'Processor%'),0) as CPUUsage 
+,isnull( (select  top 1  averagevalue from @TempPerf where Path = r.Server and Object ='Memory'), 0)  as MEMUsage 
+,isnull((select sum(RepeatCount) from @TempEvent where Path like '%'+r.Server+'%'),0) as EventCount
+from @report as r
+where 1=1

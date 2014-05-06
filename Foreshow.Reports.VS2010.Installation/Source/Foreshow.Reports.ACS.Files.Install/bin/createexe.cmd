@@ -1,0 +1,1 @@
+.\ILMerge /target:winexe /out:ACS.FILES.Audit\ACS.FILES.Audit.exe Release\ACS.FILES.Audit.exe Release\Microsoft.EnterpriseManagement.OperationsManager.Common.dll Release\ACS.FILES.Audit.XmlSerializers.dll Release\Microsoft.EnterpriseManagement.OperationsManager.dll

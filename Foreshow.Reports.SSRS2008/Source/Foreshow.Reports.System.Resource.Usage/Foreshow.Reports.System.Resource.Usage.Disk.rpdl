@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ParameterBlock xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings" columns="6">
+  <Controls>
+    <Control rowSpan="4" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+      <ReportParameters>
+        <ReportParameter name="TimeZone" binding="TimeZone">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
+        </ReportParameter>
+        <ReportParameter name="TimeZoneName" binding="TimeZoneName" />
+        <ReportParameter name="StartDate_BaseType" binding="StartDate_BaseType" />
+        <ReportParameter name="StartDate_BaseValue" binding="StartDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.StartDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="StartDate_OffsetType" binding="StartDate_OffsetType" />
+        <ReportParameter name="StartDate_OffsetValue" binding="StartDate_OffsetValue" />
+        <ReportParameter name="EndDate_BaseType" binding="EndDate_BaseType" />
+        <ReportParameter name="EndDate_BaseValue" binding="EndDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EndDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="EndDate_OffsetType" binding="EndDate_OffsetType" />
+        <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="4" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="PerfHours">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.PerfHours</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox" columnSpan="1">
+      <ReportParameters>
+        <ReportParameter name="UserGroup">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserGroup</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="4" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="Servers">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown">
+      <ReportParameters>
+        <ReportParameter name="DISKSLA">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DISKSLA</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.BooleanPicker">
+      <ReportParameters>
+        <ReportParameter name="SLAOnly">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.SLAOnly</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+  </Controls>
+</ParameterBlock>

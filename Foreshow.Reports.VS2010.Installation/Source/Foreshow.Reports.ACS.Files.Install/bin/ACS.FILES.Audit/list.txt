@@ -1,0 +1,11 @@
+Z:.
+│  ACS.FILES.Audit.exe
+│  福秀-檔案稽核報表.pdf
+│  福秀-檔案稽核報表.pps
+│  
+└─Sample
+        Windows 檔案成功存取紀錄_ALL.pdf
+        Windows 檔案成功存取紀錄_ALL_RAW.pdf
+        Windows 檔案成功存取紀錄_file.pdf
+        Windows 檔案成功存取紀錄_file_raw.pdf
+        

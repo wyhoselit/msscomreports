@@ -1,0 +1,279 @@
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner"><DataSources><DataSource Name="DataWarehouseMain"><DataSourceReference>Data Warehouse Main</DataSourceReference><rd:DataSourceID>e4235c51-407f-4065-8519-a1e57374bc45</rd:DataSourceID></DataSource></DataSources><ReportParameters><ReportParameter Name="LT_Report"><DataType>String</DataType><DefaultValue><DataSetReference><DataSetName>LT_Report_Query</DataSetName><ValueField>ValueXml</ValueField></DataSetReference></DefaultValue><ValidValues><DataSetReference><DataSetName>LT_Report_Query</DataSetName><ValueField>ValueXml</ValueField><LabelField>ValueName</LabelField></DataSetReference></ValidValues><Hidden>true</Hidden></ReportParameter><ReportParameter Name="LT_Table"><DataType>String</DataType><DefaultValue><DataSetReference><DataSetName>LT_Table_Query</DataSetName><ValueField>ValueXml</ValueField></DataSetReference></DefaultValue><ValidValues><DataSetReference><DataSetName>LT_Table_Query</DataSetName><ValueField>ValueXml</ValueField><LabelField>ValueName</LabelField></DataSetReference></ValidValues><Hidden>true</Hidden></ReportParameter><ReportParameter Name="CurrentIntervalStartDate_BaseType"><DataType>String</DataType><Prompt>[Current Interval Start Date Base]</Prompt></ReportParameter><ReportParameter Name="CurrentIntervalStartDate_BaseValue"><DataType>DateTime</DataType><Prompt>[Current Interval Start Date]</Prompt></ReportParameter><ReportParameter Name="CurrentIntervalStartDate_OffsetType"><DataType>String</DataType><Prompt>[Current Interval Start Date Offset Type]</Prompt></ReportParameter><ReportParameter Name="CurrentIntervalStartDate_OffsetValue"><DataType>Integer</DataType><AllowBlank>true</AllowBlank><Prompt>[Current Interval Start Date Offset]</Prompt></ReportParameter><ReportParameter Name="PreviousIntervalStartDate_BaseType"><DataType>String</DataType><Prompt>[Previous Interval Start Date Base]</Prompt></ReportParameter><ReportParameter Name="PreviousIntervalStartDate_BaseValue"><DataType>DateTime</DataType><Prompt>[Previous Interval Start Date]</Prompt></ReportParameter><ReportParameter Name="PreviousIntervalStartDate_OffsetType"><DataType>String</DataType><Prompt>[Previous Interval Start Date Offset Type]</Prompt></ReportParameter><ReportParameter Name="PreviousIntervalStartDate_OffsetValue"><DataType>Integer</DataType><AllowBlank>true</AllowBlank><Prompt>[Previous Interval Start Date Offset]</Prompt></ReportParameter><ReportParameter Name="TimeZone"><DataType>String</DataType><Prompt>[Time Zone]</Prompt></ReportParameter><ReportParameter Name="TimeZoneName"><DataType>String</DataType><Nullable>true</Nullable><AllowBlank>true</AllowBlank><Prompt>[Time Zone Name]</Prompt></ReportParameter><ReportParameter Name="N"><DataType>Integer</DataType><DefaultValue><Values><Value>10</Value></Values></DefaultValue><Prompt>[Top 'N' Error Groups Growth And Resolution]</Prompt></ReportParameter><ReportParameter Name="IntervalDurationInDays"><DataType>Integer</DataType><DefaultValue><Values><Value>7</Value></Values></DefaultValue><Prompt>[Interval Duration in Days]</Prompt></ReportParameter></ReportParameters><rd:DrawGrid>true</rd:DrawGrid><InteractiveWidth>8.5in</InteractiveWidth><rd:GridSpacing>0.05in</rd:GridSpacing><rd:SnapToGrid>true</rd:SnapToGrid><Body><ReportItems><Chart Name="ErrorGroupGrowthChart"><Legend><Style><BorderStyle><Default>Solid</Default></BorderStyle><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><BackgroundColor>White</BackgroundColor><BackgroundGradientEndColor>Gainsboro</BackgroundGradientEndColor><BackgroundGradientType>TopBottom</BackgroundGradientType></Style><Position>BottomRight</Position><Layout>Table</Layout></Legend><Subtype>Plain</Subtype><Title><Caption>=Code.GetLocTable("LT_Report").GetString("R.GraphTitleLabel", "[Top N Error Groups Growth and Resolution Graph]")</Caption><Style><FontFamily>Tahoma</FontFamily><FontWeight>700</FontWeight><FontSize>8pt</FontSize></Style></Title><Height>3in</Height><CategoryAxis><Axis><Title><Caption>=Code.GetLocTable("LT_Report").GetString("R.Graph.XAxisLabel", "[Serial Number]")</Caption></Title><Style><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize></Style><MajorGridLines><ShowGridLines>true</ShowGridLines><Style><BorderStyle><Default>Solid</Default></BorderStyle></Style></MajorGridLines><MinorGridLines><Style><BorderStyle><Default>Solid</Default></BorderStyle></Style></MinorGridLines><MajorTickMarks>Outside</MajorTickMarks><Min>1</Min><Margin>true</Margin><Visible>true</Visible></Axis></CategoryAxis><PointWidth>0</PointWidth><Left>0.125in</Left><DataElementOutput>NoOutput</DataElementOutput><ThreeDProperties/><DataSetName>ErrorGroupQuery</DataSetName><SeriesGroupings><SeriesGrouping><StaticSeries><StaticMember><Label>=Code.GetLocTable("LT_Table").GetString("RT.Legend.CrashCountPercentileIncrease", "[Crash Count Percentile Increase]")</Label></StaticMember></StaticSeries></SeriesGrouping></SeriesGroupings><Top>2.65in</Top><PlotArea><Style><BorderStyle><Default>Solid</Default></BorderStyle><BackgroundColor>White</BackgroundColor><BackgroundGradientEndColor>Gainsboro</BackgroundGradientEndColor><BackgroundGradientType>TopBottom</BackgroundGradientType></Style></PlotArea><ValueAxis><Axis><Title><Caption>=Code.GetLocTable("LT_Report").GetString("R.Graph.YAxisLabel", "[Crash Count Percentile Increase]")</Caption><Style><FontFamily>tahoma</FontFamily><FontWeight>600</FontWeight><FontSize>8pt</FontSize></Style></Title><Style><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize></Style><MajorGridLines><ShowGridLines>true</ShowGridLines><Style><BorderStyle><Default>Solid</Default></BorderStyle></Style></MajorGridLines><MinorGridLines><Style><BorderStyle><Default>Solid</Default></BorderStyle></Style></MinorGridLines><MajorTickMarks>Outside</MajorTickMarks><CrossAt>0</CrossAt><Margin>true</Margin><Visible>true</Visible><Scalar>true</Scalar></Axis></ValueAxis><ZIndex>6</ZIndex><Type>Bar</Type><Width>8.25in</Width><CategoryGroupings><CategoryGrouping><DynamicCategories><Grouping Name="errorGroupIdGroup"><DataElementOutput>NoOutput</DataElementOutput><GroupExpressions><GroupExpression>=Fields!SerialNumber.Value</GroupExpression></GroupExpressions></Grouping><Label>=Fields!SerialNumber.Value.ToString()</Label></DynamicCategories></CategoryGrouping></CategoryGroupings><Palette>SemiTransparent</Palette><ChartData><ChartSeries><DataPoints><DataPoint><DataValues><DataValue><Value>=Sum(Fields!CrashCountPercentileIncrease.Value)</Value></DataValue></DataValues><DataLabel><Style><FontFamily>Tahoma</FontFamily><FontWeight>600</FontWeight><FontSize>8pt</FontSize></Style><Visible>true</Visible></DataLabel><Style><BackgroundColor>CornflowerBlue</BackgroundColor><BackgroundGradientEndColor>Blue</BackgroundGradientEndColor><BackgroundGradientType>TopBottom</BackgroundGradientType></Style><Marker><Size>6pt</Size></Marker><DataElementOutput>NoOutput</DataElementOutput></DataPoint></DataPoints></ChartSeries></ChartData><Style><BackgroundColor>White</BackgroundColor></Style></Chart><List Name="list1"><DataElementOutput>Output</DataElementOutput><Left>0.15in</Left><ReportItems><Image Name="image1"><Sizing>AutoSize</Sizing><Left>0.05in</Left><MIMEType>image/png</MIMEType><Top>0.05in</Top><ZIndex>3</ZIndex><Width>0.25in</Width><Source>External</Source><Style><PaddingLeft>4pt</PaddingLeft><BorderColor><Default>DarkGray</Default></BorderColor><PaddingTop>2pt</PaddingTop></Style><Height>0.4in</Height><Value>../reports_icon.png</Value></Image><Table Name="ErrorGroupsTable"><DataElementOutput>Output</DataElementOutput><DetailDataElementName>ErrorGroup</DetailDataElementName><DataSetName>ErrorGroupQuery</DataSetName><Top>0.45in</Top><ZIndex>2</ZIndex><Details><TableRows><TableRow><TableCells><TableCell><ReportItems><Textbox Name="textbox21"><DataElementOutput>Output</DataElementOutput><rd:DefaultName>textbox21</rd:DefaultName><ZIndex>8</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>SerialNumber</DataElementName><Value>=Code.FormatNumber("G", Fields!SerialNumber.Value)</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox46"><DataElementOutput>Output</DataElementOutput><ZIndex>7</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>ApplicationName</DataElementName><Value>=Fields!ApplicationName.Value</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox19"><DataElementOutput>Output</DataElementOutput><ZIndex>6</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>ApplicationVersion</DataElementName><Value>=Fields!ApplicationVersion.Value</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox47"><DataElementOutput>Output</DataElementOutput><ZIndex>5</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>ErrorGroupId</DataElementName><Value>=Fields!ErrorGroupId.Value</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox12"><DataElementOutput>Output</DataElementOutput><ZIndex>4</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>CurrentCrashCount</DataElementName><Value>=Code.FormatNumber("G", Fields!CurrentCrashCount.Value)</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox13"><DataElementOutput>Output</DataElementOutput><ZIndex>3</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><Format>#.00</Format><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>CurrentAverageDailyCrashCount</DataElementName><Value>=Code.FormatNumber("N2", Fields!CurrentAverageDailyCrashCount.Value )</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox16"><DataElementOutput>Output</DataElementOutput><ZIndex>2</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>PreviousCrashCount</DataElementName><Value>=Code.FormatNumber("G", Fields!PreviousCrashCount.Value)</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox17"><DataElementOutput>Output</DataElementOutput><ZIndex>1</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><Format>#.00</Format><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>PreviousAverageDailyCrashCount</DataElementName><Value>=Code.FormatNumber("N2", Fields!PreviousAverageDailyCrashCount.Value )</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox50"><DataElementOutput>Output</DataElementOutput><Style><BorderStyle><Default>Solid</Default></BorderStyle><PaddingLeft>2pt</PaddingLeft><BorderWidth><Default>0.5pt</Default></BorderWidth><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><BorderColor><Default>DarkGray</Default></BorderColor><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>CrashCountPercentileIncrease</DataElementName><Value>=FormatNumber(Fields!CrashCountPercentileIncrease.Value, 2) &amp; "%"</Value></Textbox></ReportItems></TableCell></TableCells><Height>0.45in</Height></TableRow></TableRows><Sorting><SortBy><SortExpression>=Fields!SerialNumber.Value</SortExpression><Direction>Ascending</Direction></SortBy></Sorting></Details><DetailDataCollectionName>ErrorGroups</DetailDataCollectionName><Header><TableRows><TableRow><TableCells><TableCell><ReportItems><Textbox Name="textbox20"><DataElementOutput>NoOutput</DataElementOutput><rd:DefaultName>textbox20</rd:DefaultName><ZIndex>17</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.SerialNumberLabel", "[Serial Number Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox55"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>16</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!ApplicationName.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.ApplicationNameLabel", "[Application Name Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox18"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>15</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!ApplicationVersion.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.ApplicationVersionLabel", "[Application Version Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox56"><ZIndex>14</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>ErrorGroupId</DataElementName><UserSort><SortExpression>=Fields!ErrorGroupId.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.ErrorGroupIdLabel", "[Error Group Id Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox10"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>13</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!CurrentCrashCount.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.CurrentCrashCountLabel", "[Current Crash Count Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox11"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>12</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!CurrentAverageDailyCrashCount.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.CurrentAverageDailyCrashCountLabel", "[Current Average Daily Crash Count Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox14"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>11</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!PreviousCrashCount.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.PreviousCrashCountLabel", "[Previous Crash Count Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox15"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>10</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!PreviousAverageDailyCrashCount.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.PreviousAverageDailyCrashCountLabel", "[Previous Average Daily Crash Count Column Label]")</Value></Textbox></ReportItems></TableCell><TableCell><ReportItems><Textbox Name="textbox59"><DataElementOutput>NoOutput</DataElementOutput><ZIndex>9</ZIndex><Style><BorderStyle><Default>Solid</Default></BorderStyle><TextAlign>Center</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><BorderColor><Default>DimGray</Default></BorderColor><BackgroundColor>Gray</BackgroundColor><Color>White</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><UserSort><SortExpression>=Fields!CrashCountPercentileIncrease.Value</SortExpression></UserSort><Value>=Code.GetLocTable("LT_Table").GetString("RT.Column.CrashCountPercentileIncreaseLabel", "[Crash Count Precentile Increase Column Label]")</Value></Textbox></ReportItems></TableCell></TableCells><Height>0.25in</Height></TableRow></TableRows><RepeatOnNewPage>true</RepeatOnNewPage></Header><TableColumns><TableColumn><Width>0.55675in</Width></TableColumn><TableColumn><Width>2.02454in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn><TableColumn><Width>0.80982in</Width></TableColumn></TableColumns><DataElementName>ErrorGroupsTable</DataElementName><Height>0.7in</Height></Table><Textbox Name="textbox36"><Left>0.3in</Left><DataElementOutput>Output</DataElementOutput><Top>0.05in</Top><rd:DefaultName>textbox36</rd:DefaultName><ZIndex>1</ZIndex><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontWeight>700</FontWeight><VerticalAlign>Bottom</VerticalAlign><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>AttributeNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>Name</DataElementName><Height>0.2in</Height><Value>=Code.FormatString(Code.GetLocTable("LT_Report").GetString("R.TableHeaderLine1", "[Top N Error Groups Growth And Resolution Data Table Header]")) </Value></Textbox><Textbox Name="textbox72"><Left>0.3in</Left><DataElementOutput>Output</DataElementOutput><Top>0.25in</Top><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>AttributeNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>Path</DataElementName><Height>0.2in</Height><Value>=Code.FormatString(Code.GetLocTable("LT_Report").GetString("R.TableSubHeaderLine1", "[Top N Error Groups Growth And Resolution Data Table Sub-Header]"))</Value></Textbox></ReportItems><DataSetName>ErrorGroupQuery</DataSetName><Top>5.75in</Top><ZIndex>5</ZIndex><Width>8.25003in</Width><Grouping Name="Object"><GroupExpressions><GroupExpression>=""</GroupExpression></GroupExpressions></Grouping><DataElementName>TopNErrorGroupsGrowthAndResolutionDetails</DataElementName><Height>1.25in</Height></List><Rectangle Name="RptSpacerHeader"><Left>0.15in</Left><Top>1.5in</Top><ZIndex>4</ZIndex><Width>8.05in</Width><Style><BorderStyle><Bottom>Solid</Bottom></BorderStyle><BorderColor><Default>DarkGray</Default></BorderColor><BackgroundColor>Gainsboro</BackgroundColor></Style><Height>0.05in</Height></Rectangle><Rectangle Name="RptHeader"><Left>0.15in</Left><ReportItems><Textbox Name="reportDescriptionTitle"><DataElementOutput>NoOutput</DataElementOutput><Top>0.3in</Top><ZIndex>1</ZIndex><Width>8in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><VerticalAlign>Middle</VerticalAlign><Color>DimGray</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.DescriptionTitle", "[Click on plus sign to see a full description for this report]")</Value></Textbox><Textbox Name="reportTitle"><Left>0.2in</Left><DataElementOutput>Output</DataElementOutput><Top>0.05in</Top><Width>7.8in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontWeight>700</FontWeight><FontSize>11pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>Title</DataElementName><Height>0.25in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.Title", "[Top N Error Groups Growth And Resolution]")</Value></Textbox></ReportItems><Top>0.75in</Top><ZIndex>3</ZIndex><Width>8.05in</Width><Style><BackgroundColor>Gainsboro</BackgroundColor></Style><Height>0.55in</Height></Rectangle><Rectangle Name="RptExtdHeader"><Left>0.15in</Left><ReportItems><Textbox Name="reportDescription"><Left>0.2in</Left><DataElementOutput>NoOutput</DataElementOutput><Width>7.8in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Value>=Code.GetLocTable("LT_Report").GetString("R.Description", "[The Top N Error Groups Growth And ResolutionReport gives an overview of trend of non-availability of error groups over period of time..]") </Value></Textbox></ReportItems><Top>1.3in</Top><ZIndex>2</ZIndex><Visibility><ToggleItem>reportDescriptionTitle</ToggleItem><Hidden>true</Hidden></Visibility><Width>8.05in</Width><Style><BackgroundColor>Gainsboro</BackgroundColor></Style><Height>0.2in</Height></Rectangle><Image Name="banner_image"><Sizing>AutoSize</Sizing><Left>0.15in</Left><MIMEType/><Top>0.1in</Top><ZIndex>1</ZIndex><Width>8.05in</Width><Source>External</Source><Style/><Height>0.64583in</Height><Value>../banner_portrait.jpg</Value></Image><Rectangle Name="RptParamHeader"><Left>0.15in</Left><ReportItems><Textbox Name="textbox4"><Left>1.95in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.45in</Top><ZIndex>12</ZIndex><Width>6.05in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>
+              =Code.FormatString(
+              Code.GetLocTable("LT_Report").GetString("R.PreviousStartEndTimeFormat", "{0} - {1}"),
+              Code.FormatDateTime("g", Code.GetReportPreviousStartDate()),
+              Code.FormatDateTime("g", Code.GetReportPreviousStartDate().AddDays(Parameters!IntervalDurationInDays.Value))
+              )
+            </Value></Textbox><Textbox Name="textbox5"><Left>1.85in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.45in</Top><ZIndex>11</ZIndex><Width>0.1in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>:</Value></Textbox><Textbox Name="textbox8"><Left>0.25in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.45in</Top><ZIndex>10</ZIndex><Width>1.6in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.PreviousStartEndTimeLabel", "[Report Previous Start/End Time Label]")</Value></Textbox><Textbox Name="textbox3"><Left>1.85in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.65in</Top><ZIndex>9</ZIndex><Width>0.1in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>:</Value></Textbox><Textbox Name="textbox6"><Left>1.95in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.65in</Top><ZIndex>8</ZIndex><Width>6.05in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.FormatNumber("G", Parameters!N.Value)</Value></Textbox><Textbox Name="textbox9"><Left>0.25in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.65in</Top><ZIndex>7</ZIndex><Width>1.6in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.NLabel", "[N Label]")</Value></Textbox><Textbox Name="textbox28"><Left>1.95in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.25in</Top><ZIndex>6</ZIndex><Width>6.05in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>
+              =Code.FormatString(
+              Code.GetLocTable("LT_Report").GetString("R.CurrentStartEndTimeFormat", "{0} - {1}"),
+              Code.FormatDateTime("g", Code.GetReportCurrentStartDate()),
+              Code.FormatDateTime("g", Code.GetReportCurrentStartDate().AddDays(Parameters!IntervalDurationInDays.Value))
+              )
+            </Value></Textbox><Image Name="parameterBottomImage"><Sizing>AutoSize</Sizing><MIMEType/><Top>0.95in</Top><ZIndex>5</ZIndex><Source>External</Source><Style/><Value>../gradient_portrait.gif</Value></Image><Textbox Name="ReportGeneratedTime"><Left>1.95in</Left><DataElementOutput>Output</DataElementOutput><CanShrink>true</CanShrink><Top>0.05in</Top><ZIndex>4</ZIndex><Width>6.05in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><DataElementStyle>ElementNormal</DataElementStyle><CanGrow>true</CanGrow><DataElementName>Created</DataElementName><Height>0.2in</Height><Value>=Code.FormatDateTime("g", Code.ToReportDate(DateTime.UtcNow))</Value></Textbox><Textbox Name="textbox7"><Left>1.85in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.25in</Top><ZIndex>3</ZIndex><Width>0.1in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>:</Value></Textbox><Textbox Name="textbox2"><Left>1.85in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.05in</Top><ZIndex>2</ZIndex><Width>0.1in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>:</Value></Textbox><Textbox Name="textbox1"><Left>0.25in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.05in</Top><ZIndex>1</ZIndex><Width>1.6in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.GeneratedTimeLabel", "[Report Generated Time Label]")</Value></Textbox><Textbox Name="textbox26"><Left>0.25in</Left><DataElementOutput>NoOutput</DataElementOutput><CanShrink>true</CanShrink><Top>0.25in</Top><Width>1.6in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Height>0.2in</Height><Value>=Code.GetLocTable("LT_Report").GetString("R.CurrentStartEndTimeLabel", "[Report Current Start/End Time Label]")</Value></Textbox></ReportItems><Top>1.55in</Top><Width>8.05in</Width><Height>1in</Height></Rectangle></ReportItems><Height>8.75in</Height></Body><rd:ReportID>8f50a391-ada0-4f57-9df7-47abe174f994</rd:ReportID><DataSets><DataSet Name="LT_Report_Query"><Query><CommandType>StoredProcedure</CommandType><CommandText>ReportDisplayStringGet</CommandText><QueryParameters><QueryParameter Name="@ManagementGroupGuid"><Value>=Code.GetCallingManagementGroupId()</Value></QueryParameter><QueryParameter Name="@ManagementPackSystemName"><Value>Microsoft.SystemCenter.ClientMonitoring.Views.Internal</Value></QueryParameter><QueryParameter Name="@ReportSystemName"><Value>Microsoft.SystemCenter.CM.AEM.Views.Internal.DataWarehouse.Report.TopNErrorGroupsGrowth</Value></QueryParameter><QueryParameter Name="@LanguageCode"><Value>=Code.GetReportLocLanguageCode()</Value></QueryParameter><QueryParameter Name="@Scope"><Value>R.%</Value></QueryParameter></QueryParameters><DataSourceName>DataWarehouseMain</DataSourceName></Query><Fields><Field Name="ValueXml"><DataField>XML_F52E2B61-18A1-11d1-B105-00805F49916B</DataField></Field><Field Name="ValueName"><Value>="LT"</Value></Field></Fields></DataSet><DataSet Name="LT_Table_Query"><Query><CommandType>StoredProcedure</CommandType><CommandText>ReportDisplayStringGet</CommandText><QueryParameters><QueryParameter Name="@ManagementGroupGuid"><Value>=Code.GetCallingManagementGroupId()</Value></QueryParameter><QueryParameter Name="@ManagementPackSystemName"><Value>Microsoft.SystemCenter.ClientMonitoring.Views.Internal</Value></QueryParameter><QueryParameter Name="@ReportSystemName"><Value>Microsoft.SystemCenter.CM.AEM.Views.Internal.DataWarehouse.Report.TopNErrorGroupsGrowth</Value></QueryParameter><QueryParameter Name="@LanguageCode"><Value>=Code.GetReportLocLanguageCode()</Value></QueryParameter><QueryParameter Name="@Scope"><Value>RT.%</Value></QueryParameter></QueryParameters><DataSourceName>DataWarehouseMain</DataSourceName></Query><Fields><Field Name="ValueXml"><rd:TypeName>System.String</rd:TypeName><DataField>XML_F52E2B61-18A1-11d1-B105-00805F49916B</DataField></Field><Field Name="ValueName"><Value>="LT"</Value></Field></Fields></DataSet><DataSet Name="ErrorGroupQuery"><Query><rd:UseGenericDesigner>true</rd:UseGenericDesigner><CommandText>IF (@N &lt;= 0) 
+BEGIN
+  SET @N = 1
+END
+
+DECLARE @CurrentIntervalStartDailyDate DateTime, @CurrentIntervalEndDailyDate DateTime
+EXEC dbo.AemGetDailyAggregationDate @CurrentIntervalStartDate, @CurrentIntervalStartDailyDate out
+SET @CurrentIntervalEndDailyDate = DATEADD(DAY, @IntervalDurationInDays, @CurrentIntervalStartDailyDate)
+
+DECLARE @PreviousIntervalStartDailyDate DateTime, @PreviousIntervalEndDailyDate DateTime
+EXEC dbo.AemGetDailyAggregationDate @PreviousIntervalStartDate, @PreviousIntervalStartDailyDate out
+SET @PreviousIntervalEndDailyDate = DATEADD(DAY, @IntervalDurationInDays, @PreviousIntervalStartDailyDate)
+
+CREATE TABLE #TempErrorGroupDailyData(
+  ErrorGroupRowId int, 
+  [DateTime] datetime, 
+  CrashCount int, 
+  AverageDailyCrashCount float
+)
+
+INSERT INTO #TempErrorGroupDailyData
+  SELECT
+      vErrGrpDaily.ErrorGroupRowId AS ErrorGroupRowId
+    , @CurrentIntervalStartDailyDate
+    , SUM(vErrGrpDaily.CrashCount) AS CrashCount
+    , SUM(vErrGrpDaily.CrashCount) * 1.0 /  @IntervalDurationInDays AS AverageDailyCrashCount
+  FROM [CM].[vCMAemErrorGroupDaily] vErrGrpDaily
+  WHERE DATEDIFF(DAY, @CurrentIntervalStartDailyDate, vErrGrpDaily.[DateTime]) &gt; = 0 AND
+        DATEDIFF(DAY, vErrGrpDaily.[DateTime], @CurrentIntervalEndDailyDate) &gt; 0
+  GROUP BY vErrGrpDaily.ErrorGroupRowId
+
+INSERT INTO #TempErrorGroupDailyData 
+  SELECT 
+      vErrGrpDaily.ErrorGroupRowId AS ErrorGroupRowId
+    , @PreviousIntervalStartDailyDate
+    , SUM(vErrGrpDaily.CrashCount) AS CrashCount
+    , SUM(vErrGrpDaily.CrashCount) * 1.0 /  @IntervalDurationInDays AS AverageDailyCrashCount
+  FROM [CM].[vCMAemErrorGroupDaily] vErrGrpDaily
+  WHERE DATEDIFF(DAY, @PreviousIntervalStartDailyDate, vErrGrpDaily.[DateTime]) &gt; = 0 AND
+        DATEDIFF(DAY, vErrGrpDaily.[DateTime], @PreviousIntervalEndDailyDate) &gt; 0
+  GROUP BY vErrGrpDaily.ErrorGroupRowId
+
+INSERT INTO #TempErrorGroupDailyData 
+  SELECT
+      t1.ErrorGroupRowId AS ErrorGroupRowId
+    , @CurrentIntervalStartDailyDate
+    , NULL
+    , 0
+  FROM #TempErrorGroupDailyData t1
+  WHERE NOT EXISTS (
+      SELECT * 
+      FROM #TempErrorGroupDailyData t2 
+      WHERE t2.ErrorGroupRowId = t1.ErrorGroupRowId 
+        AND t2.[DateTime] = @CurrentIntervalStartDailyDate
+  )
+
+INSERT INTO #TempErrorGroupDailyData 
+  SELECT
+      t1.ErrorGroupRowId AS ErrorGroupRowId
+    , @PreviousIntervalStartDailyDate
+    , NULL
+    , 0
+  FROM #TempErrorGroupDailyData t1
+  WHERE NOT EXISTS (
+      SELECT * 
+      FROM #TempErrorGroupDailyData t2 
+      WHERE t2.ErrorGroupRowId = t1.ErrorGroupRowId 
+        AND t2.[DateTime] = @PreviousIntervalStartDailyDate
+  )
+
+UPDATE #TempErrorGroupDailyData
+SET CrashCount = NULL
+WHERE CrashCount = 0;
+
+CREATE TABLE #TempTopNErrorGroupsGrowthData(
+    ErrorGroupRowId int,
+    CurrentCrashCount int,
+    CurrentAverageDailyCrashCount float,
+    PreviousCrashCount int,
+    PreviousAverageDailyCrashCount float,
+    CrashCountPercentileIncrease float
+)
+
+CREATE TABLE #TempTopNErrorGroupsGrowthDataWithId(
+    SerialNumber int identity(1, 1),
+    ApplicationName nvarchar(256),
+    ApplicationVersion nvarchar(256),
+    ErrorGroupId nvarchar(40),
+    CurrentCrashCount int,
+    CurrentAverageDailyCrashCount float,
+    PreviousCrashCount int,
+    PreviousAverageDailyCrashCount float,
+    CrashCountPercentileIncrease float
+)
+
+INSERT INTO #TempTopNErrorGroupsGrowthData(
+    ErrorGroupRowId, 
+    CurrentCrashCount, 
+    CurrentAverageDailyCrashCount,
+    PreviousCrashCount,
+    PreviousAverageDailyCrashCount,
+    CrashCountPercentileIncrease)
+  SELECT TOP (@N)
+      t1.ErrorGroupRowId
+    , ISNULL(t2.CrashCount, 0) AS CurrentCrashCount
+    , t2.AverageDailyCrashCount AS CurrentAverageDailyCrashCount
+    , ISNULL(t1.CrashCount, 0) AS PreviousCrashCount
+    , t1.AverageDailyCrashCount AS PreviousAverageDailyCrashCount
+    , ISNULL(
+        (t2.CrashCount - t1.CrashCount) * 100.00 / t1.CrashCount, 
+        ISNULL(t2.CrashCount * 100.00 / t2.CrashCount, 
+          ISNULL(t1.CrashCount * -100.00 / t1.CrashCount, 0.00))) AS CrashCountPercentileIncrease
+  FROM #TempErrorGroupDailyData t1
+    JOIN #TempErrorGroupDailyData t2 ON t1.ErrorGroupRowId = t2.ErrorGroupRowId
+  WHERE t2.[DateTime] = @CurrentIntervalStartDailyDate
+    AND t1.[DateTime] = @PreviousIntervalStartDailyDate
+  ORDER BY CrashCountPercentileIncrease DESC
+
+DROP TABLE #TempErrorGroupDailyData
+
+INSERT INTO #TempTopNErrorGroupsGrowthDataWithId(
+    ApplicationName,
+    ApplicationVersion,
+    ErrorGroupId, 
+    CurrentCrashCount, 
+    CurrentAverageDailyCrashCount,
+    PreviousCrashCount,
+    PreviousAverageDailyCrashCount,
+    CrashCountPercentileIncrease)
+  SELECT
+      UPPER(SUBSTRING(tbApp.ApplicationName, 1, 1)) + LOWER(SUBSTRING(tbApp.ApplicationName, 2, LEN(tbApp.ApplicationName))) AS ApplicationName
+    , LOWER(tbApp.ApplicationVersion) AS ApplicationVersion
+    , ISNULL(CONVERT(NVARCHAR(40), tbErr.BucketId), 
+        CONVERT(NVARCHAR(40), tbErr.ErrorGroupManagedEntityId)) as ErrorGroupId
+    , nd.CurrentCrashCount
+    , ROUND(nd.CurrentAverageDailyCrashCount, 2) AS CurrentAverageDailyCrashCount
+    , nd.PreviousCrashCount
+    , ROUND(nd.PreviousAverageDailyCrashCount, 2) AS PreviousAverageDailyCrashCount
+    , ROUND(nd.CrashCountPercentileIncrease, 2) AS CrashCountPercentileIncrease
+  FROM #TempTopNErrorGroupsGrowthData nd
+    JOIN [dbo].AemErrorGroup tbErr ON tbErr.ErrorGroupRowId = nd.ErrorGroupRowId
+    JOIN [dbo].AemApplication tbApp ON tbApp.ApplicationRowId = tbErr.ApplicationRowId
+  ORDER BY ApplicationName ASC, ApplicationVersion DESC
+
+DROP TABLE #TempTopNErrorGroupsGrowthData
+
+SELECT 
+    SerialNumber
+  , ApplicationName
+  , ApplicationVersion
+  , ErrorGroupId
+  , CurrentCrashCount
+  , CurrentAverageDailyCrashCount
+  , PreviousCrashCount
+  , PreviousAverageDailyCrashCount
+  , CrashCountPercentileIncrease
+FROM #TempTopNErrorGroupsGrowthDataWithId
+
+DROP TABLE #TempTopNErrorGroupsGrowthDataWithId</CommandText><QueryParameters><QueryParameter Name="@N"><Value>=Parameters!N.Value</Value></QueryParameter><QueryParameter Name="@CurrentIntervalStartDate"><Value>=Code.ToDbDate(Code.GetReportCurrentStartDate())</Value></QueryParameter><QueryParameter Name="@PreviousIntervalStartDate"><Value>=Code.ToDbDate(Code.GetReportPreviousStartDate())</Value></QueryParameter><QueryParameter Name="@IntervalDurationInDays"><Value>=Parameters!IntervalDurationInDays.Value</Value></QueryParameter></QueryParameters><DataSourceName>DataWarehouseMain</DataSourceName></Query><Fields><Field Name="ApplicationName"><DataField>ApplicationName</DataField></Field><Field Name="ApplicationVersion"><DataField>ApplicationVersion</DataField></Field><Field Name="CurrentCrashCount"><DataField>CurrentCrashCount</DataField></Field><Field Name="CurrentAverageDailyCrashCount"><DataField>CurrentAverageDailyCrashCount</DataField></Field><Field Name="PreviousCrashCount"><DataField>PreviousCrashCount</DataField></Field><Field Name="PreviousAverageDailyCrashCount"><DataField>PreviousAverageDailyCrashCount</DataField></Field><Field Name="CrashCountPercentileIncrease"><DataField>CrashCountPercentileIncrease</DataField></Field><Field Name="ErrorGroupId"><DataField>ErrorGroupId</DataField></Field><Field Name="SerialNumber"><DataField>SerialNumber</DataField></Field></Fields></DataSet></DataSets><CodeModules><CodeModule>Microsoft.EnterpriseManagement.Reporting.Code, Version=6.0.0.0, Culture=neutral</CodeModule></CodeModules><Code>
+    Const LocTableStringQuery As String = "R/S[@N='{0}']/text()"
+
+    Const TimeZoneParameterName As String = "TimeZone"
+
+    Const SD_CI_BaseTypeParameterName As String = "CurrentIntervalStartDate_BaseType"
+    Const SD_CI_BaseValueParameterName As String = "CurrentIntervalStartDate_BaseValue"
+    Const SD_CI_OffsetTypeParameterName As String = "CurrentIntervalStartDate_OffsetType"
+    Const SD_CI_OffsetValueParameterName As String = "CurrentIntervalStartDate_OffsetValue"
+
+    Const SD_PI_BaseTypeParameterName As String = "PreviousIntervalStartDate_BaseType"
+    Const SD_PI_BaseValueParameterName As String = "PreviousIntervalStartDate_BaseValue"
+    Const SD_PI_OffsetTypeParameterName As String = "PreviousIntervalStartDate_OffsetType"
+    Const SD_PI_OffsetValueParameterName As String = "PreviousIntervalStartDate_OffsetValue"
+    
+    Const IsRelativeTimeSupported As Boolean = False
+    Const TimeTypeParameterName As String = "TimeType"
+    Const TimeWeekMapParameterName As String = "TimeWeekMap"
+
+    Dim LocTables As System.Collections.Generic.Dictionary(Of String, Microsoft.EnterpriseManagement.Reporting.XmlStringTable)
+    Dim ReportTimeZone As Microsoft.EnterpriseManagement.Reporting.TimeZoneCoreInformation
+
+    Dim ReportCurrentStartDate As DateTime
+    Dim ReportPreviousStartDate As DateTime
+
+    Dim ReportTime As Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTime
+    Dim ReportCulture As System.Globalization.CultureInfo
+    Dim ParameterProcessor As Microsoft.EnterpriseManagement.Reporting.ParameterProcessor
+
+    Protected Overrides Sub OnInit()
+    LocTables = new System.Collections.Generic.Dictionary(Of String, Microsoft.EnterpriseManagement.Reporting.XmlStringTable)()
+    ReportTimeZone = Nothing
+    ReportCurrentStartDate = DateTime.MinValue
+    ReportPreviousStartDate = DateTime.MinValue
+    ReportTime = Nothing
+    ReportCulture = System.Globalization.CultureInfo.GetCultureInfo(Report.User("Language"))
+    ParameterProcessor = New Microsoft.EnterpriseManagement.Reporting.ParameterProcessor(ReportCulture)
+    End Sub
+
+    Public Function GetCallingManagementGroupId() As String
+    Return Microsoft.EnterpriseManagement.Reporting.ReportingConfiguration.ManagementGroupId
+    End Function
+
+    Public Function GetReportLocLanguageCode() As String
+    Return ReportCulture.ThreeLetterWindowsLanguageName
+    End Function
+
+    Public Function GetLocTable(Name As String) As Microsoft.EnterpriseManagement.Reporting.XmlStringTable
+    Dim LocTable As Microsoft.EnterpriseManagement.Reporting.XmlStringTable
+
+    If Not LocTables.TryGetValue(Name, LocTable) Then
+    LocTable = New Microsoft.EnterpriseManagement.Reporting.XmlStringTable(LocTableStringQuery, Report.Parameters(Name).Value)
+    LocTables.Add(Name, LocTable)
+    End If
+
+    Return LocTable
+    End Function
+
+    Public Function GetReportTimeZone() As Microsoft.EnterpriseManagement.Reporting.TimeZoneCoreInformation
+    If IsNothing(ReportTimeZone) Then ReportTimeZone = Microsoft.EnterpriseManagement.Reporting.TimeZoneCoreInformation.FromValueString(Report.Parameters(TimeZoneParameterName).Value)
+    Return ReportTimeZone
+    End Function
+
+    Public Function ToDbDate(ByVal DateValue As DateTime) As DateTime
+    return GetReportTimeZone.ToUniversalTime(DateValue)
+    End Function
+
+    Public Function ToReportDate(ByVal DateValue As DateTime) As DateTime
+    return GetReportTimeZone.ToLocalTime(DateValue)
+    End Function
+
+    Public Function GetReportCurrentStartDate() As DateTime
+    If (ReportCurrentStartDate = DateTime.MinValue) Then
+    If (IsRelativeTimeSupported) Then
+    ReportCurrentStartDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(SD_CI_BaseTypeParameterName).Value, Report.Parameters(SD_CI_BaseValueParameterName).Value, Report.Parameters(SD_CI_OffsetTypeParameterName).Value, Report.Parameters(SD_CI_OffsetValueParameterName).Value, Report.Parameters(TimeTypeParameterName).Value)
+    Else
+    ReportCurrentStartDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(SD_CI_BaseTypeParameterName).Value, Report.Parameters(SD_CI_BaseValueParameterName).Value, Report.Parameters(SD_CI_OffsetTypeParameterName).Value, Report.Parameters(SD_CI_OffsetValueParameterName).Value)
+    End if
+    End If
+    return ReportCurrentStartDate
+    End Function
+
+    Public Function GetReportPreviousStartDate() As DateTime
+    If (ReportPreviousStartDate = DateTime.MinValue) Then
+    If (IsRelativeTimeSupported) Then
+    ReportPreviousStartDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(SD_PI_BaseTypeParameterName).Value, Report.Parameters(SD_PI_BaseValueParameterName).Value, Report.Parameters(SD_PI_OffsetTypeParameterName).Value, Report.Parameters(SD_PI_OffsetValueParameterName).Value, Report.Parameters(TimeTypeParameterName).Value)
+    Else
+    ReportPreviousStartDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(SD_PI_BaseTypeParameterName).Value, Report.Parameters(SD_PI_BaseValueParameterName).Value, Report.Parameters(SD_PI_OffsetTypeParameterName).Value, Report.Parameters(SD_PI_OffsetValueParameterName).Value)
+    End if
+    End If
+    return ReportPreviousStartDate
+    End Function
+    
+    Public Function FormatDateTime(Format As String, Value As DateTime) As String
+    return Value.ToString(Format, ReportCulture)
+    End Function
+
+    Public Function FormatNumber(Format As String, Value As Double) As String
+    return Value.ToString(Format, ReportCulture)
+    End Function
+
+    Public Function FormatString(Format As String, ParamArray Values() as  Object) As String
+    return String.Format(ReportCulture, Format, Values)
+    End Function
+
+    Public Function NullFormatString(Format As String, Value as  String) As String
+    return IIF(String.IsNullOrEmpty(Value), String.Empty, String.Format(ReportCulture, Format, Value))
+    End Function
+  </Code><Width>8.5in</Width><DataElementStyle>ElementNormal</DataElementStyle><InteractiveHeight>11in</InteractiveHeight><Language>en-US</Language><PageFooter><ReportItems><Textbox Name="textbox62"><Left>6.5in</Left><Top>0.1in</Top><ZIndex>1</ZIndex><Width>1.7in</Width><Style><TextAlign>Right</TextAlign><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><Color>DimGray</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Value>=Code.FormatString(Code.GetLocTable("LT_Report").GetString("R.PageFormat", "[{0}/{1}]"), Globals!PageNumber, Globals!TotalPages)</Value></Textbox><Textbox Name="textbox63"><Left>0.15in</Left><Top>0.1in</Top><Width>6.25in</Width><Style><PaddingLeft>2pt</PaddingLeft><PaddingBottom>2pt</PaddingBottom><FontFamily>Tahoma</FontFamily><FontSize>8pt</FontSize><Color>DimGray</Color><PaddingRight>2pt</PaddingRight><PaddingTop>2pt</PaddingTop></Style><CanGrow>true</CanGrow><Value>=Code.FormatString(Code.GetLocTable("LT_Report").GetString("R.TimeZoneFormat", "[{0}]"), Parameters!TimeZoneName.Value)</Value></Textbox></ReportItems><Height>0.2875in</Height><PrintOnLastPage>true</PrintOnLastPage><PrintOnFirstPage>true</PrintOnFirstPage></PageFooter></Report>

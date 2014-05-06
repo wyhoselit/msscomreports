@@ -1,0 +1,6 @@
+select *  FROM         vManagedEntity e
+	left join 
+		vManagedEntityProperty p 
+				on p.managedentityrowid = e.ManagedEntityRowId 
+				
+				where PropertyXml.value('(/Root)[1]', 'varchar(max)') LIKE    '%Ghz%'

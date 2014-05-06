@@ -1,0 +1,33 @@
+DECLARE @UserGroupMember  as varchar(100) 
+select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
+
+declare @GroupList Table
+(
+ ManagedEntityRowID int,
+ManagedEntityTypeRowID int,
+FullName nvarchar(max),
+DisplayName nvarchar(max)
+)
+
+insert into @GroupList
+exec FS_SRU_getGrouplist
+
+SELECT   '[ALL]' as Name
+UNION
+select  Name from vmanagedentity where
+name is not null and
+FullName like @UserGroupMember
+and 
+ managedentityrowid in
+(
+	select toplevelhostmanagedentityrowid from vmanagedentity where 
+	 managedentityrowid in (
+		select  targetmanagedentityrowid from vRelationship 
+			where
+			sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList)
+		)
+) 
+Group By Name
+Order by Name
+
+

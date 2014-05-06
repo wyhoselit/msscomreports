@@ -1,0 +1,56 @@
+/****** Script for SelectTopNRows command from SSMS  ******/
+SELECT TOP 1000 [ManagedEntityTypeRowId]
+      ,[ManagedEntityTypeGuid]
+      ,[ManagementPackRowId]
+      ,[ManagedEntityTypeSystemName]
+      ,[ManagedEntityTypeDefaultName]
+      ,[ManagedEntityTypeDefaultDescription]
+  FROM [OperationsManagerDWMJIB].[dbo].[vManagedEntityType]
+  
+  
+  /****** Script for SelectTopNRows command from SSMS  ******/
+SELECT TOP 1000 [ManagementPackRowId]
+      ,[ManagementPackVersionIndependentGuid]
+      ,[ManagementPackSystemName]
+      ,[ManagementPackDefaultName]
+      ,[ManagementPackDefaultDescription]
+      ,[PublicKeyToken]
+      ,[SealedInd]
+      ,[DWCreatedDateTime]
+      ,[DWLastModifiedDateTime]
+      ,[DWLastModifiedByManagementGroupGuid]
+  FROM [OperationsManagerDWMJIB].[dbo].[vManagementPack]
+  
+ 
+select * from  vrelationship 
+ 
+  
+  
+  SELECT ManagedEntityRowID,vme.ManagedEntityTypeRowID,FullName,DisplayName,vmet.ManagedEntityTypeSystemName,vme.*,vmet.*
+  FROM [vManagedEntity] vme
+  join [vManagedEntityType] vmet on vmet.ManagedEntityTypeRowId = vme.ManagedEntityTypeRowId 
+		and ( vmet.ManagedEntityTypeSystemName like '%computer%' or vmet.ManagedEntityTypeSystemName like 'Group_%')
+where vme.managedentityrowid = vme.toplevelhostmanagedentityRowid
+and path is null
+and Name is null
+and managedentityrowid in 
+(
+	select sourcemanagedentityrowid from vrelationship 
+)
+
+
+
+
+/*Final Query*/
+
+SELECT ManagedEntityRowID,ManagedEntityTypeRowID,FullName,DisplayName
+  FROM [vManagedEntity]
+where managedentityrowid = toplevelhostmanagedentityRowid
+and ManagedEntityTypeRowId in (select ManagedEntityTypeRowId from vManagedEntityType where  ManagedEntityTypeSystemName like '%computer%' or ManagedEntityTypeSystemName like 'Group_%')
+and path is null
+and Name is null
+and managedentityrowid in 
+(
+	select sourcemanagedentityrowid from vrelationship 
+)
+order by DisplayName

@@ -1,0 +1,215 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="System.Resource.Usage">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="10.2.1.111:slowhand">
+          <Created>2014-03-05T14:08:51.793584+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.1.111</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="FS_SRU_GetGroupList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_GetGroupList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_ParseText2Table.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfDaily.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_PerfDaily.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfHourly.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_PerfHourly.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_GetLDInfo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_GetLDInfo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfHourly.Trial.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_PerfHourly.Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfDaily.Trail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_PerfDaily.Trail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_AnalysisReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_AnalysisReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_YearlyReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_YearlyReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_WeeklyReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_WeeklyReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_MonthlyReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_MonthlyReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_DailyReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_DailyReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_DiskReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_DiskReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SearchPerformance.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>SearchPerformance.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items>
+        <FileNode Name="FS_SRU_GetGroupList.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRU_GetGroupList.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_GetLDInfo.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRU_GetLDInfo.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfDaily.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRU_PerfDaily.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_PerfHourly.Trail.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRU_PerfHourly.Trail.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Resource.Usage.Analysis.Dev">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Resource.Usage.Analysis.Dev</FullPath>
+        </FileNode>
+        <FileNode Name="Resource.Usage.Disk.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Resource.Usage.Disk.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Resource.Usage.WithEvents.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Resource.Usage.WithEvents.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Resource.Usage.WithEvents.FS_ServerEVENT.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Resource.Usage.WithEvents.FS_ServerEVENT.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Resource.Usage.WithEvents.ServerList.Dev">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Resource.Usage.WithEvents.ServerList.Dev</FullPath>
+        </FileNode>
+        <FileNode Name="System.Reource.Usage.Lib.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>System.Reource.Usage.Lib.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="System.Resource.Usage.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>System.Resource.Usage.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="System.Resource.Usage.WithEvents.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>System.Resource.Usage.WithEvents.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Window.Group.List.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Window.Group.List.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Windows.Computer.Group.List.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Windows.Computer.Group.List.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Windows.Computers.All.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Windows.Computers.All.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Windows.Computers.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Windows.Computers.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="Windows.Computers.List.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Windows.Computers.List.DEV</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

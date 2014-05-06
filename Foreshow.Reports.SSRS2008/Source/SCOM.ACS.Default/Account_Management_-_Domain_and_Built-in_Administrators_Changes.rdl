@@ -1,0 +1,704 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="DB Audit">
+      <rd:DataSourceID>c412b9cc-4581-4815-babf-d641ae485312</rd:DataSourceID>
+      <DataSourceReference>DB Audit</DataSourceReference>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>11in</InteractiveHeight>
+  <ReportParameters>
+    <ReportParameter Name="StartDate">
+      <DataType>DateTime</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>=DateTime.Today.AddDays(-1)</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>Start Date</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="EndDate">
+      <DataType>DateTime</DataType>
+      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>=DateTime.Today.AddDays(1)</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>End Date</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>8.5in</InteractiveWidth>
+  <rd:SnapToGrid>true</rd:SnapToGrid>
+  <BottomMargin>0.5in</BottomMargin>
+  <rd:ReportID>90f48f96-ebe8-49da-8ff4-047701d8b6c3</rd:ReportID>
+  <EmbeddedImages>
+    <EmbeddedImage Name="banner_landscape">
+      <MIMEType>image/jpeg</MIMEType>
+      <ImageData>/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAAYEBAQFBAYFBQYJBgUGCQsIBgYICwwKCgsKCgwQDAwMDAwMEAwODxAPDgwTExQUExMcGxsbHCAgICAgICAgICD/2wBDAQcHBw0MDRgQEBgaFREVGiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICD/wAARCAA+A/UDAREAAhEBAxEB/8QAHAABAQACAwEBAAAAAAAAAAAAAQIAAwQFBgcI/8QAVhAAAQMCAgYECgQICQkJAAAAAQACAwQFBhESEyFRk9MUU1SUBxUWIjFBUlVhkSMyktQXJUJxdIHR0iQzNGRysbO04Qg1NkNFdYKDwRhEYnOho7LC8f/EABsBAQEAAwEBAQAAAAAAAAAAAAABAgQFBgMH/8QAPREBAAACBAgLBwQCAwAAAAAAAAECAxES4QQFFVJicpKhExQWMjNRkaLBwuIhIjFCYWNxI0GB0iQ0BrHR/9oADAMBAAIRAxEAPwD9BXG5yVEhZG7KnGwAev4lBwc0FZlBmZQdXi3/AERvP6OP7aNamHdDN+G/iv8A2JPy+EALx79EWAsRsDViiw1B3uHW/wACvv6A3++0y2KHmz6vmlaWF86j1/LM4oYtZ9GwMRFhiqVrDFUrfQvBU3KK6f06b+qZd/Efz/x4vN4/+T+fB71d951SDECg4sxOv/4f+pQTmd6CsygcygzMoONMTrTtQRmd6CszvQOZ3oKBO9AgnegrSdvQIc7egQTvQWCd6CszvQOZ3oEOO9BWZ3oKzO9BWZ3oHM70CCd6CgTvQVmd6CtI70CHO3oHSdvKB0nbygdJ29A6R3oEE70DmUDmUDmgxAoBAZlBmZQGZQGZ3oMzO9BmZ3oDM70Dmd6DMzvQOZ3oHMoMzKBQYgUAgCSgMygMzvQGZ3oM0nb0BpO3oDSdvKCS528oJLnb0Elzt6CS529BJc7egkudvQSX
+O3oJLnb0Elzt6CS529BJc7egkudvQBc7egkudvQTpO3oJ0nb0AXO3oI0nb0BpO3oJ0nb0EaTt6ALnb0Elzt6CS529BJc7egkudvQBc7eggudvQSSd6AJO9BJJ3oIJO9BJJ3oAk70EEnegnM70ASd6CczvQTmd6CSTvQTmd6CSTvQTmd6CczvQBJ3oBkskbw9ji17docDkQg9nh/FcUlKY7lJlNFloye0Dvy9aDhs+qEFoFBiDrcWf6JXn9HH9tGtTD+hm/DfxZ/sSfl8KAXjH6I2AKI2AINjWojvcOj+B3z9Bb/fKZbFDzZ9XzStLC+dR6/lmcdrVrs2wMVYtrWKpWsRqpW994MW5RXL+nT/ANUy72JPn/jxedx98n8+D3C7zzxQYgpBxJv4/wD4f+pQCBQKBQcWb+NKCUCgUFBBQQKBCBCCwgpAoEIKQUgpAoEILCCkCgQgUCgUCgQgUCgUCEGIBBiAQYUAgxAIBAoFBiBQYgUCgUAgCgEAgEAUAgEElBJQSUElBJQSUElBJQSUElBJQSUAUElBKCUAUEIBBKCEAUElB5DE+LKqyYntUUpY2xzQym5yuG2ImSOKGTP1N1kga78+fqQeetHhKuj21Vbc4XhjKmq6HQxBjSYdVRvpY5S4ZiT+GDM5jLbmg7m4Y6udvrXUdXZgJYoKeabQqmuAfW1L6WmjaTG3PSkY3SOzRB+G0Il8IjqaqbS19u6K+Ookpa2UzaULHsjima2OQMye+SOoBa06JORHpQcC8Y2xDPSQU1FQ+L6+tdRSwya+J56NVzav0uilY2TPzSC1wGeYJyQd1hS+4iurBLcLbDTUx6S3pMM+n58NQYms1ZaD6Ac3Z+r45IPRFBJQQUElAFBJQSgkoJQSgkoJQSUEoBBJQQg3U7WnSzGaDox4YKP3LL3xn3ZcTLGjvuep5N6fdvUPDBR+5pe+N+7KZZ0d9xyb0+7er8L9J7ml7437uplnR33HJvT7t6h4XaT3NL3
+xv3dTLWjvuTk3p929zYMc26/Wi8001smihjpBJJo1TS5w18TcgdQNHa7PPIrLKEKaSaEZfZCHXc+ccVRwakkmhNXGM1XwveKEmD/dtd36L7quLboc2ba9Lv1YRnS7Mf7La/CHu2u77F91Ut0ObNtelKsIzpdmP9m1pwj7uru+xfdVbdDmzbXpT/IzpdmP9m1vkl7vre+RfdlLdDmzbXpT/IzpdmP9na2mTDUdDeHxUNWAKNusDquM5t6XBsB6OMjpZHPb/wBVsUU1FZm92PNztKGi1qaFNGaSuaXnZujNpOuFxw17tq++x/dV8bdDmzbXpbPAU2fLs+psFxw37tq++R/dlbdFmzbXpTgKbPl2fU2C44d93VffI/uytuizY7XpTgKbOl2fUsXHD3u6q75H92S3RZsdr0pwFNnS7PqekwziG2W+219TTUEw+mp2PY+oa7PSbMQQRC3LLRK6GCYXLRSzTSyx+MP3/P0cvD8CnpJ5ZZpofCP7fj6uy/CLD7vfx28pffLOjvuamRNLdefwiQ+738dvKTLOjvuTImluvP4Q4fd7+O3lK5Y0d9xkXS3Xn8IcPu9/Gby0yxo77jIuluvdtZ7qLzE+pZGafQdq9Fx1mfrzzAZvXRwTCeGltVVe1zMMwXgZrNdfsdjqH+2Pl/itpqs1D/bHy/xQOpk9sfL/ABQOok9sfZ/xQcScZTOB2nf6PUgjYgrYgdiChkggSfBBWs+CBD/ggoP+CCg/4IK0/ggdP4IKD0FaSCtJBWkgrSQIcgoOQVpIKzQUCgUCgUCgQgUCgUCEGIBBiAQYUAgxAIBAoFBiBQYgUCgUAgCgEAgEAUAgEElBJQSUElBJQSUElBJQSUElBJQSUAUElBKCUAUEIBBKCEAUElB4Pwg4mtdBc6CyMsT8RX+9QTQ09uY5kQNK3J8usllIY1ubB8kHY2CgpL1b56u8Yb8VV1RJMytoaksm0tNscb3aTM2Pa9kTBmNyDm+TOGaenm
+Y6jhbBPEKefWbQ6MPc9rXF5PofISPiUHVS0+BaLENqw8aJguUjJq6hi0HFoDCC+R7jsLtLLLSzKDsaPDGGKIuho6KCJ2lFKWM9I1LtKL4hrDtaPQEHLpKC3W1r2UsbKdtTM6VzQcg6WTa4gH1nLPIIORrGF5YHAvbtc3PaM/gg85jTHNrwtDS9IimrbjcJNTbbZSN06ieT16I2bG5jMn0INOGcS4mudbJT3nDE9iYItbDPJUQ1DH7QND6L6rtueRQeiEkbnODXBxZscAfQfigNYzWavSGnlpaGe3Lfkg6u14jtd1r7nQ0b3PntEwp63NpaBI5ulkCfTsQdg2SNznBrg4tOTgD6D8UBmMyM9o2kfnQCCUElBKCSglAIJKCCg30v5X6kHxgLxL9RUFBYWIsLEelwl/IcQf7vH96gW3gnNpNXxcvGPOo9fwi6YLQdBtaoxbmIjc1Vi7W1/wCbb5+hN/vlOtmh5s+r5pWtS8+j1vLM6ZoXwbzaAqjY0Ko2AKo720t/EFw/SqT+zqFsydFHWl/6mc/COll1ZvKgNXyVWiiHRVFaCI9xgQZW6f8A87/6heixV0cfz4Qebxv0sNXxi9Kum5RCDEFIOuqv5Q/9X9SDWgUCgoINQQUEFBAhBYQKCkFBBSCkFIKQUEFBBSCkFBBQQKBQKBCBQKBQIQYgEGIBBhQCDEAgECgUGIFBiBQKBQCAKAQCAQBQCAQSUElBJQSUElBJQSUElBJQSUElBJQBQSUEoJQBQQgEEoIQBQSUHzzwm2bCVxr7fNVYiZhjFdBG+az3PXMieGO814c2QtbLGfym5/8AoTmHzm042uLJrF4Trw1pjpqiqwxf66mblDVU316arYBsDddsJ9Ge5B1dZhmWmtNDjO9G3XSrrI6q/XrClyqNQXx1jiY5ace2yFoYA5uw7BtQdhiW34RqcXYZvFNbIqUXLDctZQQVewmqgp2ChY7TPnPYGtaNu1B1eB7HcLhR4bvlBXWCl
+vXT456q5yXCp8a1L3vImpZ4jGQXSZ5aHy2bUEx4Vsdb4PPCPfqmAvutvvteaCo03gwGN0Tw6MAgNJLvOPr2bkHrfJy2WHGvg2uVua+O5XhtS281he98lWXUjZHOmLi7SJeSf/wIOz8IFbDYPC1hXEl3zjsHRaig6a4ZxU9TJnk55/I02uyz/P6gUHaeEPGlFNge/wDktdqervEFC6doopmTSRw6TWyS/Rk6OTHEgoPjlfh2WHDLbpaarD9JCbRWMrY7fX1EtXcIn0pJ10UkYDnxu885+goPTU+G7RZaDwU3y2xGC7XCe3w1tYHvL5YqilzfG7MnNvqA9Q2BB1zbbabCzwmSWCCKkv8AbZDHamxnKeKlfG3XGJuelkGaTsx6EHUV+HZYcNNulqqrBSQm01jKyO319RLV18T6Yk62KSMBz2O885+goPsfglwxZrTg21V9FCW1t2t1DLX1D3ve6QiHSYPOJADNYQ0D0BB7RBKCSglBJQSgEElBBQb6X8r9SD40IZfYd8l4qzF+nW4daxDL7DvkpZiW4dahFL7DvkpZiW4dbYIpfYd8ljZiW5et6TCbJBQ4gzaf83j+9QLbwWWNmfV8XMxhNC1R6/hF0rWP9krQsxdC1Bsa124qWYpag3Ma7clmLG1BuaHbksxS1B29qa8269gAkmibsH6ZTrZoZY2Z9XzStWmmhbk1vLM6ltPUdU75FfGxN1N3hZeuDa2nqOqd8irYj1MeFl64Nraeo6t3yKtiPUnCy9cGwU8/Vu+RWViPUx4WXrg7y1RSNsNfmwjOppfV/wCCoWzJLHg460PM0cInhwsvt+WbyoDHeyV8rEVtwWGO3FWxFLcDq3biliKW4K1btxVsRLcHs8E5Mt8+ls+l9f8ARC7+K4fpx/P/AI87jaP6kNXxi9Fps9oLpOWQ9ntBA6bPaCB02e0EHX1JHSHbd39SDXmEFZhAoKzCDUEFBBQQIQWECgpBQQUgpBSCkFBBQQUgpBQQ
+UECgUCgQgUCgUCEGIBBiAQYUAgxAIBAoFBiBQYgUCgUAgCgEAgEAUAgEElBJQSUElBJQSUElBJQSUElBJQSUAUElBKCUAUEIBBKCEAUElB4Lwn3jCVD4spLph6LE97uMjorNaXQQzSOLRm92lMHCNjQfOd/ig8LiW54nv14smAcUWGnwdhe7PjOjHI2s6S6mk1vRI5YRHFFpkN9Lc9mzPPJB9Wu1pwVXyU0t3orbVSQu1FI+rjgkcxw26uMyA5H4BBtvVtwxUMppL3S0UraV4NG+tZE4RyerVmQea7YPQg47rDgyluT7sbdboLmPpZK/UwMn2+l5lyD9p9eaDb0TDTTPahDRg1ZdNU0GjF9KXfWe+L8onLaSEHR+U1junjaKy0sFZecMaUVIyo1cUYnMWYEUm3RaRkC4ZIO3fNSVFhgfiKKlibUxR9Mp5nslpxI5oLmBz8mvAPoPrQRbLFhazjStVvobcKnIZ0sMUGsz9A8wN0kHGoMM4ID6iW32q2aUulDVyU9PBm7P67JCxu34goOZDBYauKBkEdLURW9zejNYI3tgcwZN0MswwtGwZehB4XCeOcMX/wAI17tviKKjvltdUUzLu5sbpaltLLqZGiTQa8ZAtOjpHYg417xDgXDuOqDDFJhijkq7yY4a+shhgjEYqnOa1kuUZL9INc7RJ9CD6FFPbYJGW6GSGKSNgEVGwtaWxtGwNjHoaANyBfXULC0PqI26b9UzN7Rm/wBkfH4ICpraOl0ekzxwaZ0WaxwZmdwzyzQTU1dLTBrqiZkLXHRaZHBuZ3DPJBmvg0Hv1jdCPMSOzGTcvTmfVkg1trKR8AqGTxugPomDgWfa9CDi119s1AzTrK2GBumYhpvaPpAMyzL05gbckGmpxNh2mpaernuVNHS1bS+mmdK3QkaBmXNOeRaAdp9AQVV36yUlTDS1VdBDUVGiYYnyNDnB7tFpAPtO2DeUHDo8YYXrauKjpLpTz1U2YihY8FzsgXH
+IfAAlB39L+V+pB8udjTGGmfx7cPT2qb95eQ4zS503bF+jwwGgzJeyDBjTGHvy4d6m/eU4zS503bFeI0GZL2QV5Z4v9+XDvU37yx4zS503bE4jQZkuzBQxli/35cO9TfvKcapc6btivEaDMk2YO+w5inE01BfnS3etkdDQB8RdUSksd0qBuk3N2w5OIzWzg+EUkZZ/ejzev6wc/DcEoYTUdUkvtn6odUXVDGGLPfVf3mb95afGqXOm7Yt3iNBmS9kGwYvxX76ru8zfvLHjdLnTdsU4jQZkvZBsbi7FXvmu7zL+8rxulzpu2KcRoMyXsg2txbij3xW95l/eU43S503bFOJUGZL2Qey8Gd9vdZeayOruFTUMbRue1ssz3gO10QzAcTtyJXVxRTzzUsYTRjH3ev6wcXHmD0clDCMssIRtftD6RfROkVHWO+ZXo3liKifrHfMoEVE/WO+ZQZr5+sd8ygipqKgU2YleDrGjPSPsuQcTplX10n2igrpdX1z/ALRQZ0uq65/2igrpdV1z/tFB11dLI+bN7i45ZZk5oNCCggpBSCggpBQQUgQgoIKCCggQgsIFBSCggpBSCkFIKCCggpBSCggoIFAoFAhAoFAoEIMQCDEAgwoBBiAQCBQKDECgxAoFAoBAFAIBAIAoBAIJKCSgkoJKCSgkoJKCSgkoJKCSgkoAoJKCUEoAoIQCCUEIAoJKD5P4RKtmG/CrhfF91Dm4d6LPbKisALmUs8pJY+TLPIP0tHP4IOH4Q8Q2XGt/wfh3C1ZFda2mvFPd62qo3CWOmpaUO03PkZm0E6ewaXpGXrCDwtli8FUmH/CEcTyUxvUV0ujqWKoeBUNadkRpGk7XGQbS0Z55aWzJBxqJl6q77a6bF7rVpMsFJ4sixS6VkBa8fSujyIGvzGTi7zvkg5fg9wRbLh4RqWy3+ppsRUFJhx8lNLTyyS00jG3AsjbpHIvbGHkNz2bBl6Ag6zE+ILVX26PFFvprLaLi69
+6+GljEj77rW1XnvqJNNmg0/WLdEjaAMkHcutOEbbD4WKSKno6S6UzJ222nAYyZtM6lzcIW7HaHrOSDbhkYWqL/AGWDHzqfxZHha1Ow6y4ua2j86nZ0lw1hEes0xlt25fqQdE6jhq6G0UMOm/CM2OmQWLznjOjcdF4hfsdq/ZI9efrQepvWGbDQY1xdYaGpiwzaK/DsD55mfR08crqkRNe4ZhoB+q70bCUHofAxX0ImvNkitlupqy0iljq7nZnB9FWZsdq3gj/WAZ6We3NB4yClmoYMQ40o2aVXhfGtznqA36z6CbVR1bPsHS+GSDd0SonOEsVVzCy4YpxTBXlrvSylEb2UcX5mxDP9aDoL1ebTdIKbEFFT2e01019bJFTRab75rOlee+eTTboA5lxGiRtAGSDm0GFrBX4A8JF2rKNk9xpLrc+iVD8y6LVNZI0x+ydI7cvT60HIvt4tN30qS409niq7fYKHX3S9h8tROJ4NblRRh0fnNdIfODs9IoOBgWbDVddaBuP5YXUcNhpfEbbk4CnLMyJnNLyGF4Lct+Q+CDqadwGH9RRvYzC8uMK0VBuJlFMWNhhNI2sc3z9A5edn6/Sg5uK7S6iwPi+amuFomt9VJbnm22SR76enmEoGkGnNrNY0bcj6kH12qlwrgO2w0dDFBT1NfI7okM0oj1s2i0SSyzSE5ANa0yP/AK3EAh01pfYrDdw+4XGmltk9nOorXOYIZpTVzzV4i2luRMrPMBJy/Mg6G3NloMF4gs95e1l/rrTRRW6kkIFRITbmQQxsByLnNqw8bPQ7ag95Qay5YpmqZTpwWOIUUTsvNdWTtbJUvH9BmgwfncEHq6X8r9SD4o4+e7868VF+owYFFUFiqgVB6PCx/F2I/wDdw/vlOtrBubPq+MHNw/n0Wv4RdMCtFvtgcoNjXLFG1rlUe68Epzvtb+gu/t4V18S9LHV8YOD/AMg6CGt4RfUV6h48hAhAoNdV/Jf+Y3/4vQcII
+KQKCkHBq/41BqQUEFIKQUEFIKCCkCEFBBQQUECEFhAoKQUEFIKQUgpBQQUEFIKQUEFBAoFAoEIFAoFAhBiAQYgEGFAIMQCAQKBQYgUGIFAoFAIAoBAIBAFAIBBJQSUElBJQSUElBJQSUElBJQSUElAFBJQSglAFBCAQSghAFBJQap4IZ4XQzxtlheMnxvAc0jcQdhQcW32i02xjo7bRQUTHnN7KeJkQJ3kMAzQeOwJ4NoLHFd/HENHcJ6281V1opdWJDCyoEeiM5G5teDHtyQetuNotNyjbHcaKCtYw5sbURMlAO8B4OSCo6CghkEkNNFFI1mqa9jGtIjG3QBA+r8EHGNhsWumm8XUuuqSHVEmpj0pHA5gvOWbjnvQM1mtEtU6rloaeSrkZqn1DomGR0fsFxGZb8EE1tms9ZTx01ZQ09TTQ5aqCWJj2NyGQ0WuBAyCCn0NE5sLHU8ZZTkOp2ljcoy36pZ7JHqyQRUW631BkNRSxTGVmql02NdpMzz0HZja3P1ICit1voIOj0FNFSQZ6WqgY2NmZ9J0WgBAdCo2smjbBGI6gudOwNGTy/Y4vH5Rd680A+kpXiIPhY4QEOhBaDoEbAW7svgg43iOyiaacUFMJ53B88uqZpPcDmC45Zkg70GwUNE2KWFtPGIpyXTRhjdF5d9YuHoJPrzQaJbPaJZop5aGnkmp26EEromF0bfZYSM2j4BB5rFeHsT1VTTNscVjNvgjAZDc6R8roZdI5yQmMgDZo7MvUg5WEcF0tiw/Ja6uQXSWsmlq7nUTRtDZ553aT3GPzmgbAMvgg7WKy2aGkNHDQU8dI46TqdkTGxk7ywDJBulp4JstbG2TL0aQBy+aA1EGg1urbosObG5DIHeNyDHRsLmvLQXM+q4jaM/TkgkNa3PRAGZzOW9ByKX8r9SDpj/k/37MnxnS/Zk/YuLkjS3XvU8pft965n/Z/vvvOl+zJ+xTI+luvOUv2+9cfwA333nS/KT9iZG0t
+15yl+33rj+AK++86X5SfsUyNpbrzlL9vvXOxtfgavtBTXGHptLJ4wpujaX0g0Ppo5dL6pz/issvivrRYqswj73OhV8L2tT494SMsbFVmNfxucE+Aq+j/AGjTfKT9i+ORNLde+/KX7feuI8Bt89403yk/YpkPT3Xryk0O9cseA6+j/aFL8pP2LHIenuvOUmh3riPAnffeFN/7n7qmQ9PdecpNDvXO+wj4PL7h6vnq9dTVWugMGhpyR5ZvY/PPVv8AYW7gWLuAntWq/ZV8L3PxhjbjElmzZ9tfxr8HquiX3qKXjycldOtxz0S+9RS8eTkpWM6LfeopePJyUrWodHvnUU3Hk5KqMlor7JDoamlHnB2evk9QI6n4qVrU0eKr71dLxpOSlZUfFl96ql40nJSsqZ4svvVUvGk5KVlR8XX3qqXjSclKypolst9kfpaFKP8AnScpKypPiG/ezS8WTlJWVM8R30fk0vFk5SyqY1qFiv2X1aXiycpRVeI797FLxpOUgzxLfvYpeNJykFeJr97FLxpOUgfE9+6ul40nKQPii/dXS8aTlIM8VX7q6XjScpAi137qqXjScpA+Lb91VLxpOUgfF1+6ql40nKQZ4vv3VUvGk5SB6DfeppeNJykD0O+9TS8aTlIHod96ml40nKQPRb71NLx5OUgej33qKXjycpErOov3UUvHk5Klas1N96il48nJVCIr72el48nJQOhfez0vHk5KCtG+9npePJyVKwgX3s1Lx5OSlYfx6P8Au1Lx5OSqMDr72al48nJQOsvvZqXjyclA6y+9lpe8SclBmtvvZaXvEnJQOuvvZaXvEnJQZr772Wl7xJyUDr772Wl7xJyUDr772Wl7xJyUGdIv3ZKXvEnJQPSL92Sl7xJyUGdJv3ZKXvEnJQHSL92Sl7xJyUGdIv3ZaXvEnJQZr792Wl7xJyUGa+/dlpe8SclAa6/dlpe8SclBmuvvZaXvEnJQGuvvZaXvEnJQZrb92Wl
+7xJyUDr772Wl7xJyUGa++9lpe8SclBmuv3ZaXvEnJQOvv3ZaXvEnJQHSL72Wl7xJyUD0i/dkpe8SclA6+/dlpe8SclA9Iv3ZaXvEnJQGvv3ZaXvEnJQBqL92Wl7xJyUBr772Wl7xJyUGa6/dlpe8SclAa2/dlpePJyUBrb92Wl48nJQGsv3ZqXjyclBmsvvZqXjyclBmnfuzUvHk5KALr72al48nJQH497NS8eTkoD8e9mpePJyUGaF97PS8eTkoJMd+z/k9Lx5OSgzVX4/6il48nJQGov3UUvHk5KA6NfeopePJyUEmkv3U0vHk5KDOh37qaXjSclAdDv3U0vGk5KA6FfeppeNJykB0C/dVS8aTlIA2+/dVS8aTlIA26/wDVUvGk5SA8W37qqXjScpAeKr91dLxpOUgPFN+6ul40nKQZ4ov3V0vGk5SA8T372KXjScpBPiW/exS8aTlIM8SX72KXjScpAeI78fyKXiycpAeIb97NLxZOUgPEF+9ml4snKQZ5PX7dS8WTlIJdh6/bqXiycpBPk9ft1LxZOUgPJy/bqXiycpBnk1fv5rxZOUgDhm/fzXiyctBPkxfv5rxJOWgzyWv3814knKQHkrfv5rxJOUgDhO/n10vEk5SA8kb/AL6XiScpAeSN+30vEk5aA8j79vpeJJykGeR1+PrpeJJy0B5GX72qXiSctBnkXf8A2qXiSctBr8i797VJ9uTloM8ir97VJ9uTloDyJv3tUv25OWgzyIv3t0vEk5aDZBgm+tz8+l+3Jy0H/9k=</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <PageWidth>11in</PageWidth>
+  <DataSets>
+    <DataSet Name="dataSet">
+      <Fields>
+        <Field Name="Group">
+          <DataField>Group</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Action">
+          <DataField>Action</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="ChangedBy">
+          <DataField>ChangedBy</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="MemberUser">
+          <DataField>MemberUser</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DateTime">
+          <DataField>DateTime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Computer">
+          <DataField>Computer</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DB Audit</DataSourceName>
+        <CommandText>SELECT TargetUser AS 'Group', CASE 
+   WHEN EventId='4728' OR EventId = '4732' OR EventId = '4756' THEN 'Add Member'
+   WHEN EventId='4729' OR EventId = '4733' OR EventId = '4757' THEN 'Remove Member'
+    ELSE 'Unknown'
+END AS Action,
+PrimaryDomain + '\' + PrimaryUser AS ChangedBy,
+CASE WHEN String01 = '-' THEN String02 ELSE String01 END AS MemberUser,
+CreationTime AS DateTime,
+EventMachine AS Computer
+FROM AdtServer.dvAll5 WHERE (EventId=4728 OR EventId=4729 OR EventId=4732 OR EventId=4733 OR EventId=4756 OR EventId=4757) AND CreationTime &gt;= @StartDate AND CreationTime &lt;= @EndDate
+AND (TargetSid LIKE '%-512' OR TargetSid = 'S-1-5-32-544')
+UNION
+SELECT TargetUser AS 'Group', CASE 
+   WHEN EventId='632' OR EventId = '636' OR EventId = '660' THEN 'Add Member'
+   WHEN EventId='633' OR EventId = '637' OR EventId = '661' THEN 'Remove Member'
+    ELSE 'Unknown'
+END AS Action,
+PrimaryDomain + '\' + PrimaryUser AS ChangedBy,
+CASE WHEN String01 = '-' THEN String02 ELSE String01 END AS MemberUser,
+CreationTime AS DateTime,
+EventMachine AS Computer
+FROM AdtServer.dvAll5 WHERE (EventId=632 OR EventId=633 OR EventId=636 OR EventId=637 OR EventId=660 OR EventId=661) AND CreationTime &gt;= @StartDate AND CreationTime &lt;= @EndDate
+AND (TargetSid LIKE '%-512' OR TargetSid = 'S-1-5-32-544')</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@StartDate">
+            <Value>=Parameters!StartDate.Value</Value>
+          </QueryParameter>
+          <QueryParameter Name="@EndDate">
+            <Value>=Parameters!EndDate.Value</Value>
+          </QueryParameter>
+        </QueryParameters>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Width>11in</Width>
+  <Body>
+    <ReportItems>
+      <Textbox Name="Title">
+        <Top>1in</Top>
+        <Width>10.5in</Width>
+        <Style>
+          <FontFamily>Tahoma</FontFamily>
+          <FontSize>18pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CustomProperties>
+          <CustomProperty>
+            <Name>rb:Watermark</Name>
+            <Value>Click to add title</Value>
+          </CustomProperty>
+        </CustomProperties>
+        <ZIndex>4</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.25in</Left>
+        <Height>0.375in</Height>
+        <Value>Domain and Built-in Administrators Membership Changes</Value>
+      </Textbox>
+      <Table Name="table">
+        <ZIndex>3</ZIndex>
+        <DataSetName>dataSet</DataSetName>
+        <Top>2in</Top>
+        <TableGroups>
+          <TableGroup>
+            <Grouping Name="table_Group">
+              <GroupExpressions>
+                <GroupExpression>=Fields!Group.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Sorting>
+              <SortBy>
+                <SortExpression>=IIf(True, Fields!Group.Value, Nothing)</SortExpression>
+                <Direction>Ascending</Direction>
+              </SortBy>
+            </Sorting>
+          </TableGroup>
+          <TableGroup>
+            <Grouping Name="table_Action">
+              <GroupExpressions>
+                <GroupExpression>=Fields!Action.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Sorting>
+              <SortBy>
+                <SortExpression>=IIf(True, Fields!Action.Value, Nothing)</SortExpression>
+                <Direction>Ascending</Direction>
+              </SortBy>
+            </Sorting>
+          </TableGroup>
+          <TableGroup>
+            <Grouping Name="table_ChangedBy">
+              <GroupExpressions>
+                <GroupExpression>=Fields!ChangedBy.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Sorting>
+              <SortBy>
+                <SortExpression>=IIf(True, Fields!ChangedBy.Value, Nothing)</SortExpression>
+                <Direction>Ascending</Direction>
+              </SortBy>
+            </Sorting>
+          </TableGroup>
+          <TableGroup>
+            <Grouping Name="table_MemberUser">
+              <GroupExpressions>
+                <GroupExpression>=Fields!MemberUser.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Sorting>
+              <SortBy>
+                <SortExpression>=IIf(True, Fields!MemberUser.Value, Nothing)</SortExpression>
+                <Direction>Ascending</Direction>
+              </SortBy>
+            </Sorting>
+          </TableGroup>
+          <TableGroup>
+            <Grouping Name="table_DateTime">
+              <GroupExpressions>
+                <GroupExpression>=Fields!DateTime.Value</GroupExpression>
+              </GroupExpressions>
+            </Grouping>
+            <Sorting>
+              <SortBy>
+                <SortExpression>=IIf(True, Fields!DateTime.Value, Nothing)</SortExpression>
+                <Direction>Descending</Direction>
+              </SortBy>
+            </Sorting>
+          </TableGroup>
+        </TableGroups>
+        <Width>10.375in</Width>
+        <Details>
+          <TableRows>
+            <TableRow>
+              <TableCells>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="TargetUser_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <HideDuplicates>table_Group</HideDuplicates>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Left>Solid</Left>
+                          <Right>Solid</Right>
+                          <Bottom>=Iif( RowNumber("table_Group") = CountRows("table_Group"), "Solid", Nothing)</Bottom>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>5</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Group.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="Action_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <HideDuplicates>table_Action</HideDuplicates>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Left>Solid</Left>
+                          <Right>Solid</Right>
+                          <Bottom>=Iif( RowNumber("table_Action") = CountRows("table_Action"), "Solid", Nothing)</Bottom>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <Format>g</Format>
+                        <TextAlign>Left</TextAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>4</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Action.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="ClientUser_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <HideDuplicates>table_ChangedBy</HideDuplicates>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Left>Solid</Left>
+                          <Right>Solid</Right>
+                          <Bottom>=Iif( RowNumber("table_ChangedBy") = CountRows("table_ChangedBy"), "Solid", Nothing)</Bottom>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>3</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!ChangedBy.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="PrimaryUser_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <HideDuplicates>table_MemberUser</HideDuplicates>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Left>Solid</Left>
+                          <Right>Solid</Right>
+                          <Bottom>=Iif( RowNumber("table_MemberUser") = CountRows("table_MemberUser"), "Solid", Nothing)</Bottom>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>2</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!MemberUser.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="LogonTime_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <HideDuplicates>table_DateTime</HideDuplicates>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Left>Solid</Left>
+                          <Right>Solid</Right>
+                          <Bottom>=Iif( RowNumber("table_DateTime") = CountRows("table_DateTime"), "Solid", Nothing)</Bottom>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <Format>g</Format>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>1</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!DateTime.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="EventMachine_Value">
+                      <DataElementOutput>Output</DataElementOutput>
+                      <Style>
+                        <BackgroundColor>White</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Computer.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+              </TableCells>
+              <Height>0.25in</Height>
+            </TableRow>
+          </TableRows>
+          <Grouping Name="table_Computer">
+            <GroupExpressions>
+              <GroupExpression>=Fields!Computer.Value</GroupExpression>
+            </GroupExpressions>
+          </Grouping>
+          <Sorting>
+            <SortBy>
+              <SortExpression>=IIf(True, Fields!Computer.Value, Nothing)</SortExpression>
+              <Direction>Ascending</Direction>
+            </SortBy>
+          </Sorting>
+        </Details>
+        <Header>
+          <TableRows>
+            <TableRow>
+              <TableCells>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="TargetUser_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>11</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!Group.Value</SortExpression>
+                        <SortExpressionScope>table_Group</SortExpressionScope>
+                      </UserSort>
+                      <Value>Group </Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="Action_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <TextAlign>Left</TextAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>10</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!Action.Value</SortExpression>
+                        <SortExpressionScope>table_Action</SortExpressionScope>
+                      </UserSort>
+                      <Value>Action</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="ClientUser_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>9</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!ChangedBy.Value</SortExpression>
+                        <SortExpressionScope>table_ChangedBy</SortExpressionScope>
+                      </UserSort>
+                      <Value>Changed By</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="PrimaryUser_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>8</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!MemberUser.Value</SortExpression>
+                        <SortExpressionScope>table_MemberUser</SortExpressionScope>
+                      </UserSort>
+                      <Value>Member User</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="LogonTime_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>7</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!DateTime.Value</SortExpression>
+                        <SortExpressionScope>table_DateTime</SortExpressionScope>
+                      </UserSort>
+                      <Value>Date/Time</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="EventMachine_Header">
+                      <Style>
+                        <Color>White</Color>
+                        <BackgroundColor>#333333</BackgroundColor>
+                        <BorderColor>
+                          <Default>LightGrey</Default>
+                        </BorderColor>
+                        <BorderStyle>
+                          <Default>Solid</Default>
+                        </BorderStyle>
+                        <FontFamily>Tahoma</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <FontWeight>700</FontWeight>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                        <Language>en-US</Language>
+                      </Style>
+                      <ZIndex>6</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <UserSort>
+                        <SortExpression>=Fields!Computer.Value</SortExpression>
+                        <SortExpressionScope>table_Computer</SortExpressionScope>
+                      </UserSort>
+                      <Value>Computer</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+              </TableCells>
+              <Height>0.25in</Height>
+            </TableRow>
+          </TableRows>
+          <RepeatOnNewPage>true</RepeatOnNewPage>
+          <FixedHeader>true</FixedHeader>
+        </Header>
+        <TableColumns>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!Group.IsMissing</Hidden>
+            </Visibility>
+            <Width>2.125in</Width>
+          </TableColumn>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!Action.IsMissing</Hidden>
+            </Visibility>
+            <Width>1.5in</Width>
+          </TableColumn>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!ChangedBy.IsMissing</Hidden>
+            </Visibility>
+            <Width>1.875in</Width>
+          </TableColumn>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!MemberUser.IsMissing</Hidden>
+            </Visibility>
+            <Width>2in</Width>
+          </TableColumn>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!DateTime.IsMissing</Hidden>
+            </Visibility>
+            <Width>1.5in</Width>
+          </TableColumn>
+          <TableColumn>
+            <Visibility>
+              <Hidden>=Fields!Computer.IsMissing</Hidden>
+            </Visibility>
+            <Width>1.375in</Width>
+          </TableColumn>
+        </TableColumns>
+        <Height>0.5in</Height>
+        <Left>0.25in</Left>
+      </Table>
+      <Textbox Name="TotalRows">
+        <Top>4.625in</Top>
+        <Width>10.5in</Width>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>3pt</PaddingLeft>
+          <PaddingRight>3pt</PaddingRight>
+          <PaddingTop>3pt</PaddingTop>
+          <PaddingBottom>3pt</PaddingBottom>
+        </Style>
+        <CustomProperties>
+          <CustomProperty>
+            <Name>rb:SpecialContent</Name>
+            <Value>TotalRows</Value>
+          </CustomProperty>
+        </CustomProperties>
+        <ZIndex>2</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.25in</Left>
+        <Value>=String.Format("Total rows" &amp; Chr(58) &amp; " {0}", COUNTROWS("dataSet"))</Value>
+      </Textbox>
+      <Textbox Name="textbox4">
+        <Top>1.375in</Top>
+        <Width>10.5in</Width>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>3pt</PaddingLeft>
+          <PaddingRight>3pt</PaddingRight>
+          <PaddingTop>3pt</PaddingTop>
+          <PaddingBottom>3pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.25in</Left>
+        <Height>0.5in</Height>
+        <Value>This report details membership changes in the Domain and Built-in Administrators group. 
+It looks for event 632, 633, 636 and 637 (membership change event for local and global groups) with target sid = S-1-5-33-544 (Built-in Admin group sid) or target sid that ends with 512 (domain admins group).</Value>
+      </Textbox>
+      <Image Name="image">
+        <Sizing>Fit</Sizing>
+        <Top>0.25in</Top>
+        <Width>10.55208in</Width>
+        <Source>Embedded</Source>
+        <Style />
+        <Left>0.25in</Left>
+        <Height>0.64583in</Height>
+        <Value>banner_landscape</Value>
+      </Image>
+    </ReportItems>
+    <Height>4.875in</Height>
+  </Body>
+  <Language>en-US</Language>
+  <TopMargin>0.5in</TopMargin>
+  <PageHeight>8.5in</PageHeight>
+</Report>

@@ -1,0 +1,30 @@
+│  Foreshow.Reports.Helper.dll
+│  Installation.System.Usage.pdf
+│  Reports.System.Usage.exe
+│  
+└─Windows 系統資源使用
+    │  主機及伺服器程序資源使用報表.pdf
+    │  主機及伺服器程序資源使用報表.png
+    │  主機及伺服器資源使用年報表.pdf
+    │  主機及伺服器資源使用年報表.png
+    │  主機及伺服器資源使用日報表.pdf
+    │  主機及伺服器資源使用日報表.png
+    │  主機及伺服器資源使用月報表.pdf
+    │  主機及伺服器資源使用月報表.png
+    │  主機及伺服器資源使用週報表.pdf
+    │  主機及伺服器資源使用週報表.png
+    │  主機及伺服器資源統計表.pdf
+    │  主機及伺服器資源統計表.png
+    │  主機監控紀錄表.pdf
+    │  主機監控紀錄表.png
+    │  伺服器磁碟空間使用資源統計表.pdf
+    │  伺服器磁碟空間使用資源統計表.png
+    │  
+    └─Trial
+            Windows 主機及伺服器資源統計表Trial.pdf
+            主機及伺服器資源使用年報表Trial.pdf
+            主機及伺服器資源使用日報表Trial.pdf
+            主機及伺服器資源使用月報表Trial.pdf
+            主機及伺服器資源使用週報表Trial.pdf
+            伺服器磁碟空間使用資源統計表Trail.pdf
+            

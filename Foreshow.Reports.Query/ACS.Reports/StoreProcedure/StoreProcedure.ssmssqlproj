@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="StoreProcedure">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="(local)\sqlexpress:DEVSCOM2K7\slowhand_huang">
+          <Created>2013-05-03T17:47:17.4630312+08:00</Created>
+          <Type>SQL</Type>
+          <Server>(local)\sqlexpress</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.2.6:sa">
+          <Created>2012-08-24T10:51:54.0862237+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.2.6</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="FS_Domain_Access_Fail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_Domain_Access_Fail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Authorization_Changed.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_Domain_Authorization_Changed.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_LoginFail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_Domain_LoginFail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_LoginLogout.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.2.6:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.2.6</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_LoginLogout.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_Domain_Tracking.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.2.6:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.2.6</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_Domain_Tracking.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.ACCESS.Audit.PROC.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.ACCESS.Audit.PROC.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.ACCESS.Audit.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.ACCESS.Audit.sql</FullPath>
+        </FileNode>
+        <FileNode Name="SCOM_Objectaccess.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>SCOM_Objectaccess.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.OPEN.Audit.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.OPEN.Audit.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.Access_Closed.Audit.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.Access_Closed.Audit.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.OPEN_ACCESS.Audit.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.OPEN_ACCESS.Audit.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Foreshow.reports.ACS.Files.Access.exec.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>Foreshow.reports.ACS.Files.Access.exec.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>

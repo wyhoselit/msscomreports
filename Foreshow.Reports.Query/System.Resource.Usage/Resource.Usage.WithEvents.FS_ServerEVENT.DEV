@@ -1,0 +1,72 @@
+ DECLARE @startdate as datetime 
+ DECLARE @enddate as datetime 
+
+select @StartDate =DATEADD(day,-7,GETDATE()) , @EndDate = GETDATE()
+
+--SP Start
+
+
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+  
+	-- comment: sp_password 
+if @EndDate is null set @EndDate = GETDATE()
+
+Declare @TimeZoneOffset int
+SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
+Declare @localZoneOffset int
+SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
+
+
+
+ select @StartDate = DATEADD(dd, 0, DATEDIFF(dd, 0, @StartDate ))  , @EndDate =DATEADD(dd, 0, DATEDIFF(dd, 0, @EndDate  ))  
+
+
+ SELECT   
+TopHost =  (select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vManagedEntity.TopLevelHostManagedEntityRowID)
+,  vEventLoggingComputer.[ComputerName] 
+ ,_vEvent.EventDisplayNumber 
+ ,Dateadd(minute,@localZoneOffset  , _vEvent.FirstOccuranceTime)  as FirstOccuranceTime 
+ ,Dateadd(minute,@localZoneOffset , _vEvent.LastOccuranceTime)  as LastOccuranceTime 
+ ,_vEvent.RepeatCount 
+ ,_vEvent.EventLevelId 
+ ,vEventLevel.EventLevelTitle, 
+ vEventPublisher.EventPublisherName, 
+ Event.vEventDetail.RenderedDescription 
+ 
+ FROM  
+ (	SELECT  
+ 		Event.vEventRule.RuleRowId, 
+ 		Event.vEventRule.ManagedEntityRowId, 
+ 		EventPublisherRowId 
+ 		,LoggingComputerRowId 
+ 		,EventCategoryRowId,EventLevelId,EventDisplayNumber, 
+ 		MIN(DateTime) AS FirstOccuranceTime, 
+ 		MAX(DateTime) AS LastOccuranceTime,	 
+ 		MIN(CONVERT(NVARCHAR(50),Event.vEvent.EventOriginId)) AS SampleEventOriginId, 
+ 		COUNT(*) AS RepeatCount 
+ 	FROM   
+ 	Event.vEvent INNER JOIN 
+ 	Event.vEventRule ON Event.vEvent.EventOriginId = Event.vEventRule.EventOriginId 
+            where ( Dateadd(minute,@localZoneOffset ,datetime)  >= @startDate and DATEADD(dd, 0, DATEDIFF(dd, 0, Dateadd(minute,@localZoneOffset  ,datetime) )) <= @endDate) 
+ 	GROUP BY  
+ 		RuleRowId,Event.vEventRule.ManagedEntityRowId,EventPublisherRowId, 
+ 		EventCategoryRowId,EventLevelId,EventDisplayNumber,LoggingComputerRowId)  
+ AS _vEvent  
+ INNER JOIN 
+ vEventPublisher ON vEventPublisher.EventPublisherRowId = _vEvent.EventPublisherRowId  
+ INNER JOIN 
+ vEventLevel ON vEventLevel.EventLevelId = _vEvent.EventLevelId INNER JOIN 
+ Event.vEventDetail ON Event.vEventDetail.EventOriginId = _vEvent.SampleEventOriginId  
+ INNER JOIN 
+ vEventLoggingComputer ON vEventLoggingComputer.EventLoggingComputerRowId = _vEvent.LoggingComputerRowId 
+ INNER JOIN  
+ vManagedEntity ON _vEvent.ManagedEntityRowId = vManagedEntity.ManagedEntityRowId 
+ where 1=1 
+ order by tophost
+ 
+
+
+
+ 

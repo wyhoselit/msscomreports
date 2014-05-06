@@ -1,0 +1,8 @@
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\bin\Debug\InstallReports.exe
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\bin\Debug\InstallReports.pdb
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\ResolveAssemblyReference.cache
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\InstallReports.Form1.resources
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\InstallReports.Properties.Resources.resources
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\InstallReports.csproj.GenerateResource.Cache
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\InstallReports.exe
+\\tsclient\e\Working\[SCOM]\SCOMReport\trunk\Foreshow.Reports\Source\InstallReports\obj\Debug\InstallReports.pdb

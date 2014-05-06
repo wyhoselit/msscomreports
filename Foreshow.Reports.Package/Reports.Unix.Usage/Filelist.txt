@@ -1,0 +1,19 @@
+│  Filelist.txt
+│  Foreshow.Reports.Helper.dll
+│  Installation.Readme.pdf
+│  Reports.Unix.Usage.exe
+│  
+└─Samples
+        Unix 系統 CPU 使用日報表.pdf
+        Unix 系統 CPU 使用日報表.png
+        Unix 系統 CPU 使用月報表.pdf
+        Unix 系統 CPU 使用月報表.png
+        Unix 系統檔案系統使用日報表.pdf
+        Unix 系統檔案系統使用日報表.png
+        Unix 系統檔案系統使用月報表.pdf
+        Unix 系統檔案系統使用月報表.png
+        Unix 系統記憶體使用日報表.pdf
+        Unix 系統記憶體使用日報表.png
+        Unix 系統記憶體使用月報表.pdf
+        Unix 系統記憶體使用月報表.png
+        

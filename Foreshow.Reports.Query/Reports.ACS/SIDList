@@ -1,0 +1,17 @@
+select sid = '<ALL>',name = '<ALL>'
+UNION ALL
+select 'S-1-5-7',N'Anonymous'
+UNION ALL
+select 'S-1-5-18',N'Local System'
+UNION ALL
+select 'S-1-5-19',N'Local Service'
+UNION ALL
+select 'S-1-5-20',N'Network Service'
+UNION ALL
+select 'S-1-5-21%-500',N'Administrator'
+UNION ALL
+select 'S-1-5-21%-501',N'Guest'
+UNION ALL
+select 'S-1-5-21%-502',N'KRBTGT'
+UNION ALL
+select 'S-1-5-80',N'NT Service'

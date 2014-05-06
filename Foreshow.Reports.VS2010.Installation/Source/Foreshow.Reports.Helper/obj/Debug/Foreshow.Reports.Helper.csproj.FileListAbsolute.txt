@@ -1,0 +1,8 @@
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Foreshow.Reports.Helper.dll.config
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Foreshow.Reports.Helper.dll
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Foreshow.Reports.Helper.pdb
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Microsoft.EnterpriseManagement.Core.dll
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Microsoft.EnterpriseManagement.OperationsManager.dll
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Debug\Microsoft.EnterpriseManagement.Runtime.dll
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Debug\Foreshow.Reports.Helper.dll
+D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Debug\Foreshow.Reports.Helper.pdb

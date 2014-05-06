@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ParameterBlock xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings" columns="4">
+  <Controls>
+    <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+      <ReportParameters>
+        <ReportParameter name="TimeZone" binding="TimeZone">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
+        </ReportParameter>
+        <ReportParameter name="TimeZoneName" binding="TimeZoneName" />
+        <ReportParameter name="StartDate_BaseType" binding="StartDate_BaseType" />
+        <ReportParameter name="StartDate_BaseValue" binding="StartDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.StartDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="StartDate_OffsetType" binding="StartDate_OffsetType" />
+        <ReportParameter name="StartDate_OffsetValue" binding="StartDate_OffsetValue" />
+        <ReportParameter name="EndDate_BaseType" binding="EndDate_BaseType" />
+        <ReportParameter name="EndDate_BaseValue" binding="EndDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EndDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="EndDate_OffsetType" binding="EndDate_OffsetType" />
+        <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="DBServer">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBServer</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="EventMachine">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" columnSpan="1">
+      <ReportParameters>
+        <ReportParameter name="UserDomain">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserDomain</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="DBName">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBName</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="LoginType">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.LoginType</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" columnSpan="1">
+      <ReportParameters>
+        <ReportParameter name="UserAccount">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1">
+      <ReportParameters>
+        <ReportParameter name="Default_NumList">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Default_NumList</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+  </Controls>
+</ParameterBlock>

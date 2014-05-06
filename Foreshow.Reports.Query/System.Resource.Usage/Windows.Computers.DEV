@@ -1,0 +1,4 @@
+SELECT     
+*
+FROM         vManagedEntity 
+WHERE     (FullName LIKE '%Windows.Computer:%'  )
