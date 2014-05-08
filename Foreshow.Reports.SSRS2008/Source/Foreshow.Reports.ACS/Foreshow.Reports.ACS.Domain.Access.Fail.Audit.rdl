@@ -2495,6 +2495,7 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
         </DataSetReference>
       </DefaultValue>
       <Prompt>DB伺服器</Prompt>
+      <UsedInQuery>False</UsedInQuery>
     </ReportParameter>
     <ReportParameter Name="DBName">
       <DataType>String</DataType>
@@ -2505,6 +2506,7 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
         </DataSetReference>
       </DefaultValue>
       <Prompt>ACS資料庫</Prompt>
+      <UsedInQuery>False</UsedInQuery>
     </ReportParameter>
     <ReportParameter Name="StartDate">
       <DataType>DateTime</DataType>

@@ -134,10 +134,10 @@
     <value>..\Resources\FS_ACS_Domain_Access_Fail.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
   <data name="FS_ACS_Domain_Authorization_Changed" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_ACS_Domain_Authorization_Changed.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+    <value>..\resources\fs_acs_domain_authorization_changed.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
   <data name="FS_ACS_Domain_Authorization_Changed_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_ACS_Domain_Authorization_Changed.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+    <value>..\resources\fs_acs_domain_authorization_changed.trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
   <data name="FS_ACS_Domain_LoginFail" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_ACS_Domain_LoginFail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>

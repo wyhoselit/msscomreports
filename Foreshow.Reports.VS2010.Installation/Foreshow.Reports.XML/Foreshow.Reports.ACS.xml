@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>1.0.0.215</Version>
+      <Version>1.0.0.242</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -150,7 +150,7 @@
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -3847,7 +3847,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -7550,7 +7550,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -10685,7 +10685,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -14194,7 +14194,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -51155,7 +51155,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -54401,7 +54401,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
-                <DataSourceReference>FSACSDB</DataSourceReference>
+                <DataSourceReference>/FSACSDB</DataSourceReference>
                 <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
@@ -57722,7 +57722,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
       <DisplayStrings>
         <DisplayString ElementID="Foreshow.Reports.ACS">
           <Name>Foreshow 客制化報表 -ACS 稽核報表</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Access.Fail.Audit">
           <Name>Windows 網域存取違例紀錄</Name>

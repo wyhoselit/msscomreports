@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.27502" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.32501" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Unix.Usage.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Unix.Usage.exe" size="2603520">
-      <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.27502" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.Unix.Usage" version="7.0.1312.32501" publicKeyToken="BC8DB4E8813BD8EB" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>PHv5oFwsgz90amSMABbhU2dhh+c=</dsig:DigestValue>
+        <dsig:DigestValue>6i/wfDLH0z1a4/l5LSh5WnKbj80=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

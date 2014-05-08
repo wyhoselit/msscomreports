@@ -20,7 +20,6 @@ EXEC	 [dbo].[FS_ACS_Domain_Authorization_Changed]
 		,@targetDomain ='' --'FORESHOWLAB.HSINCHU'  --  '<ALL>'
 		,@targetUser = ''--'Am%,nwork%'
 		,@maxrow = 100
-GO
 */
 
 -- =============================================
@@ -42,7 +41,7 @@ ALTER
 	@targetDomain nvarchar(max) = NULL,
 	@targetUser nvarchar(max) = NULL,
 	@maxrow int = NULL
---WITH ENCRYPTION 
+WITH ENCRYPTION 
 AS
 BEGIN
 set nocount on
@@ -77,11 +76,6 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 --Convert to UTC Time
 -- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
 -- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
-
---Print @StartDate
---Print @EndDate
-print  @StartDate
-Print  @EndDate 
   
 ;WITH ACSData AS
 			(

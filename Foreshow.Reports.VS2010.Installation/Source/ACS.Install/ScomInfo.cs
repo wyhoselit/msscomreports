@@ -24,6 +24,7 @@ namespace Foreshow.Reports.Install
 
         private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
         private static readonly string LogName = Process.GetCurrentProcess().ProcessName;
+        private static readonly string MPName = "Foreshow.Reports.ACS";
         private readonly LogString _myLogger = LogString.GetLogString(LogName);
 
         /// <summary>
@@ -189,7 +190,7 @@ namespace Foreshow.Reports.Install
 
             if (ComfrimFormError(header, message)) return;
 
-            CheckLicence(GetManagementServer(), "Foreshow.Reports.ACS.mp");
+            CheckLicence(GetManagementServer(), MPName + ".mp");
             if (!_installationStatus.Status)
             {
                 return;
@@ -643,7 +644,7 @@ namespace Foreshow.Reports.Install
 
                 _myLogger.Add("Start Create Report Audit Model.");
                 var report = new Reportmodel();
-                report.Folder = "/";
+                report.Folder = "/" ;
                 report.Hidden = true;
                 report.ItemType = ItemTypeEnum.Model;
                 report.ReportDefinition = Resources.Audit;
@@ -748,7 +749,7 @@ namespace Foreshow.Reports.Install
             _myLogger.Add("Remove MPs");
             ManagementServer managementServer = GetManagementServer();
             IMPHelper mpHelper = new MpHelper(managementServer);
-            _unstallationStatus = mpHelper.UninstallMP("Foreshow.Reports.ACS");
+            _unstallationStatus = mpHelper.UninstallMP(MPName);
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add("Uninstall MP Error: {0}".FormatString(_unstallationStatus.Message));
@@ -768,6 +769,9 @@ namespace Foreshow.Reports.Install
             IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(GetRSsetting());
             var report = new Reportmodel();
             report.Folder = "/";
+            /*
+            #region Todo delete
+
             report.ReportName = "FSAudit";
             report.ItemType = ItemTypeEnum.Model;
             _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
@@ -827,26 +831,29 @@ namespace Foreshow.Reports.Install
                                   : _unstallationStatus.Message);
             }
             _myLogger.Add(_unstallationStatus.Message);
-
-            report.ReportName = "Foreshow.Reports.ACS";
+            
+            #endregion
+            
+            */
+            report.ReportName = MPName;
 
             report.ItemType = ItemTypeEnum.Folder;
             _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add(
-                    "Uninstall Resource Foreshow.Reports.ACS Error: {0}".FormatString(_unstallationStatus.Message));
+                    "Uninstall Resource " + MPName + " Error: {0}".FormatString(_unstallationStatus.Message));
                 if (_unstallationStatus.ExceptionMessage.IsNotNull())
                 {
                     _myLogger.Add(
-                        "Uninstall Resource Foreshow.Reports.ACS Exception:\n {0}".FormatString(
+                        "Uninstall Resource " + MPName + " Exception:\n {0}".FormatString(
                             _unstallationStatus.ExceptionMessage));
                 }
             }
             else
             {
                 _myLogger.Add(_unstallationStatus.Message.IsNull()
-                                  ? " Foreshow.Reports.ACS File Remove Sucessfully."
+                                  ? MPName + " File Remove Sucessfully."
                                   : _unstallationStatus.Message);
             }
             _myLogger.Add(_unstallationStatus.Message);
@@ -944,6 +951,7 @@ namespace Foreshow.Reports.Install
                                             "DefaultSDKServiceMachine").OperationID;
 
             DBServer.Text = dbservername ?? hostname;
+            RSServer.Text = srsInstance ?? (dbservername ?? hostname);
 
             mgServer.Text = defaultSdkServiceMachine ?? hostname;
         }

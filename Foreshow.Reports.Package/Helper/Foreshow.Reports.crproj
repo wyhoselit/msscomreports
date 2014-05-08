@@ -1,1 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?><project outputDir="D:\Projects\SCOMReports\Foreshow.Reports.Package\Helper" snKey="" xmlns="http://confuser.codeplex.com"><rule pattern=".*" /><assembly path="D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.dll" /></project>
+<project outputDir="P:\Projects\SCOMReports\Foreshow.Reports.Package\Helper" snKey="" xmlns="http://confuser.codeplex.com">
+  <rule pattern=".*" />
+  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.dll" />
+</project>
