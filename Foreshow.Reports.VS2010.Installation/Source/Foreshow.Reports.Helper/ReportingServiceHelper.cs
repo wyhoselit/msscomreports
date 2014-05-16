@@ -41,7 +41,6 @@ namespace Foreshow.Reports.Helper
 
                 switch (dataSourceSetting.DbSetting.Auth)
                 {
-
                     case LoginType.SqlLogin:
                         dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Store;
                         dataSourceDefinition.ImpersonateUser = false;
@@ -49,6 +48,7 @@ namespace Foreshow.Reports.Helper
                         dataSourceDefinition.Password = dataSourceSetting.DbSetting.Password;
                         dataSourceDefinition.WindowsCredentials = false;
                         break;
+
                     case LoginType.WindowsUser:
                     //    dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
                     //    dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Integrated;
@@ -57,10 +57,9 @@ namespace Foreshow.Reports.Helper
                     default:
                         dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
                         dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.None;
-                    break;
-
+                        break;
                 }
-                
+
                 //Hide Datasource
                 var properties = new Property[1];
                 var property = new Property { Name = "Hidden", Value = "true" };
@@ -191,7 +190,7 @@ namespace Foreshow.Reports.Helper
             condition.ConditionSpecified = true;
             condition.Name = "Name";
 
-            condition.Value = ""; //report.ReportName ?? 
+            condition.Value = ""; //report.ReportName ??
 
             conditions[0] = condition;
 

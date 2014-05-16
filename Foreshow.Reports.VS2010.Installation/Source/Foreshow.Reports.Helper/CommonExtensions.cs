@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Foreshow.Reports.Helper
+﻿namespace Foreshow.Reports.Helper
 {
     public static class CommonExtensions
     {
@@ -12,10 +7,10 @@ namespace Foreshow.Reports.Helper
         {
             return source == null;
         }
+
         public static bool IsNotNull(this object source)
         {
             return source != null;
         }
-
     }
 }

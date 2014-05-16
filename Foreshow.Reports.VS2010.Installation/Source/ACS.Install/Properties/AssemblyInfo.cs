@@ -34,6 +34,5 @@ using System.Runtime.InteropServices;
 
 [assembly: AssemblyVersion("7.1.1405.*")]
 //[assembly: AssemblyFileVersion("1.0.1203.*")]
-
 [assembly: NeutralResourcesLanguage("zh-TW")]
 [assembly: AssemblyFileVersion("7.1.1405.0618")]

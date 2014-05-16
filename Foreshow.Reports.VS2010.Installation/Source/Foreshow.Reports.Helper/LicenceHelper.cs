@@ -1,7 +1,5 @@
-﻿using System;
-using Foreshow.Reports.Helper.Licence;
+﻿using Foreshow.Reports.Helper.Licence;
 using Foreshow.Reports.Helper.Model;
-using Microsoft.EnterpriseManagement;
 
 namespace Foreshow.Reports.Helper
 {

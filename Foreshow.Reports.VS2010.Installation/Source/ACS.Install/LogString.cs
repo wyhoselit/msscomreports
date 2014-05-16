@@ -81,7 +81,7 @@ namespace Foreshow.Reports.Install
         public static LogString GetLogString(string name)
         {
             // If it exists, return the existing log.
-            if (m_LogsTable.ContainsKey(name)) return (LogString) m_LogsTable[name];
+            if (m_LogsTable.ContainsKey(name)) return (LogString)m_LogsTable[name];
             // Create and return a new log.
             var rv = new LogString(name);
             m_LogsTable.Add(name, rv); // add to table
@@ -94,7 +94,7 @@ namespace Foreshow.Reports.Install
             // If must exist
             if (m_LogsTable.ContainsKey(name))
             {
-                var l = (LogString) m_LogsTable[name];
+                var l = (LogString)m_LogsTable[name];
                 l.Clear(); // remove file
                 m_LogsTable.Remove(name); // remove from table
             }

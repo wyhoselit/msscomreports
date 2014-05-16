@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1403.31389" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1403.30461" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Perf.TrendComparation.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -45,25 +45,25 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.dll" size="266752">
-      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.26074" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.30458" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>urlvYguD7X4wjBa/PqfkFqKS89k=</dsig:DigestValue>
+        <dsig:DigestValue>xzRjDTS18i/7pF1xSpGhd3vDI/M=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.XmlSerializers.dll" size="538112">
-      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.26074" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.30458" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Cy2cH/Wmvj63CplRXXjqFSyr7sM=</dsig:DigestValue>
+        <dsig:DigestValue>IK04cBkgkNtRpthH1Xp8LqBC9OI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1888768">
-      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1403.31389" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1403.30461" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Qba4XqTmf5h/IQEe/1ysWEfXOvo=</dsig:DigestValue>
+        <dsig:DigestValue>ORHg/jf27dKh2DrrPRVFaCKrOx0=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -124,13 +124,13 @@
       <dsig:DigestValue>Z+3ZFTRQN3RaI8Qfq6gTqado1AI=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Reports.Perf.TrendComparation.exe.config" size="193">
+  <file name="Reports.Perf.TrendComparation.exe.config" size="190">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>892oUU4NYwi5D5TEePW+pl4OUaE=</dsig:DigestValue>
+      <dsig:DigestValue>7pMhGWXZpg2N03pbHmV7c6kzB2U=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\FS_SPTC_CPUReport.sql" size="5092">

@@ -27,3 +27,4 @@ P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Rep
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.dll
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.pdb
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.XmlSerializers.dll
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.csprojResolveAssemblyReference.cache

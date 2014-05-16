@@ -10,7 +10,7 @@ namespace Foreshow.Reports.Helper
         OperationStatus CheckSPFunctionsExist(List<string> spNames);
 
         OperationStatus DropStoreProcedure(List<string> spNames);
-        OperationStatus DropFunctions(List<string> functionNames);
 
+        OperationStatus DropFunctions(List<string> functionNames);
     }
 }

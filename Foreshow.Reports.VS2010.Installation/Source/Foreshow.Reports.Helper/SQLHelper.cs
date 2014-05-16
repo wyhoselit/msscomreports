@@ -160,7 +160,7 @@ namespace Foreshow.Reports.Helper
                 optStatus.DebugPrint();
                 if (existingFunction.OperationID.IsNotNull())
                 {
-                     if ((int)existingFunction.OperationID == 0)
+                    if ((int)existingFunction.OperationID == 0)
                     {
                         return optStatus;
                     }
@@ -169,14 +169,13 @@ namespace Foreshow.Reports.Helper
                         optStatus.Status = false;
                         optStatus.Message =
                             "Drop Stored Procedure Error. {0} Left in Database.".FormatString((int)existingFunction.OperationID);
-                    }   
+                    }
                 }
                 else
                 {
                     optStatus = existingFunction; //pass error.
                     optStatus.Message += "\nCan't get Function list.";
                 }
-                
             }
             catch (SqlException se)
             {

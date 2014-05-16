@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.52</Version>
+      <Version>7.1.0.53</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>

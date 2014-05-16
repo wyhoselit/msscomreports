@@ -18,6 +18,7 @@
         //http://msdn.microsoft.com/en-us/library/ms219750.aspx
         //Microsoft.SqlServer.Smo
         WindowsUser,
+
         SqlLogin,
         WebForm,
         None

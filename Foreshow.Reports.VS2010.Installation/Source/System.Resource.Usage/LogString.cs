@@ -125,6 +125,7 @@ namespace Foreshow.Reports.Install
         // called whenever a new entry is added to a log.
         //
         public delegate void LogUpdateDelegate();
+
         public event LogUpdateDelegate OnLogUpdate;
 
         // Option: Add timestamp to each log entry. Default=true
@@ -251,6 +252,5 @@ namespace Foreshow.Reports.Install
         {
             this.Add("=========================================================");
         }
-
     }
 }

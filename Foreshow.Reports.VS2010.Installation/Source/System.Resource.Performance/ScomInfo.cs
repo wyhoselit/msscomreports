@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
@@ -40,6 +39,7 @@ namespace Foreshow.Reports.Install
 
         //http://stackoverflow.com/questions/1481569/how-to-start-thread-if-button-pressed-and-stop-it-if-pressed-again
         private volatile bool _stopThread = false;
+
         private int _currentSample = 0;
 
         private Thread _workThread;
@@ -52,7 +52,6 @@ namespace Foreshow.Reports.Install
         {
             InitializeComponent();
             Text += " ( V: " + GetType().Assembly.GetName().Version + ")";
-
 
             radioButtonToLoginType = new Dictionary<RadioButton, LoginType>
                 {
@@ -68,8 +67,6 @@ namespace Foreshow.Reports.Install
 
             // Add update callback delegate
             _myLogger.OnLogUpdate += LogUpdate;
-            
-
         }
 
         private void RunSlideshow()
@@ -82,7 +79,6 @@ namespace Foreshow.Reports.Install
             {
                 StopSlide();
             }
-
         }
 
         private void StartSlide()
@@ -91,9 +87,8 @@ namespace Foreshow.Reports.Install
             {
                 _stopThread = false;
                 _workThread = new Thread(new ThreadStart(ShowSample));
-                _workThread.Start();            
+                _workThread.Start();
             }
-
         }
 
         private void StopSlide()
@@ -104,7 +99,6 @@ namespace Foreshow.Reports.Install
                 _workThread.Join(); // This makes the code here pause until the Thread exits.
                 _workThread = null;
             }
-
         }
 
         private void GetSample()
@@ -112,7 +106,7 @@ namespace Foreshow.Reports.Install
             //http://stackoverflow.com/questions/13592150/load-image-from-resources
 
             var list = Properties.Resources.ResourceManager.GetResourceSet(CultureInfo.CurrentUICulture, true, true);
-            
+
             foreach (System.Collections.DictionaryEntry img in list)
             {
                 //System.Diagnostics.Debug.WriteLine(img.Value.GetType());
@@ -125,30 +119,26 @@ namespace Foreshow.Reports.Install
                 //use img.Value to get the bitmap
             }
         }
-  
+
         private void ShowSample()
         {
             while (!_stopThread)
             {
-
-
                 string nextimg = samples.ToArray()[_currentSample];
                 Debug.Print(nextimg);
                 object image = Properties.Resources.ResourceManager.GetObject(nextimg);
                 if (image is Image)
                 {
                     slideshow.Image = image as Image;
-                    Thread.Sleep(2000); 
+                    Thread.Sleep(2000);
                 }
                 _currentSample++;
                 if (samples.ToArray().Length == _currentSample) _currentSample = 0;
-
             }
             //http://www.codeproject.com/Articles/21097/PictureBox-Zoom
             //http://stackoverflow.com/questions/10915958/how-to-zoom-inout-an-image-in-c-sharp
             //Size newSize = new Size((int)(originalBitmap.Width * zoomFactor), (int)(originalBitmap.Height * zoomFactor));
             //Bitmap bmp = new Bitmap(originalBitmap, newSize);
-
         }
 
         private void LogUpdate()
@@ -173,7 +163,6 @@ namespace Foreshow.Reports.Install
             FillDefaultValue();
             GetSample();
             RunSlideshow();
-
         }
 
         private void InstallReport_Click(object sender, EventArgs e)
@@ -459,7 +448,7 @@ namespace Foreshow.Reports.Install
             spName.Add("FS_SRP_GetGroupList");
             spName.Add("FS_SRP_PerfDaily");
             spName.Add("FS_SRP_PerfHourly");
-            
+
             spName.Add("FS_SRP_AnalysisReport");
             spName.Add("FS_SRP_Analysis_InventoryReport");
             return spName;
@@ -632,19 +621,17 @@ namespace Foreshow.Reports.Install
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRP_GetGroupList);
 
-
-                // If Trial 
-                if (! (_trialVersion.Status || serialno.Text.Equals(Trialsn)) )
+                // If Trial
+                if (!(_trialVersion.Status || serialno.Text.Equals(Trialsn)))
                 {
                     sqlHelper.CreateStoreProcedure(Resources.FS_SRP_PerfDaily);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRP_PerfHourly);  
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRP_PerfHourly);
                 }
                 else
                 {
                     sqlHelper.CreateStoreProcedure(Resources.FS_SRP_PerfDaily_Trial);
                     sqlHelper.CreateStoreProcedure(Resources.FS_SRP_PerfHourly_Trial);
                 }
-
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRP_AnalysisReport);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRP_Analysis_InventoryReport);
