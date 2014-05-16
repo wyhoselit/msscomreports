@@ -1,6 +1,6 @@
-Ôªønamespace System.Event
+namespace Foreshow.Reports.Install
 {
-    partial class SCOMInfo
+    partial class ScomInfo
     {
         /// <summary>
         /// Required designer variable.
@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SCOMInfo));
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ScomInfo));
             this.DBSetting = new System.Windows.Forms.GroupBox();
             this.authBox = new System.Windows.Forms.GroupBox();
-            this.label5 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
             this.DBUser = new System.Windows.Forms.TextBox();
             this.DBPasswordLabel = new System.Windows.Forms.Label();
             this.DBPassword = new System.Windows.Forms.MaskedTextBox();
@@ -44,6 +44,11 @@
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.label1 = new System.Windows.Forms.Label();
+            this.Exit = new System.Windows.Forms.Button();
+            this.InstallReport = new System.Windows.Forms.Button();
+            this.UninstallReport = new System.Windows.Forms.Button();
+            this.statusStrip1 = new System.Windows.Forms.StatusStrip();
+            this.statusmsg = new System.Windows.Forms.ToolStripStatusLabel();
             this.mgServerGroup = new System.Windows.Forms.GroupBox();
             this.mgDomain = new System.Windows.Forms.TextBox();
             this.mgUsername = new System.Windows.Forms.TextBox();
@@ -53,13 +58,18 @@
             this.label14 = new System.Windows.Forms.Label();
             this.mgServer = new System.Windows.Forms.TextBox();
             this.label7 = new System.Windows.Forms.Label();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.txtLog = new System.Windows.Forms.RichTextBox();
             this.serialno = new System.Windows.Forms.MaskedTextBox();
-            this.InstallReport = new System.Windows.Forms.Button();
-            this.UninstallReport = new System.Windows.Forms.Button();
-            this.Exit = new System.Windows.Forms.Button();
+            this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.slideshow = new System.Windows.Forms.PictureBox();
             this.DBSetting.SuspendLayout();
             this.authBox.SuspendLayout();
+            this.statusStrip1.SuspendLayout();
             this.mgServerGroup.SuspendLayout();
+            this.groupBox4.SuspendLayout();
+            this.groupBox1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.slideshow)).BeginInit();
             this.SuspendLayout();
             // 
             // DBSetting
@@ -71,38 +81,38 @@
             this.DBSetting.Controls.Add(this.label3);
             this.DBSetting.Controls.Add(this.label2);
             this.DBSetting.Controls.Add(this.label1);
-            this.DBSetting.Location = new System.Drawing.Point(12, 12);
+            this.DBSetting.Location = new System.Drawing.Point(12, 14);
             this.DBSetting.Name = "DBSetting";
-            this.DBSetting.Size = new System.Drawing.Size(292, 233);
-            this.DBSetting.TabIndex = 51;
+            this.DBSetting.Size = new System.Drawing.Size(292, 223);
+            this.DBSetting.TabIndex = 50;
             this.DBSetting.TabStop = false;
-            this.DBSetting.Text = "OperationsManagerDW Ë≥áË®ä";
+            this.DBSetting.Text = "OperationsManagerDW ∏Í∞T";
             // 
             // authBox
             // 
-            this.authBox.Controls.Add(this.label5);
+            this.authBox.Controls.Add(this.label6);
             this.authBox.Controls.Add(this.DBUser);
             this.authBox.Controls.Add(this.DBPasswordLabel);
             this.authBox.Controls.Add(this.DBPassword);
             this.authBox.Controls.Add(this.DBUserlabel);
             this.authBox.Controls.Add(this.authWindowsRadio);
             this.authBox.Controls.Add(this.authSQLRadio);
-            this.authBox.Location = new System.Drawing.Point(10, 99);
+            this.authBox.Location = new System.Drawing.Point(9, 103);
             this.authBox.Name = "authBox";
-            this.authBox.Size = new System.Drawing.Size(270, 121);
-            this.authBox.TabIndex = 70;
+            this.authBox.Size = new System.Drawing.Size(270, 114);
+            this.authBox.TabIndex = 71;
             this.authBox.TabStop = false;
-            this.authBox.Text = "È©óË≠âÊñπÂºè";
+            this.authBox.Text = "≈Á√“§Ë¶°";
             // 
-            // label5
+            // label6
             // 
-            this.label5.AutoSize = true;
-            this.label5.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.label5.Location = new System.Drawing.Point(7, 98);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(230, 13);
-            this.label5.TabIndex = 9;
-            this.label5.Text = "* ‰ΩøÁî®ËÄÖÂ∏≥ËôüÂøÖÈ†àË¶ÅÊúâÂª∫Á´ãÈ†êÂ≠òÁ®ãÂ∫èÁöÑÊ¨äÈôê";
+            this.label6.AutoSize = true;
+            this.label6.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.label6.Location = new System.Drawing.Point(7, 98);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(230, 13);
+            this.label6.TabIndex = 9;
+            this.label6.Text = "* ®œ•Œ™Ã±b∏π•≤∂∑≠n¶≥´ÿ•ﬂπw¶sµ{ß«™∫≈v≠≠";
             // 
             // DBUser
             // 
@@ -120,7 +130,7 @@
             this.DBPasswordLabel.Name = "DBPasswordLabel";
             this.DBPasswordLabel.Size = new System.Drawing.Size(43, 13);
             this.DBPasswordLabel.TabIndex = 8;
-            this.DBPasswordLabel.Text = "ÂØÜÁ¢ºÔºö";
+            this.DBPasswordLabel.Text = "±KΩX°G";
             // 
             // DBPassword
             // 
@@ -139,7 +149,7 @@
             this.DBUserlabel.Name = "DBUserlabel";
             this.DBUserlabel.Size = new System.Drawing.Size(79, 13);
             this.DBUserlabel.TabIndex = 7;
-            this.DBUserlabel.Text = "‰ΩøÁî®ËÄÖÂêçÁ®±Ôºö";
+            this.DBUserlabel.Text = "®œ•Œ™Ã¶W∫Ÿ°G";
             // 
             // authWindowsRadio
             // 
@@ -172,6 +182,7 @@
             this.DB.Size = new System.Drawing.Size(160, 20);
             this.DB.TabIndex = 2;
             this.DB.Text = "OperationsManagerDW";
+            this.DB.TextChanged += new System.EventHandler(this.DB_TextChanged);
             // 
             // DBServerPort
             // 
@@ -180,6 +191,7 @@
             this.DBServerPort.Size = new System.Drawing.Size(51, 20);
             this.DBServerPort.TabIndex = 1;
             this.DBServerPort.Text = "1433";
+            this.DBServerPort.TextChanged += new System.EventHandler(this.DBServerPort_TextChanged);
             // 
             // DBServer
             // 
@@ -188,6 +200,7 @@
             this.DBServer.Size = new System.Drawing.Size(160, 20);
             this.DBServer.TabIndex = 0;
             this.DBServer.Text = "localhost";
+            this.DBServer.TextChanged += new System.EventHandler(this.DBServer_TextChanged);
             // 
             // label3
             // 
@@ -196,7 +209,7 @@
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(74, 13);
             this.label3.TabIndex = 0;
-            this.label3.Text = "DWË≥áÊñôÂ∫´Ôºö";
+            this.label3.Text = "DW∏ÍÆ∆Æw°G";
             // 
             // label2
             // 
@@ -205,7 +218,7 @@
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(38, 13);
             this.label2.TabIndex = 0;
-            this.label2.Text = "PortÔºö";
+            this.label2.Text = "Port°G";
             // 
             // label1
             // 
@@ -214,7 +227,52 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(79, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "‰º∫ÊúçÂô®ÂêçÁ®±Ôºö";
+            this.label1.Text = "¶¯™Aæπ¶W∫Ÿ°G";
+            // 
+            // Exit
+            // 
+            this.Exit.Location = new System.Drawing.Point(12, 437);
+            this.Exit.Name = "Exit";
+            this.Exit.Size = new System.Drawing.Size(292, 25);
+            this.Exit.TabIndex = 12;
+            this.Exit.Text = "µ≤ßÙ";
+            this.Exit.UseVisualStyleBackColor = true;
+            this.Exit.Click += new System.EventHandler(this.Exit_Click);
+            // 
+            // InstallReport
+            // 
+            this.InstallReport.Location = new System.Drawing.Point(16, 405);
+            this.InstallReport.Name = "InstallReport";
+            this.InstallReport.Size = new System.Drawing.Size(113, 25);
+            this.InstallReport.TabIndex = 10;
+            this.InstallReport.Text = "¶w∏À∏’•Œ™©";
+            this.InstallReport.UseVisualStyleBackColor = true;
+            this.InstallReport.Click += new System.EventHandler(this.InstallReport_Click);
+            // 
+            // UninstallReport
+            // 
+            this.UninstallReport.Location = new System.Drawing.Point(171, 405);
+            this.UninstallReport.Name = "UninstallReport";
+            this.UninstallReport.Size = new System.Drawing.Size(113, 25);
+            this.UninstallReport.TabIndex = 11;
+            this.UninstallReport.Text = "∏—∞£¶w∏À";
+            this.UninstallReport.UseVisualStyleBackColor = true;
+            this.UninstallReport.Click += new System.EventHandler(this.UninstallReport_Click);
+            // 
+            // statusStrip1
+            // 
+            this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.statusmsg});
+            this.statusStrip1.Location = new System.Drawing.Point(0, 473);
+            this.statusStrip1.Name = "statusStrip1";
+            this.statusStrip1.Size = new System.Drawing.Size(695, 22);
+            this.statusStrip1.TabIndex = 9;
+            this.statusStrip1.Text = "statusStrip1";
+            // 
+            // statusmsg
+            // 
+            this.statusmsg.Name = "statusmsg";
+            this.statusmsg.Size = new System.Drawing.Size(0, 17);
             // 
             // mgServerGroup
             // 
@@ -226,26 +284,26 @@
             this.mgServerGroup.Controls.Add(this.label14);
             this.mgServerGroup.Controls.Add(this.mgServer);
             this.mgServerGroup.Controls.Add(this.label7);
-            this.mgServerGroup.Location = new System.Drawing.Point(12, 251);
+            this.mgServerGroup.Location = new System.Drawing.Point(12, 243);
             this.mgServerGroup.Name = "mgServerGroup";
             this.mgServerGroup.Size = new System.Drawing.Size(292, 124);
-            this.mgServerGroup.TabIndex = 61;
+            this.mgServerGroup.TabIndex = 60;
             this.mgServerGroup.TabStop = false;
-            this.mgServerGroup.Text = "ManagementGroup Ë≥áË®ä";
+            this.mgServerGroup.Text = "ManagementGroup ∏Í∞T";
             // 
             // mgDomain
             // 
             this.mgDomain.Location = new System.Drawing.Point(119, 44);
             this.mgDomain.Name = "mgDomain";
             this.mgDomain.Size = new System.Drawing.Size(160, 20);
-            this.mgDomain.TabIndex = 7;
+            this.mgDomain.TabIndex = 15;
             // 
             // mgUsername
             // 
             this.mgUsername.Location = new System.Drawing.Point(119, 70);
             this.mgUsername.Name = "mgUsername";
             this.mgUsername.Size = new System.Drawing.Size(160, 20);
-            this.mgUsername.TabIndex = 8;
+            this.mgUsername.TabIndex = 16;
             // 
             // mgUserPassword
             // 
@@ -253,7 +311,7 @@
             this.mgUserPassword.Name = "mgUserPassword";
             this.mgUserPassword.PasswordChar = '*';
             this.mgUserPassword.Size = new System.Drawing.Size(160, 20);
-            this.mgUserPassword.TabIndex = 9;
+            this.mgUserPassword.TabIndex = 17;
             // 
             // label13
             // 
@@ -263,7 +321,7 @@
             this.label13.Name = "label13";
             this.label13.Size = new System.Drawing.Size(43, 13);
             this.label13.TabIndex = 9;
-            this.label13.Text = "ÂØÜÁ¢ºÔºö";
+            this.label13.Text = "±KΩX°G";
             // 
             // label15
             // 
@@ -273,7 +331,7 @@
             this.label15.Name = "label15";
             this.label15.Size = new System.Drawing.Size(43, 13);
             this.label15.TabIndex = 8;
-            this.label15.Text = "Á∂≤ÂüüÔºö";
+            this.label15.Text = "∫Ù∞Ï°G";
             // 
             // label14
             // 
@@ -283,7 +341,7 @@
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(79, 13);
             this.label14.TabIndex = 7;
-            this.label14.Text = "‰ΩøÁî®ËÄÖÂêçÁ®±Ôºö";
+            this.label14.Text = "®œ•Œ™Ã¶W∫Ÿ°G";
             // 
             // mgServer
             // 
@@ -292,6 +350,7 @@
             this.mgServer.Size = new System.Drawing.Size(160, 20);
             this.mgServer.TabIndex = 6;
             this.mgServer.Text = "localhost";
+            this.mgServer.TextChanged += new System.EventHandler(this.mgServer_TextChanged);
             // 
             // label7
             // 
@@ -300,67 +359,91 @@
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(84, 13);
             this.label7.TabIndex = 3;
-            this.label7.Text = "SCOM ServerÔºö";
+            this.label7.Text = "SCOM Server°G";
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.txtLog);
+            this.groupBox4.Location = new System.Drawing.Point(311, 243);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(372, 219);
+            this.groupBox4.TabIndex = 70;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Log";
+            // 
+            // txtLog
+            // 
+            this.txtLog.BackColor = System.Drawing.SystemColors.InactiveCaption;
+            this.txtLog.ForeColor = System.Drawing.SystemColors.InactiveCaptionText;
+            this.txtLog.Location = new System.Drawing.Point(6, 20);
+            this.txtLog.Name = "txtLog";
+            this.txtLog.ReadOnly = true;
+            this.txtLog.Size = new System.Drawing.Size(360, 193);
+            this.txtLog.TabIndex = 20;
+            this.txtLog.Text = "";
+            this.txtLog.WordWrap = false;
+            this.txtLog.DoubleClick += new System.EventHandler(this.txtLog_Click);
             // 
             // serialno
             // 
-            this.serialno.Location = new System.Drawing.Point(12, 381);
+            this.serialno.Location = new System.Drawing.Point(12, 373);
             this.serialno.Mask = "AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA-AAAA";
             this.serialno.Name = "serialno";
             this.serialno.Size = new System.Drawing.Size(292, 20);
-            this.serialno.TabIndex = 10;
+            this.serialno.TabIndex = 7;
+            this.serialno.Click += new System.EventHandler(this.serialno_Click);
+            this.serialno.TextChanged += new System.EventHandler(this.serialno_TextChanged);
             // 
-            // InstallReport
+            // groupBox1
             // 
-            this.InstallReport.Location = new System.Drawing.Point(16, 427);
-            this.InstallReport.Name = "InstallReport";
-            this.InstallReport.Size = new System.Drawing.Size(113, 25);
-            this.InstallReport.TabIndex = 11;
-            this.InstallReport.Text = "ÂÆâË£ù";
-            this.InstallReport.UseVisualStyleBackColor = true;
-            this.InstallReport.Click += new System.EventHandler(this.InstallReport_Click);
+            this.groupBox1.Controls.Add(this.slideshow);
+            this.groupBox1.Location = new System.Drawing.Point(311, 14);
+            this.groupBox1.Name = "groupBox1";
+            this.groupBox1.Size = new System.Drawing.Size(372, 223);
+            this.groupBox1.TabIndex = 71;
+            this.groupBox1.TabStop = false;
+            this.groupBox1.Text = "Sample";
             // 
-            // UninstallReport
+            // slideshow
             // 
-            this.UninstallReport.Location = new System.Drawing.Point(171, 427);
-            this.UninstallReport.Name = "UninstallReport";
-            this.UninstallReport.Size = new System.Drawing.Size(113, 25);
-            this.UninstallReport.TabIndex = 12;
-            this.UninstallReport.Text = "Ëß£Èô§ÂÆâË£ù";
-            this.UninstallReport.UseVisualStyleBackColor = true;
-            this.UninstallReport.Click += new System.EventHandler(this.UninstallReport_Click);
+            this.slideshow.Location = new System.Drawing.Point(6, 15);
+            this.slideshow.Name = "slideshow";
+            this.slideshow.Size = new System.Drawing.Size(360, 199);
+            this.slideshow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.slideshow.TabIndex = 0;
+            this.slideshow.TabStop = false;
+            this.slideshow.Click += new System.EventHandler(this.slideshow_Click);
             // 
-            // Exit
-            // 
-            this.Exit.Location = new System.Drawing.Point(12, 459);
-            this.Exit.Name = "Exit";
-            this.Exit.Size = new System.Drawing.Size(292, 25);
-            this.Exit.TabIndex = 13;
-            this.Exit.Text = "ÁµêÊùü";
-            this.Exit.UseVisualStyleBackColor = true;
-            this.Exit.Click += new System.EventHandler(this.Exit_Click);
-            // 
-            // SCOMInfo
+            // ScomInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(320, 500);
+            this.ClientSize = new System.Drawing.Size(695, 495);
+            this.Controls.Add(this.groupBox1);
+            this.Controls.Add(this.serialno);
+            this.Controls.Add(this.DBSetting);
+            this.Controls.Add(this.groupBox4);
+            this.Controls.Add(this.mgServerGroup);
+            this.Controls.Add(this.statusStrip1);
             this.Controls.Add(this.InstallReport);
             this.Controls.Add(this.UninstallReport);
             this.Controls.Add(this.Exit);
-            this.Controls.Add(this.serialno);
-            this.Controls.Add(this.mgServerGroup);
-            this.Controls.Add(this.DBSetting);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
-            this.Name = "SCOMInfo";
-            this.Text = "Install System Event";
-            this.Load += new System.EventHandler(this.ScomForm_Load);
+            this.Name = "ScomInfo";
+            this.Text = "Foreshow ´»®Ó§∆≥¯™Ì - Windows®∆•Û";
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
+            this.Load += new System.EventHandler(this.Form1_Load);
             this.DBSetting.ResumeLayout(false);
             this.DBSetting.PerformLayout();
             this.authBox.ResumeLayout(false);
             this.authBox.PerformLayout();
+            this.statusStrip1.ResumeLayout(false);
+            this.statusStrip1.PerformLayout();
             this.mgServerGroup.ResumeLayout(false);
             this.mgServerGroup.PerformLayout();
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox1.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.slideshow)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -368,34 +451,40 @@
 
         #endregion
 
-        private Windows.Forms.GroupBox DBSetting;
-        private Windows.Forms.TextBox DB;
-        private Windows.Forms.TextBox DBServerPort;
-        private Windows.Forms.TextBox DBServer;
-        private Windows.Forms.Label label3;
-        private Windows.Forms.Label label2;
-        private Windows.Forms.Label label1;
-        private Windows.Forms.GroupBox mgServerGroup;
-        private Windows.Forms.TextBox mgDomain;
-        private Windows.Forms.TextBox mgUsername;
-        private Windows.Forms.MaskedTextBox mgUserPassword;
-        private Windows.Forms.Label label13;
-        private Windows.Forms.Label label15;
-        private Windows.Forms.Label label14;
-        private Windows.Forms.TextBox mgServer;
-        private Windows.Forms.Label label7;
-        private Windows.Forms.MaskedTextBox serialno;
-        private Windows.Forms.Button InstallReport;
-        private Windows.Forms.Button UninstallReport;
-        private Windows.Forms.Button Exit;
-        private Windows.Forms.RadioButton authSQLRadio;
-        private Windows.Forms.RadioButton authWindowsRadio;
-        private Windows.Forms.GroupBox authBox;
-        private Windows.Forms.Label label5;
-        private Windows.Forms.TextBox DBUser;
-        private Windows.Forms.Label DBPasswordLabel;
-        private Windows.Forms.MaskedTextBox DBPassword;
-        private Windows.Forms.Label DBUserlabel;
+        private System.Windows.Forms.GroupBox DBSetting;
+        private System.Windows.Forms.TextBox DB;
+        private System.Windows.Forms.TextBox DBServerPort;
+        private System.Windows.Forms.TextBox DBServer;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Button Exit;
+        private System.Windows.Forms.Button InstallReport;
+        private System.Windows.Forms.Button UninstallReport;
+        private System.Windows.Forms.StatusStrip statusStrip1;
+        private System.Windows.Forms.ToolStripStatusLabel statusmsg;
+        private System.Windows.Forms.GroupBox mgServerGroup;
+        private System.Windows.Forms.TextBox mgServer;
+        private System.Windows.Forms.Label label7;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.RichTextBox txtLog;
+        private System.Windows.Forms.MaskedTextBox serialno;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.Label label14;
+        private System.Windows.Forms.TextBox mgDomain;
+        private System.Windows.Forms.TextBox mgUsername;
+        private System.Windows.Forms.MaskedTextBox mgUserPassword;
+        private System.Windows.Forms.GroupBox authBox;
+        private System.Windows.Forms.Label label6;
+        private System.Windows.Forms.TextBox DBUser;
+        private System.Windows.Forms.Label DBPasswordLabel;
+        private System.Windows.Forms.MaskedTextBox DBPassword;
+        private System.Windows.Forms.Label DBUserlabel;
+        private System.Windows.Forms.RadioButton authWindowsRadio;
+        private System.Windows.Forms.RadioButton authSQLRadio;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.PictureBox slideshow;
     }
 }
 

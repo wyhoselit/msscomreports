@@ -241,7 +241,9 @@ select 'S-1-5-80',N'NT Service'</CommandText>
       </Fields>
       <Query>
         <DataSourceName>DB_Audit</DataSourceName>
-        <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+        <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
@@ -2540,24 +2542,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
       <AllowBlank>true</AllowBlank>
       <Prompt>預設每台展開筆數</Prompt>
     </ReportParameter>
-    <ReportParameter Name="Domain">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <DataSetReference>
-          <DataSetName>DomainList</DataSetName>
-          <ValueField>Domain</ValueField>
-        </DataSetReference>
-      </DefaultValue>
-      <AllowBlank>true</AllowBlank>
-      <Hidden>true</Hidden>
-      <ValidValues>
-        <DataSetReference>
-          <DataSetName>DomainList</DataSetName>
-          <ValueField>Domain</ValueField>
-          <LabelField>Domain</LabelField>
-        </DataSetReference>
-      </ValidValues>
-    </ReportParameter>
   </ReportParameters>
   <Code>Public Function ChangeDetail(EventID,PrimaryUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 
@@ -3131,7 +3115,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>= UCase(Parameters!Domain.Value) &amp; " 網域內 主機授權變更追蹤紀錄"</Value>
+                  <Value>= UCase(First(Fields!Domain.Value, "DomainList") )&amp;  " 網域內 主機授權變更追蹤紀錄"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

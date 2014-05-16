@@ -1,0 +1,154 @@
+<ManagementPack ContentReadable="true" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <Manifest>
+    <Identity>
+      <ID>Foreshow.Reports.ACS.MultiDB</ID>
+      <Version>7.1.0.3</Version>
+    </Identity>
+    <Name>Foreshow.Reports.ACS.MultiDB</Name>
+    <References>
+      <Reference Alias="ForeshowReportsACS">
+        <ID>Foreshow.Reports.ACS</ID>
+        <Version>7.1.0.248</Version>
+        <PublicKeyToken>b2d203e998332c1b</PublicKeyToken>
+      </Reference>
+      <Reference Alias="SC">
+        <ID>Microsoft.SystemCenter.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Health">
+        <ID>System.Health.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="System">
+        <ID>System.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <Reporting>
+    <LinkedReports>
+      <LinkedReport ID="Foreshow.Reports.ACS.MultiDB.Domain.Access.Fail" Accessibility="Internal" Base="ForeshowReportsACS!Foreshow.Reports.ACS.Domain.Access.Fail.Audit" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
+        <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
+          <Controls>
+            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" rowSpan="2">
+              <ReportParameters>
+                <ReportParameter name="DBServer">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBServer</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+              <ReportParameters>
+                <ReportParameter name="TimeZone" binding="TimeZone">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
+                </ReportParameter>
+                <ReportParameter name="TimeZoneName" binding="TimeZoneName" />
+                <ReportParameter name="StartDate_BaseType" binding="StartDate_BaseType" />
+                <ReportParameter name="StartDate_BaseValue" binding="StartDate_BaseValue">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.StartDateTime</Prompt>
+                </ReportParameter>
+                <ReportParameter name="StartDate_OffsetType" binding="StartDate_OffsetType" />
+                <ReportParameter name="StartDate_OffsetValue" binding="StartDate_OffsetValue" />
+                <ReportParameter name="EndDate_BaseType" binding="EndDate_BaseType" />
+                <ReportParameter name="EndDate_BaseValue" binding="EndDate_BaseValue">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EndDateTime</Prompt>
+                </ReportParameter>
+                <ReportParameter name="EndDate_OffsetType" binding="EndDate_OffsetType" />
+                <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="EventMachine">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox" rowSpan="2">
+              <ReportParameters>
+                <ReportParameter name="User_SID">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.User_SID</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="ObjectExclude">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ObjectExclude</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" rowSpan="2">
+              <ReportParameters>
+                <ReportParameter name="DBName">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBName</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" columnSpan="1" rowSpan="1">
+              <ReportParameters>
+                <ReportParameter name="ProgramExclude">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ProgramExclude</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="UserDomain">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserDomain</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1">
+              <ReportParameters>
+                <ReportParameter name="Default_NumList">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Default_NumList</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" columnSpan="1">
+              <ReportParameters>
+                <ReportParameter name="UserAccount">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+          </Controls>
+        </ParameterBlock>
+        <Parameters>
+          <Parameter Name="DBServer">
+            <Value>localhost
+Server1
+SCOMACSDB</Value>
+          </Parameter>
+          <Parameter Name="DBName">
+            <Value>OperationsManagerAC
+OperationsManagerACSample</Value>
+          </Parameter>
+        </Parameters>
+      </LinkedReport>
+    </LinkedReports>
+  </Reporting>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="Foreshow.Reports.ACS.MultiDB">
+          <Name>Foreshow 客制化報表 - ACS 多台DB</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.ACS.MultiDB.Domain.Access.Fail">
+          <Name>Windows 網域存取違例紀錄</Name>
+          <Description />
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>

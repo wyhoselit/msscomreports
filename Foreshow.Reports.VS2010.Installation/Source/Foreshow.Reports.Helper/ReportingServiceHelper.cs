@@ -39,18 +39,28 @@ namespace Foreshow.Reports.Helper
                     "Data Source={0}; Initial Catalog={1};".FormatString(dataSourceSetting.DbSetting.DataSource,
                                                                          dataSourceSetting.DbSetting.Database);
 
-                if (dataSourceSetting.DbSetting.Auth == LoginType.WindowsUser)
+                switch (dataSourceSetting.DbSetting.Auth)
                 {
-                    dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Integrated;
+
+                    case LoginType.SqlLogin:
+                        dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Store;
+                        dataSourceDefinition.ImpersonateUser = false;
+                        dataSourceDefinition.UserName = dataSourceSetting.DbSetting.UserName;
+                        dataSourceDefinition.Password = dataSourceSetting.DbSetting.Password;
+                        dataSourceDefinition.WindowsCredentials = false;
+                        break;
+                    case LoginType.WindowsUser:
+                    //    dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
+                    //    dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Integrated;
+                    //    break;
+                    case LoginType.None:
+                    default:
+                        dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
+                        dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.None;
+                    break;
+
                 }
-                else
-                {
-                    dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Store;
-                    dataSourceDefinition.ImpersonateUser = false;
-                    dataSourceDefinition.UserName = dataSourceSetting.DbSetting.UserName;
-                    dataSourceDefinition.Password = dataSourceSetting.DbSetting.Password;
-                    dataSourceDefinition.WindowsCredentials = false;
-                }
+                
                 //Hide Datasource
                 var properties = new Property[1];
                 var property = new Property { Name = "Hidden", Value = "true" };

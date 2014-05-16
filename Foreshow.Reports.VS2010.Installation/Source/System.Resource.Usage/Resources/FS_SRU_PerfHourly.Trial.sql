@@ -68,12 +68,15 @@ select toplevelhostmanagedentityrowid from vmanagedentity where
    )
 )
 
-select TopHost =
+select TopHost = 
 	CASE
-		when  PF.DR <= @hostview then
-	   (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = PF.TopLevelHostManagedEntityRowID  FOR XML PATH('')  ) 
+		when  DR <= @hostview then
+	   TopHost
 	   ELSE
-				 'Foreshow'+CAST( PF.DR as nvarchar(2))+'-Trial' 
+		case  when  CHARINDEX('.',  TopHost  )>0 then LEFT(TopHost,CHARINDEX('.',  TopHost  ) -1) + '@Foreshow.trial'
+				 else TopHost  + '@Foreshow.trial'
+		end
+		
 	END
 ,PF.ManagedEntityRowId
 ,PF.ManagedEntityTypeRowId
@@ -101,53 +104,54 @@ select TopHost =
   from 
 (
 select 
-DENSE_RANK()  over 
-	(ORDER by vME.TopLevelHostManagedEntityRowID ) as DR
-,vME.ManagedEntityRowId
-,vME.ManagedEntityTypeRowId
-,vME.TopLevelHostManagedEntityRowId
-,vME.FullName
-,vMe.Path
-,vME.Name
-,vMe.DisplayName
-,vMe.ManagedEntityDefaultName
-,vRule.RuleRowId
-,vRule.RuleSystemName
-,vRule.RuleDefaultName
-,vRule.RuleDefaultDescription
-,vPerformanceRule.ObjectName
-,vPerformanceRule.CounterName
-,vPerformanceRule.MultiInstanceInd
-,LastReceivedDateTime = Dateadd(minute,@localZoneOffset ,vPerformanceRule.LastReceivedDateTime)
-,vPerformanceRuleInstance.InstanceName
-,Datetime = Dateadd(minute,@localZoneOffset ,vPerf.Datetime) 
-,vPerf.SampleCount
-,vPerf.AverageValue
-,vPerf.MinValue
-,vPerf.MaxValue
-,vPerf.StandardDeviation
- FROM     Perf.vPerfHourly as vPerf  
-INNER JOIN  
-			   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
- INNER JOIN  
-			   vManagedEntity vME ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
-and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) ))
-and (@UserGroup is NULL OR
-	 @UserGroup = '-1' OR
-	(
-	TopLevelHostManagedEntityRowID IN  ( 
-	select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
-	)
+		DR = DENSE_RANK()  over 	(ORDER by (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID  FOR XML PATH('')  )   ) 
+		, TopHost = (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID  FOR XML PATH('')  )  
 
-)
-INNER JOIN  
-			   vRule ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
- INNER JOIN  
-			   vPerformanceRule ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
-and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SRU_ParseText2Table(@CounterName,',')))
-and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SRU_ParseText2Table(@ObjectName,',')) ) )
-where 
-(datetime >= @StartDate and datetime <= @EndDate) 
+		,vME.ManagedEntityRowId
+		,vME.ManagedEntityTypeRowId
+		,vME.TopLevelHostManagedEntityRowId
+		,vME.FullName
+		,vMe.Path
+		,vME.Name
+		,vMe.DisplayName
+		,vMe.ManagedEntityDefaultName
+		,vRule.RuleRowId
+		,vRule.RuleSystemName
+		,vRule.RuleDefaultName
+		,vRule.RuleDefaultDescription
+		,vPerformanceRule.ObjectName
+		,vPerformanceRule.CounterName
+		,vPerformanceRule.MultiInstanceInd
+		,LastReceivedDateTime = Dateadd(minute,@localZoneOffset ,vPerformanceRule.LastReceivedDateTime)
+		,vPerformanceRuleInstance.InstanceName
+		,Datetime = Dateadd(minute,@localZoneOffset ,vPerf.Datetime) 
+		,vPerf.SampleCount
+		,vPerf.AverageValue
+		,vPerf.MinValue
+		,vPerf.MaxValue
+		,vPerf.StandardDeviation
+		 FROM     Perf.vPerfHourly as vPerf  
+		INNER JOIN  
+					   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
+		 INNER JOIN  
+					   vManagedEntity vME ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
+		and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) ))
+		and (@UserGroup is NULL OR
+			 @UserGroup = '-1' OR
+			(
+			TopLevelHostManagedEntityRowID IN  ( 
+			select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
+			)
+
+		)
+		INNER JOIN  
+					   vRule ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+		 INNER JOIN  
+					   vPerformanceRule ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+		and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SRU_ParseText2Table(@CounterName,',')))
+		and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SRU_ParseText2Table(@ObjectName,',')) ) )
+		where 
+		(datetime >= @StartDate and datetime <= @EndDate) 
 
 ) as PF
 where PF.DR <= @maxview

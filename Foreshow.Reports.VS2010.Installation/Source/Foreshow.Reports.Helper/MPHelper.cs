@@ -210,8 +210,8 @@ namespace Foreshow.Reports.Helper
                         Debug.WriteLine("ResourceName: {0}".FormatString(resourceName));
                     }
                 }
-                optStatus.Message += "\n Check Windows Operation Manager Event with 31568(OK), 31567(Error)";
-                optStatus.Message += "\n or 315XX... import Report MP Event.\n";
+                optStatus.Message += "\r\n Check Windows Operation Manager Event with 31568(OK), 31567(Error)";
+                optStatus.Message += "\r\n or 31500-31600... import Report MP Event.\n";
                 return optStatus;
             }
             catch (Exception ex)

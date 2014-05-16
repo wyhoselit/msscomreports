@@ -1,0 +1,147 @@
+<ManagementPack ContentReadable="true" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <Manifest>
+    <Identity>
+      <ID>Foreshow.Reports.AC.Multi</ID>
+      <Version>7.1.0.7</Version>
+    </Identity>
+    <Name>Foreshow.Reports.AC.Multi</Name>
+    <References>
+      <Reference Alias="ForeshowReportsACS">
+        <ID>Foreshow.Reports.ACS</ID>
+        <Version>7.1.0.248</Version>
+        <PublicKeyToken>b2d203e998332c1b</PublicKeyToken>
+      </Reference>
+      <Reference Alias="SC">
+        <ID>Microsoft.SystemCenter.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Health">
+        <ID>System.Health.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="System">
+        <ID>System.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <Reporting>
+    <LinkedReports>
+      <LinkedReport ID="Foreshow.Reports.AC.Multi.Login.Audit" Accessibility="Public" Base="ForeshowReportsACS!Foreshow.Reports.ACS.Login.Audit" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+        <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
+          <Controls>
+            <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+              <ReportParameters>
+                <ReportParameter name="TimeZone" binding="TimeZone">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
+                </ReportParameter>
+                <ReportParameter name="TimeZoneName" binding="TimeZoneName" />
+                <ReportParameter name="StartDate_BaseType" binding="StartDate_BaseType" />
+                <ReportParameter name="StartDate_BaseValue" binding="StartDate_BaseValue">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.StartDateTime</Prompt>
+                </ReportParameter>
+                <ReportParameter name="StartDate_OffsetType" binding="StartDate_OffsetType" />
+                <ReportParameter name="StartDate_OffsetValue" binding="StartDate_OffsetValue" />
+                <ReportParameter name="EndDate_BaseType" binding="EndDate_BaseType" />
+                <ReportParameter name="EndDate_BaseValue" binding="EndDate_BaseValue">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EndDateTime</Prompt>
+                </ReportParameter>
+                <ReportParameter name="EndDate_OffsetType" binding="EndDate_OffsetType" />
+                <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
+              </ReportParameters>
+            </Control>
+            <Control columnSpan="1" rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="DBServer">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBServer</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="MachineFilter">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.AgentMachine</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+              <ReportParameters>
+                <ReportParameter name="User_SID">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.User_SID</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control columnSpan="1" rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="DBName">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBName</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="3" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+              <ReportParameters>
+                <ReportParameter name="LoginType">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.LoginType</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="UserDomain">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserDomain</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1">
+              <ReportParameters>
+                <ReportParameter name="Default_NumList">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Default_NumList</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="UserAccount">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+          </Controls>
+        </ParameterBlock>
+        <Parameters>
+          <Parameter Name="DBServer">
+            <Value>Localhost
+Server1
+Server2</Value>
+          </Parameter>
+          <Parameter Name="DBName">
+            <Value>OperationsManagerAC
+OperationsManagerACSample</Value>
+          </Parameter>
+        </Parameters>
+      </LinkedReport>
+    </LinkedReports>
+  </Reporting>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="Foreshow.Reports.AC.Multi">
+          <Name>Foreshow 客制化 - ACS多台 稽核報表</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.AC.Multi.Login.Audit">
+          <Name>Windows 網域內帳號登入稽核紀錄</Name>
+          <Description>網域內帳號登入稽核紀錄(Windows 使用者登入報表)</Description>
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>

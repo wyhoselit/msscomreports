@@ -31,7 +31,9 @@
       </Fields>
       <Query>
         <DataSourceName>DB_Audit</DataSourceName>
-        <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+        <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
@@ -2495,7 +2497,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
         </DataSetReference>
       </DefaultValue>
       <Prompt>DB伺服器</Prompt>
-      <UsedInQuery>False</UsedInQuery>
     </ReportParameter>
     <ReportParameter Name="DBName">
       <DataType>String</DataType>
@@ -2506,7 +2507,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
         </DataSetReference>
       </DefaultValue>
       <Prompt>ACS資料庫</Prompt>
-      <UsedInQuery>False</UsedInQuery>
     </ReportParameter>
     <ReportParameter Name="StartDate">
       <DataType>DateTime</DataType>
@@ -2516,7 +2516,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
           <Value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true" />
         </Values>
       </DefaultValue>
-      <AllowBlank>true</AllowBlank>
       <Prompt>從</Prompt>
     </ReportParameter>
     <ReportParameter Name="EndDate">
@@ -2527,7 +2526,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
           <Value xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:nil="true" />
         </Values>
       </DefaultValue>
-      <AllowBlank>true</AllowBlank>
       <Prompt>到</Prompt>
     </ReportParameter>
     <ReportParameter Name="StartDate_BaseType">
@@ -2567,7 +2565,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
           <Value>=-1</Value>
         </Values>
       </DefaultValue>
-      <AllowBlank>true</AllowBlank>
       <Prompt>[Start Date Offset]</Prompt>
       <Hidden>true</Hidden>
     </ReportParameter>
@@ -2640,7 +2637,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
           <Value>0</Value>
         </Values>
       </DefaultValue>
-      <AllowBlank>true</AllowBlank>
       <Prompt>Report_Parameter_13</Prompt>
       <Hidden>true</Hidden>
     </ReportParameter>
@@ -2657,11 +2653,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
     </ReportParameter>
     <ReportParameter Name="EventMachine">
       <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value />
-        </Values>
-      </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>主機名稱(多筆使用 , )</Prompt>
     </ReportParameter>
@@ -2684,11 +2675,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
     </ReportParameter>
     <ReportParameter Name="UserDomain">
       <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value />
-        </Values>
-      </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>作業人員網域(多筆使用 ,)</Prompt>
     </ReportParameter>
@@ -2714,11 +2700,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
     </ReportParameter>
     <ReportParameter Name="ProgramExclude">
       <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value />
-        </Values>
-      </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>排除存取物件程式(多筆使用 | )</Prompt>
     </ReportParameter>
@@ -2730,26 +2711,7 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
           <Value>1000</Value>
         </Values>
       </DefaultValue>
-      <AllowBlank>true</AllowBlank>
       <Prompt>預設每台展開筆數</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Domain">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <DataSetReference>
-          <DataSetName>DomainList</DataSetName>
-          <ValueField>Domain</ValueField>
-        </DataSetReference>
-      </DefaultValue>
-      <AllowBlank>true</AllowBlank>
-      <Hidden>true</Hidden>
-      <ValidValues>
-        <DataSetReference>
-          <DataSetName>DomainList</DataSetName>
-          <ValueField>Domain</ValueField>
-          <LabelField>Domain</LabelField>
-        </DataSetReference>
-      </ValidValues>
     </ReportParameter>
   </ReportParameters>
   <Code>Public Function ChangeDetail(EventID,PrimaryUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
@@ -3105,7 +3067,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=UCase(Parameters!Domain.Value)&amp; "網域內主機 存取違例紀錄"</Value>
+                  <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內主機 存取違例紀錄"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

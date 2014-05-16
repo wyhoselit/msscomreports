@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>1.0.0.242</Version>
+      <Version>7.1.0.298</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -177,7 +177,9 @@
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -2660,7 +2662,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                     <Value xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>從</Prompt>
               </ReportParameter>
               <ReportParameter Name="EndDate">
@@ -2671,7 +2672,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                     <Value xsi:nil="true" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" />
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>到</Prompt>
               </ReportParameter>
               <ReportParameter Name="StartDate_BaseType">
@@ -2711,7 +2711,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                     <Value>=-1</Value>
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>[Start Date Offset]</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
@@ -2784,7 +2783,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                     <Value>0</Value>
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>Report_Parameter_13</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
@@ -2801,11 +2799,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
               </ReportParameter>
               <ReportParameter Name="EventMachine">
                 <DataType>String</DataType>
-                <DefaultValue>
-                  <Values>
-                    <Value />
-                  </Values>
-                </DefaultValue>
                 <AllowBlank>true</AllowBlank>
                 <Prompt>主機名稱(多筆使用 , )</Prompt>
               </ReportParameter>
@@ -2828,11 +2821,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
               </ReportParameter>
               <ReportParameter Name="UserDomain">
                 <DataType>String</DataType>
-                <DefaultValue>
-                  <Values>
-                    <Value />
-                  </Values>
-                </DefaultValue>
                 <AllowBlank>true</AllowBlank>
                 <Prompt>作業人員網域(多筆使用 ,)</Prompt>
               </ReportParameter>
@@ -2858,11 +2846,6 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
               </ReportParameter>
               <ReportParameter Name="ProgramExclude">
                 <DataType>String</DataType>
-                <DefaultValue>
-                  <Values>
-                    <Value />
-                  </Values>
-                </DefaultValue>
                 <AllowBlank>true</AllowBlank>
                 <Prompt>排除存取物件程式(多筆使用 | )</Prompt>
               </ReportParameter>
@@ -2874,26 +2857,7 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                     <Value>1000</Value>
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>預設每台展開筆數</Prompt>
-              </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
               </ReportParameter>
             </ReportParameters>
             <Code>Public Function ChangeDetail(EventID,PrimaryUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
@@ -3249,7 +3213,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(Parameters!Domain.Value)&amp; "網域內主機 存取違例紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內主機 存取違例紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -4084,7 +4048,9 @@ select 'S-1-5-80',N'NT Service'</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -6383,24 +6349,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <AllowBlank>true</AllowBlank>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function ChangeDetail(EventID,PrimaryUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 
@@ -6974,7 +6922,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>= UCase(Parameters!Domain.Value) &amp; " 網域內 主機授權變更追蹤紀錄"</Value>
+                            <Value>= UCase(First(Fields!Domain.Value, "DomainList") )&amp;  " 網域內 主機授權變更追蹤紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -7782,7 +7730,9 @@ order by [Desc]</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -9752,24 +9702,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 </DefaultValue>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function EventDetail(EventID,targetUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 'http://msdn.microsoft.com/en-us/library/2h66e7a8%28v=vs.80%29.aspx
@@ -10088,7 +10020,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(Parameters!Domain.Value) &amp;"網域帳號登入違例紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp;"網域帳號登入違例紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -10958,7 +10890,9 @@ order by [Desc]</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -13277,24 +13211,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 </DefaultValue>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function EventDetail(EventID,targetUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 'http://msdn.microsoft.com/en-us/library/2h66e7a8%28v=vs.80%29.aspx
@@ -13611,7 +13527,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(Parameters!Domain.Value) &amp; "網域內主機軌跡紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; "網域內主機軌跡紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -14381,7 +14297,9 @@ select 'S-1-5-80',N'NT Service'</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -16486,24 +16404,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <AllowBlank>true</AllowBlank>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function EventDetail(EventID,targetUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 'http://msdn.microsoft.com/en-us/library/2h66e7a8%28v=vs.80%29.aspx
@@ -16821,7 +16721,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(Parameters!Domain.Value) &amp; " 網域內Win主機 特殊權限帳號使用之登入登出紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; " 網域內Win主機 特殊權限帳號使用之登入登出紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -51151,7 +51051,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Windows 網域特殊權限帳號使用之登入登出紀錄</Description>
+            <Description>Windows 網域內帳號登入稽核紀錄</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
@@ -51386,7 +51286,9 @@ order by [Desc]</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -53494,24 +53396,6 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <AllowBlank>true</AllowBlank>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function EventDetail(EventID,targetUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 'http://msdn.microsoft.com/en-us/library/2h66e7a8%28v=vs.80%29.aspx
@@ -53829,7 +53713,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(Parameters!Domain.Value) &amp; "網域內帳號登入稽核紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; "網域內帳號登入稽核紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -54321,7 +54205,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.Login.Fail.Audit" Accessibility="Internal" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.Login.Fail.Audit" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
         <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
           <Controls>
             <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
@@ -54397,7 +54281,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Windows 網域帳號登入違例紀錄</Description>
+            <Description>Windows 網域內登入失敗稽核紀錄</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
@@ -54641,7 +54525,9 @@ order by [Desc]</CommandText>
                 </Fields>
                 <Query>
                   <DataSourceName>DB_Audit</DataSourceName>
-                  <CommandText>SELECT DBServer = @@SERVERNAME , DBName=db_name()</CommandText>
+                  <CommandText>select DBServer = CAST( SERVERPROPERTY('MachineName') as nvarchar) + ',' + CAST( local_tcp_port  as nvarchar)
+, DBName = db_name()
+ FROM SYS.DM_EXEC_CONNECTIONS WHERE SESSION_ID = @@SPID</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -56887,24 +56773,6 @@ Code.GetReportEndDate()
                 <AllowBlank>true</AllowBlank>
                 <Prompt>預設每台展開筆數</Prompt>
               </ReportParameter>
-              <ReportParameter Name="Domain">
-                <DataType>String</DataType>
-                <DefaultValue>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                  </DataSetReference>
-                </DefaultValue>
-                <AllowBlank>true</AllowBlank>
-                <Hidden>true</Hidden>
-                <ValidValues>
-                  <DataSetReference>
-                    <DataSetName>DomainList</DataSetName>
-                    <ValueField>Domain</ValueField>
-                    <LabelField>Domain</LabelField>
-                  </DataSetReference>
-                </ValidValues>
-              </ReportParameter>
             </ReportParameters>
             <Code>Public Function EventDetail(EventID,targetUser,string01,string02,string03,string04,string05,string06,string07,string13,string19)
 'http://msdn.microsoft.com/en-us/library/2h66e7a8%28v=vs.80%29.aspx
@@ -57233,7 +57101,7 @@ End Function
                           <Paragraph>
                             <TextRuns>
                               <TextRun>
-                                <Value>=UCase(Parameters!Domain.Value) &amp; "網域內登入失敗稽核紀錄"</Value>
+                                <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄"</Value>
                                 <Style>
                                   <FontFamily>DFKai-SB</FontFamily>
                                   <FontSize>24pt</FontSize>
@@ -57718,26 +57586,27 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
     </Reports>
   </Reporting>
   <LanguagePacks>
-    <LanguagePack ID="CHT" IsDefault="true">
+    <LanguagePack ID="ENU" IsDefault="true">
       <DisplayStrings>
         <DisplayString ElementID="Foreshow.Reports.ACS">
-          <Name>Foreshow 客制化報表 -ACS 稽核報表</Name>
+          <Name>Foreshow 客制化報表 - ACS稽核報表</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Access.Fail.Audit">
-          <Name>Windows 網域存取違例紀錄</Name>
-          <Description>Windows 網域存取違例紀錄</Description>
+          <Name>Windows 網域存取違例(失敗)紀錄</Name>
+          <Description>Windows 網域存取違例(失敗)紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Authorization.Changed.Audit">
           <Name>Windows 網域授權變更追蹤紀錄</Name>
           <Description>Windows 網域授權變更追蹤紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Login.Fail.Audit">
-          <Name>Windows 網域帳號登入違例紀錄</Name>
-          <Description>Windows 網域帳號登入違例紀錄</Description>
+          <Name>Windows 網域帳號登入違例(失敗)紀錄</Name>
+          <Description>Windows 網域帳號登入違例(失敗)紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Tracking.Audit">
-          <Name>Windows 網域軌跡紀錄</Name>
-          <Description>Windows 網域軌跡紀錄</Description>
+          <Name>Windows 網域軌跡(追蹤)紀錄</Name>
+          <Description>Windows 網域軌跡(追蹤)紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.User.LoginLogout.Audit">
           <Name>Windows 網域特殊權限帳號使用之登入登出紀錄</Name>
@@ -57810,140 +57679,8 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>ISMS: 使用量-使用者登入記錄</Name>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Login.Audit">
-          <Name>Windows 網域內帳號登入稽核紀錄</Name>
-          <Description>網域內帳號登入稽核紀錄(Windows 使用者登入報表)</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Login.Fail.Audit">
-          <Name>Windows 網域內登入失敗稽核紀錄</Name>
-          <Description>Windows 網域內登入失敗稽核紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="logo.png">
-          <Name>Logo</Name>
-        </DisplayString>
-        <DisplayString ElementID="logoBlank.png">
-          <Name>logoBlank.png</Name>
-        </DisplayString>
-      </DisplayStrings>
-      <KnowledgeArticles>
-        <KnowledgeArticle ElementID="Foreshow.Reports.ACS" Visible="true">
-          <MamlContent>
-            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
-              <maml:title>Summary</maml:title>
-              <maml:para>1. Windows 使用者登入報表    </maml:para>
-              <maml:para>2. Windows 使用者登入失敗報表 </maml:para>
-              <maml:para>3. 網域授權變更追蹤紀錄 </maml:para>
-              <maml:para>4. 網域存取違例紀錄 </maml:para>
-              <maml:para>5. 網域特殊權限帳號使用之登入登出紀錄 </maml:para>
-              <maml:para>6. 網域帳號登入違例紀錄 </maml:para>
-              <maml:para>7. 網域軌跡紀錄 </maml:para>
-              <maml:para>8. ISMS: 鑑證報告-特定使用者事件總覽</maml:para>
-              <maml:para>9. ISMS: 鑑證報告-特定事件代碼總覽</maml:para>
-              <maml:para>10. ISMS: 鑑證報告-特定網域電腦事件總攬</maml:para>
-              <maml:para />
-              <maml:para />
-              <maml:para />
-            </maml:section>
-          </MamlContent>
-        </KnowledgeArticle>
-      </KnowledgeArticles>
-    </LanguagePack>
-    <LanguagePack ID="ENU" IsDefault="false">
-      <DisplayStrings>
-        <DisplayString ElementID="Foreshow.Reports.ACS">
-          <Name>Foreshow 客制化報表 - Auditing</Name>
-          <Description>1. Windows 使用者登入報表    
-2. Windows 使用者登入失敗報表 
-</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Access.Fail.Audit">
-          <Name>Windows 網域存取違例紀錄</Name>
-          <Description>Windows 網域存取違例紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Authorization.Changed.Audit">
-          <Name>Windows 網域授權變更追蹤紀錄</Name>
-          <Description>Windows 網域授權變更追蹤紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Login.Fail.Audit">
-          <Name>Windows 網域帳號登入違例紀錄</Name>
-          <Description>Windows 網域帳號登入違例紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Tracking.Audit">
-          <Name>Windows 網域軌跡紀錄</Name>
-          <Description>Windows 網域軌跡紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Domain.User.LoginLogout.Audit">
-          <Name>Windows 網域特殊權限帳號使用之登入登出紀錄</Name>
-          <Description>Windows 網域特殊權限帳號使用之登入登出紀錄</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccessViolation.Account_Locked">
-          <Name>ISMS: 存取違規-使用者帳戶鎖定</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccessViolation.Unsuccessful_Logon_Attempts">
-          <Name>存取違規-失敗登錄嘗試</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccountManagement.Domain_and_Builtin_Administrators_Changes">
-          <Name>ISMS: 帳戶管理-網域及內建Administrators成員變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccountManagement.Passwords_Change_Attempts_by_Nonowner">
-          <Name>ISMS: 帳戶管理-非帳戶變更他人密碼</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Created">
-          <Name>ISMS: 帳戶管理-使用者帳戶建立</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Deleted">
-          <Name>ISMS: 帳戶管理-使用者帳戶刪除</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.DAC.Central_Access_Policy_For_File_Changes">
-          <Name>ISMS: 動態存取控制-中央存取政策對檔案資源變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.DAC.File_Resource_Property_Changes">
-          <Name>ISMS: 動態存取控制-檔案資源屬性變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Computer">
-          <Name>ISMS: 鑑證報告-特定網域電腦事件總攬</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Use">
-          <Name>ISMS: 鑑證報告-特定使用者事件總覽</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_With_Specified_Event_ID">
-          <Name>鑑證報告-特定事件代碼總覽</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Planning.Hourly_Event_Distribution">
-          <Name>ISMS: 籌劃-每小時事件分佈狀況統計圖</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Policy.Account_Policy_Changed">
-          <Name>ISMS: 政策-帳戶政策變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Policy.Audit_Policy_Changed">
-          <Name>ISMS: 政策-稽核政策變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Policy.Object_Permissions_Changed">
-          <Name>ISMS: 政策-物件權限變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Policy.Privilege_Added_Or_Removed">
-          <Name>ISMS: 政策-特權新增或刪除</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Failure">
-          <Name>ISMS: 系統完整性-失敗稽核</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Log_Cleared">
-          <Name>ISMS: 系統完整性-稽核日誌被清除</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Usage.Object_Access">
-          <Name>ISMS: 使用量_-物件存取報告</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Usage.Privileged_logon">
-          <Name>ISMS: 使用量-特權使用者登入記錄</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Usage.Sensitive_Security_Groups_Changes">
-          <Name>ISMS: 使用量-重要安全群組變更</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Usage.User_Logon">
-          <Name>ISMS: 使用量-使用者登入記錄</Name>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.ACS.Login.Audit">
-          <Name>網域內帳號登入稽核紀錄</Name>
-          <Description>網域內帳號登入稽核紀錄(Windows 使用者登入報表)</Description>
+          <Name>Windows 網域內帳號登入稽核(成功)紀錄</Name>
+          <Description>Windows 網域內帳號登入稽核(成功)紀錄(Windows 使用者登入報表)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Login.Fail.Audit">
           <Name>Windows 網域內登入失敗稽核紀錄</Name>

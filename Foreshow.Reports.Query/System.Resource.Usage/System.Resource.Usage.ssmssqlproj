@@ -97,12 +97,6 @@
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_DiskReport.sql</FullPath>
         </FileNode>
-        <FileNode Name="SearchPerformance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>SearchPerformance.sql</FullPath>
-        </FileNode>
       </Items>
     </LogicalFolder>
     <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
@@ -160,6 +154,18 @@
           <AssociatedConnSrvName />
           <AssociatedConnUserName />
           <FullPath>Resource.Usage.WithEvents.ServerList.Dev</FullPath>
+        </FileNode>
+        <FileNode Name="SearchPerformance.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>SearchPerformance.DEV</FullPath>
+        </FileNode>
+        <FileNode Name="SelectWorkTime.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>SelectWorkTime.DEV</FullPath>
         </FileNode>
         <FileNode Name="System.Reource.Usage.Lib.DEV">
           <AssociatedConnectionMoniker />

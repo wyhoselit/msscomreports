@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>1.0.0.45</Version>
+      <Version>7.1.0.52</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -127,18 +127,40 @@
                 </Fields>
                 <Query>
                   <DataSourceName>DataWarehouseMain</DataSourceName>
-                  <CommandText>=" SELECT '[ALL]' as [Name] "
-&amp;" UNION "
+                  <CommandText>DECLARE @UserGroupMember  as varchar(100) 
+select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
 
-&amp;" SELECT Name as Path "
-&amp;"   FROM [vManagedEntity] "
-&amp;" where  1=1 "
-&amp; iif( Join(Parameters!UserGroup.Value,"@") ,"", 
-" ManagedEntityRowId IN  (select vME.TopLevelHostManagedEntityRowId FROM         vRelationship inner join vManagedEntity vME on vME.managedEntityRowId=TargetManagedEntityRowId  WHERE     (SourceManagedEntityRowId IN (@UserGroup) ) ) "
+declare @GroupList Table
+(
+ ManagedEntityRowID int,
+ManagedEntityTypeRowID int,
+FullName nvarchar(max),
+DisplayName nvarchar(max)
 )
 
-&amp;" and fullname like '%windows.computer:%' "
-&amp;"  group by Name "</CommandText>
+insert into @GroupList
+exec FS_SRP_getGrouplist
+
+SELECT   '[ALL]' as Name
+UNION
+select  Name from vmanagedentity where
+name is not null and
+FullName like @UserGroupMember
+and 
+ managedentityrowid in
+(
+	select toplevelhostmanagedentityrowid from vmanagedentity where 
+	 managedentityrowid in (
+		select  targetmanagedentityrowid from vRelationship 
+			where( 
+			sourcemanagedentityrowid in (select int_value from dbo.fS_SRP_ParseText2Table(@UserGroup,','))  
+			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
+			)
+			and  sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList)
+	)
+) 
+Group By Name
+Order by Name</CommandText>
                   <QueryParameters>
                     <QueryParameter Name="@UserGroup">
                       <Value>=Parameters!UserGroup.Value</Value>
@@ -185,21 +207,8 @@
                 </Fields>
                 <Query>
                   <DataSourceName>DataWarehouseMain</DataSourceName>
-                  <CommandText>Declare @TempEvent Table
-(
-TopHost nvarchar(max),
-EventDisplayNumber nvarchar(max),
-EventLevelId int,
-Datetime datetime,
-EventDescription nvarchar(max)
-)
-
-insert into @TempEvent
-exec dbo.FS_EVENTS @StartDate, @EndDate, @UserGroup, @Servers, @EventIds
-
-
-select * from @TempEvent
-order by TopHost,DateTime</CommandText>
+                  <CommandType>StoredProcedure</CommandType>
+                  <CommandText>FS_SEA_EventAnalysis</CommandText>
                   <QueryParameters>
                     <QueryParameter Name="@StartDate">
                       <Value>=iif(isnothing(Parameters!StartDate.Value),
@@ -236,16 +245,28 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                     <rd:TypeName>System.String</rd:TypeName>
                   </Field>
                   <Field Name="ManagedEntityRowId">
-                    <DataField>ManagedEntityRowId</DataField>
+                    <DataField>ManagedEntityRowID</DataField>
                     <rd:TypeName>System.Int32</rd:TypeName>
                   </Field>
                 </Fields>
                 <Query>
                   <DataSourceName>DataWarehouseMain</DataSourceName>
-                  <CommandText>Select DisplayName, ManagedEntityRowId
-From vManagedEntity
-Where Fullname = 'Microsoft.SystemCenter.AllComputersGroup'  or Fullname Like 'Group_%' 
-Order By DisplayName ASC</CommandText>
+                  <CommandText>declare @GroupList Table
+(
+ ManagedEntityRowID int,
+ManagedEntityTypeRowID int,
+FullName nvarchar(max),
+DisplayName nvarchar(max)
+)
+
+insert into @GroupList
+exec FS_SEA_getGrouplist
+
+
+select  ManagedEntityRowID,DisplayName from @GroupList
+where FullName like '%.Windows.%' or fullname like 'Group_%'
+or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
+order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
                 </Query>
               </DataSet>
@@ -2549,25 +2570,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
     </Reports>
   </Reporting>
   <LanguagePacks>
-    <LanguagePack ID="CHT" IsDefault="true">
-      <DisplayStrings>
-        <DisplayString ElementID="Foreshow.Reports.System.Event">
-          <Name>Foreshow 客制化報表 - Windows事件</Name>
-          <Description>1. Windows事件統計報表 (例子: SQL 登入稽核，關機統計。。)</Description>
-        </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.System.Event.Analysis">
-          <Name>主機事件統計報表</Name>
-          <Description>主機事件統計報表</Description>
-        </DisplayString>
-        <DisplayString ElementID="logo.png">
-          <Name>logo.png</Name>
-        </DisplayString>
-        <DisplayString ElementID="logoBlank.png">
-          <Name>logoBlank.png</Name>
-        </DisplayString>
-      </DisplayStrings>
-    </LanguagePack>
-    <LanguagePack ID="ENU" IsDefault="false">
+    <LanguagePack ID="ENU" IsDefault="true">
       <DisplayStrings>
         <DisplayString ElementID="Foreshow.Reports.System.Event">
           <Name>Foreshow 客制化報表 - Windows事件</Name>

@@ -61,9 +61,9 @@ namespace Foreshow.Reports.Install
             this.txtLog = new System.Windows.Forms.RichTextBox();
             this.serialno = new System.Windows.Forms.MaskedTextBox();
             this.slideshow = new System.Windows.Forms.PictureBox();
-            this.tabControl1 = new System.Windows.Forms.TabControl();
-            this.tabPage1 = new System.Windows.Forms.TabPage();
-            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.scomSampleLogTab = new System.Windows.Forms.TabControl();
+            this.sampleTab = new System.Windows.Forms.TabPage();
+            this.LogTab = new System.Windows.Forms.TabPage();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
             this.RSUser = new System.Windows.Forms.TextBox();
@@ -80,9 +80,9 @@ namespace Foreshow.Reports.Install
             this.statusStrip1.SuspendLayout();
             this.mgServerGroup.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.slideshow)).BeginInit();
-            this.tabControl1.SuspendLayout();
-            this.tabPage1.SuspendLayout();
-            this.tabPage2.SuspendLayout();
+            this.scomSampleLogTab.SuspendLayout();
+            this.sampleTab.SuspendLayout();
+            this.LogTab.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -410,37 +410,37 @@ namespace Foreshow.Reports.Install
             this.slideshow.TabStop = false;
             this.slideshow.Click += new System.EventHandler(this.slideshow_Click);
             // 
-            // tabControl1
+            // scomSampleLogTab
             // 
-            this.tabControl1.Controls.Add(this.tabPage1);
-            this.tabControl1.Controls.Add(this.tabPage2);
-            this.tabControl1.Location = new System.Drawing.Point(312, 183);
-            this.tabControl1.Name = "tabControl1";
-            this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(381, 281);
-            this.tabControl1.TabIndex = 72;
+            this.scomSampleLogTab.Controls.Add(this.sampleTab);
+            this.scomSampleLogTab.Controls.Add(this.LogTab);
+            this.scomSampleLogTab.Location = new System.Drawing.Point(312, 183);
+            this.scomSampleLogTab.Name = "scomSampleLogTab";
+            this.scomSampleLogTab.SelectedIndex = 0;
+            this.scomSampleLogTab.Size = new System.Drawing.Size(381, 281);
+            this.scomSampleLogTab.TabIndex = 72;
             // 
-            // tabPage1
+            // sampleTab
             // 
-            this.tabPage1.Controls.Add(this.slideshow);
-            this.tabPage1.Location = new System.Drawing.Point(4, 22);
-            this.tabPage1.Name = "tabPage1";
-            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(373, 255);
-            this.tabPage1.TabIndex = 0;
-            this.tabPage1.Text = "Report Sample";
-            this.tabPage1.UseVisualStyleBackColor = true;
+            this.sampleTab.Controls.Add(this.slideshow);
+            this.sampleTab.Location = new System.Drawing.Point(4, 22);
+            this.sampleTab.Name = "sampleTab";
+            this.sampleTab.Padding = new System.Windows.Forms.Padding(3);
+            this.sampleTab.Size = new System.Drawing.Size(373, 255);
+            this.sampleTab.TabIndex = 0;
+            this.sampleTab.Text = "Report Sample";
+            this.sampleTab.UseVisualStyleBackColor = true;
             // 
-            // tabPage2
+            // LogTab
             // 
-            this.tabPage2.Controls.Add(this.txtLog);
-            this.tabPage2.Location = new System.Drawing.Point(4, 22);
-            this.tabPage2.Name = "tabPage2";
-            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(373, 255);
-            this.tabPage2.TabIndex = 1;
-            this.tabPage2.Text = "Installation Log";
-            this.tabPage2.UseVisualStyleBackColor = true;
+            this.LogTab.Controls.Add(this.txtLog);
+            this.LogTab.Location = new System.Drawing.Point(4, 22);
+            this.LogTab.Name = "LogTab";
+            this.LogTab.Padding = new System.Windows.Forms.Padding(3);
+            this.LogTab.Size = new System.Drawing.Size(373, 255);
+            this.LogTab.TabIndex = 1;
+            this.LogTab.Text = "Installation Log";
+            this.LogTab.UseVisualStyleBackColor = true;
             // 
             // groupBox1
             // 
@@ -562,7 +562,7 @@ namespace Foreshow.Reports.Install
             this.ClientSize = new System.Drawing.Size(695, 522);
             this.Controls.Add(this.groupBox3);
             this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.tabControl1);
+            this.Controls.Add(this.scomSampleLogTab);
             this.Controls.Add(this.DBSetting);
             this.Controls.Add(this.mgServerGroup);
             this.Controls.Add(this.statusStrip1);
@@ -583,9 +583,9 @@ namespace Foreshow.Reports.Install
             this.mgServerGroup.ResumeLayout(false);
             this.mgServerGroup.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.slideshow)).EndInit();
-            this.tabControl1.ResumeLayout(false);
-            this.tabPage1.ResumeLayout(false);
-            this.tabPage2.ResumeLayout(false);
+            this.scomSampleLogTab.ResumeLayout(false);
+            this.sampleTab.ResumeLayout(false);
+            this.LogTab.ResumeLayout(false);
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.groupBox2.ResumeLayout(false);
@@ -631,9 +631,9 @@ namespace Foreshow.Reports.Install
         private System.Windows.Forms.RadioButton authWindowsRadio;
         private System.Windows.Forms.RadioButton authSQLRadio;
         private System.Windows.Forms.PictureBox slideshow;
-        private System.Windows.Forms.TabControl tabControl1;
-        private System.Windows.Forms.TabPage tabPage1;
-        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.TabControl scomSampleLogTab;
+        private System.Windows.Forms.TabPage sampleTab;
+        private System.Windows.Forms.TabPage LogTab;
         private System.Windows.Forms.GroupBox groupBox1;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.TextBox RSUser;

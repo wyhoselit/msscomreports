@@ -1,0 +1,13 @@
+<project outputDir="P:\Projects\SCOMReports\Foreshow.Reports.Package\GetSerial" snKey="" xmlns="http://confuser.codeplex.com">
+  <rule pattern=".*">
+    <confusion id="anti dump" />
+    <confusion id="anti ildasm" />
+    <confusion id="const encrypt" />
+    <confusion id="ctor proxy" />
+    <confusion id="mtd proxy" />
+    <confusion id="rename" />
+    <confusion id="res encrypt" />
+  </rule>
+  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\FSSCOMReportKeyGen\bin\Release\Foreshow.Reports.Helper.dll" />
+  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\FSSCOMReportKeyGen\bin\Release\FSSCOMKeyGen.exe" />
+</project>

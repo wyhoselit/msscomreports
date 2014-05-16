@@ -19,6 +19,7 @@
         //Microsoft.SqlServer.Smo
         WindowsUser,
         SqlLogin,
-        WebForm
+        WebForm,
+        None
     }
 }

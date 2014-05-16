@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace System.Event.Properties {
+namespace Foreshow.Reports.Install.Properties {
     
     
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]

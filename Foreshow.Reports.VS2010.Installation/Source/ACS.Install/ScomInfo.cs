@@ -57,7 +57,6 @@ namespace Foreshow.Reports.Install
             InitializeComponent();
             Text += " ( V: " + GetType().Assembly.GetName().Version + ")";
 
-
             radioButtonToLoginType = new Dictionary<RadioButton, LoginType>
                 {
                     {authWindowsRadio, LoginType.WindowsUser},
@@ -152,17 +151,17 @@ namespace Foreshow.Reports.Install
             //Bitmap bmp = new Bitmap(originalBitmap, newSize);
         }
 
-        #endregion
+        #endregion Sildeshow
 
         private void LogUpdate()
         {
             Invoke(new UpdateDelegate(
                        delegate
-                           {
-                               txtLog.Text = _myLogger.Log;
-                               txtLog.SelectionStart = txtLog.TextLength;
-                               txtLog.ScrollToCaret();
-                           })
+                       {
+                           txtLog.Text = _myLogger.Log;
+                           txtLog.SelectionStart = txtLog.TextLength;
+                           txtLog.ScrollToCaret();
+                       })
                 );
         }
 
@@ -179,6 +178,12 @@ namespace Foreshow.Reports.Install
         }
 
         private void InstallReport_Click(object sender, EventArgs e)
+        {
+            scomSampleLogTab.SelectedTab = LogTab;
+            System.Threading.Tasks.Task.Factory.StartNew(StartInstallReport);
+        }
+
+        private void StartInstallReport()
         {
             ProcessRunning();
 
@@ -220,7 +225,7 @@ namespace Foreshow.Reports.Install
                     return;
                 }
 
-                #endregion
+                #endregion Install RS Resource
 
                 IMPHelper mpHelper = new MpHelper(GetManagementServer());
                 _installationStatus = mpHelper.ImportAssemblyMP(Assembly.GetExecutingAssembly());
@@ -292,6 +297,12 @@ namespace Foreshow.Reports.Install
         #region [Uninstall]
 
         private void UninstallReport_Click(object sender, EventArgs e)
+        {
+            scomSampleLogTab.SelectedTab = LogTab;
+            System.Threading.Tasks.Task.Factory.StartNew(StartUninstallReport);
+        }
+
+        private void StartUninstallReport()
         {
             ProcessRunning();
             string msg = "OperationManagerDW:\t\t\t {0}".FormatString(DBServer.Text);
@@ -467,7 +478,6 @@ namespace Foreshow.Reports.Install
             spName.Add("FS_ACS_Login");
             spName.Add("FS_ACS_LoginFail");
 
-
             return spName;
         }
 
@@ -629,7 +639,7 @@ namespace Foreshow.Reports.Install
                 //Create Datasource.
 
                 _myLogger.Add("Start Create Datasource.");
-                var acsDBdataSource = new DataSourceSetting {DbSetting = acsDB};
+                var acsDBdataSource = new DataSourceSetting { DbSetting = acsDB };
                 acsDBdataSource.Name = "FSACSDB";
                 acsDBdataSource.Parent = "/";
                 _installationStatus = reportingServiceHelper.CreateDataSource(acsDBdataSource);
@@ -644,7 +654,7 @@ namespace Foreshow.Reports.Install
 
                 _myLogger.Add("Start Create Report Audit Model.");
                 var report = new Reportmodel();
-                report.Folder = "/" ;
+                report.Folder = "/";
                 report.Hidden = true;
                 report.ItemType = ItemTypeEnum.Model;
                 report.ReportDefinition = Resources.Audit;
@@ -702,8 +712,8 @@ namespace Foreshow.Reports.Install
 
                 List<string> spNames = GetSPNames();
 
-                // If Trial 
-                if (! (_trialVersion.Status || serialno.Text.Equals(Trialsn)))
+                // If Trial
+                if (!(_trialVersion.Status || serialno.Text.Equals(Trialsn)))
                 {
                     sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Access_Fail);
                     sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Domain_Authorization_Changed);
@@ -723,7 +733,6 @@ namespace Foreshow.Reports.Install
                     sqlHelper.CreateStoreProcedure(Resources.FS_ACS_Login_Trail);
                     sqlHelper.CreateStoreProcedure(Resources.FS_ACS_LoginFail_Trial);
                 }
-
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
                 if (!_installationStatus.Status)
@@ -770,6 +779,7 @@ namespace Foreshow.Reports.Install
             var report = new Reportmodel();
             report.Folder = "/";
             /*
+
             #region Todo delete
 
             report.ReportName = "FSAudit";
@@ -831,9 +841,9 @@ namespace Foreshow.Reports.Install
                                   : _unstallationStatus.Message);
             }
             _myLogger.Add(_unstallationStatus.Message);
-            
-            #endregion
-            
+
+            #endregion Todo delete
+
             */
             report.ReportName = MPName;
 
@@ -926,13 +936,13 @@ namespace Foreshow.Reports.Install
             }
             else
             {
-                mgServerGroup.Text += " : ver {0}".FormatString((string) operationManagerVersion.OperationID);
+                mgServerGroup.Text += " : ver {0}".FormatString((string)operationManagerVersion.OperationID);
             }
 
             //if Management Server get DBServerName
-            var dbservername = (string) registryHelper.RegistryRead(Registry.LocalMachine,
+            var dbservername = (string)registryHelper.RegistryRead(Registry.LocalMachine,
                                                                     @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup",
-                                                                    "DataWarehouseDBServerName").OperationID;
+                                                                    "DatabaseServerName").OperationID;
             //string reportingServerUrl = registryHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting", "ReportingServerUrl").OperationID.ToString();
             var srsInstance =
                 (string)

@@ -8,6 +8,7 @@ using System.Linq;
 using System.Net;
 using System.Reflection;
 using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Foreshow.Reports.Helper;
 using Foreshow.Reports.Helper.Model;
@@ -177,6 +178,11 @@ namespace Foreshow.Reports.Install
 
         private void InstallReport_Click(object sender, EventArgs e)
         {
+            Task.Factory.StartNew(StartInstallReport);
+        }
+
+        private void StartInstallReport()
+        {
             ProcessRunning();
 
             var header = "安裝 Foreshow 客制報表？";
@@ -305,6 +311,11 @@ namespace Foreshow.Reports.Install
         #region [Uninstall]
 
         private void UninstallReport_Click(object sender, EventArgs e)
+        {
+            Task.Factory.StartNew(StartUninstallReport);
+        }
+
+        private void StartUninstallReport()
         {
             ProcessRunning();
             string msg = "OperationManagerDW:\t\t\t {0}".FormatString(DBServer.Text);

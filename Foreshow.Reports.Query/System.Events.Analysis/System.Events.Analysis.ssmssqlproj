@@ -19,34 +19,47 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
-        <FileNode Name="FS_EVENTS.DEV.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
-          <FullPath>FS_EVENTS.DEV.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_EVENTS.sql">
+        <FileNode Name="FS_SEA_EVENTS.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_EVENTS.sql</FullPath>
+          <FullPath>FS_SEA_EVENTS.sql</FullPath>
         </FileNode>
-        <FileNode Name="fn_ParseText2Table_Event.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
-          <FullPath>fn_ParseText2Table_Event.sql</FullPath>
-        </FileNode>
-        <FileNode Name="System.Event.Analysis.sql">
+        <FileNode Name="FS_SEA_EVENTS_Trial.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>System.Event.Analysis.sql</FullPath>
+          <FullPath>FS_SEA_EVENTS_Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SEA_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SEA_ParseText2Table.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SEA_EventAnalysis.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SEA_EventAnalysis.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SEA_GetGroupList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SEA_GetGroupList.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>
     <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
-      <Items />
+      <Items>
+        <FileNode Name="FS_EVENTS.DEV">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_EVENTS.DEV</FullPath>
+        </FileNode>
+      </Items>
     </LogicalFolder>
   </Items>
 </SqlWorkbenchSqlProject>
