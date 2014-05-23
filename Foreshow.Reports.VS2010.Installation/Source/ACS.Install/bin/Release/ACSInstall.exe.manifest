@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="ACSInstall" version="7.1.1405.30460" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="ACSInstall" version="7.1.1405.29011" language="neutral" processorArchitecture="msil" />
     <commandLine file="ACSInstall.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -44,38 +44,38 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ACSInstall.exe" size="13863936">
-      <assemblyIdentity name="ACSInstall" version="7.1.1405.30460" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ACSInstall.exe" size="14186496">
+      <assemblyIdentity name="ACSInstall" version="7.1.1405.29011" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>2lo1+R9FEVLGsaomMbQqLAcTHgI=</dsig:DigestValue>
+        <dsig:DigestValue>F/KbDbZVzNQtcBXQ+6ghIT4QgDM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.dll" size="266752">
-      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.30458" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.23469" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>xzRjDTS18i/7pF1xSpGhd3vDI/M=</dsig:DigestValue>
+        <dsig:DigestValue>y81DtaI5TiGjGkbMuAIBb3c+44Y=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.XmlSerializers.dll" size="538112">
-      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.30458" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.23469" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>IK04cBkgkNtRpthH1Xp8LqBC9OI=</dsig:DigestValue>
+        <dsig:DigestValue>4o4Ur+kEkgOLHczJUnGJOiigdys=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -131,6 +131,78 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
       <dsig:DigestValue>Z+3ZFTRQN3RaI8Qfq6gTqado1AI=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\ACS稽核報表.png" size="233039">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>k4KYacmJ7O7tfEA2aBPVJNZ6GEk=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域內帳號登入稽核(成功)紀錄.png" size="296439">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>AdBuIjIFNUzQiGFL1YF/A0FwiXo=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域內登入失敗稽核紀錄.png" size="233766">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>F0j3qA7MeOwi5UqVIqSTmp3HDoM=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域存取違例(失敗)紀錄.png" size="312820">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>6EmwUReXPHuojAMMnFcG8WYZxjs=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域帳號登入違例(失敗)紀錄.png" size="251492">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>+15mSIwKEUgLhhv6w105Ysi5ksw=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域授權變更追蹤紀錄.png" size="312502">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>aNQjpb3IXuu4EL4j8s/lNppRxtU=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域特殊權限帳號使用之登入登出紀錄.png" size="314871">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>a03yV3ZnOA/5QgA2UxAOrEcfBTE=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows 網域軌跡(追蹤)紀錄.png" size="153268">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>m3XiZJ3+ezs4B76b9JN7d3j1fbM=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

@@ -1,0 +1,20 @@
+│  ACSInstall.exe
+│  FileList.txt
+│  
+└─ACS 稽核報表
+        ACS稽核報表.png
+        Windows 網域內帳號登入稽核(成功)紀錄.pdf
+        Windows 網域內帳號登入稽核(成功)紀錄.png
+        Windows 網域內登入失敗稽核紀錄.pdf
+        Windows 網域內登入失敗稽核紀錄.png
+        Windows 網域存取違例(失敗)紀錄.pdf
+        Windows 網域存取違例(失敗)紀錄.png
+        Windows 網域帳號登入違例(失敗)紀錄.pdf
+        Windows 網域帳號登入違例(失敗)紀錄.png
+        Windows 網域授權變更追蹤紀錄.pdf
+        Windows 網域授權變更追蹤紀錄.png
+        Windows 網域特殊權限帳號使用之登入登出紀錄.pdf
+        Windows 網域特殊權限帳號使用之登入登出紀錄.png
+        Windows 網域軌跡(追蹤)紀錄.pdf
+        Windows 網域軌跡(追蹤)紀錄.png
+        

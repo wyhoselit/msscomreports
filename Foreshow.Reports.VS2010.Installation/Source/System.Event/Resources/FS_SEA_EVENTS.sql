@@ -47,29 +47,51 @@ BEGIN
 
 
 
-	;WITH toplevelhost (toplevelhostmanagedentityrowid)
-	AS 
-	(
-	select toplevelhostmanagedentityrowid from vmanagedentity where 
-	 managedentityrowid in (
-		select  targetmanagedentityrowid from vRelationship 
-			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.FS_SEA_ParseText2Table(@UserGroup,',')) 
-			OR 
-			( @UserGroup='-1' or @UserGroup is null )
+Declare @TopLevelhost TABLE
+(
+	TopLevelHostManagedEntityRowId int
+) 
+
+insert into @TopLevelhost (TopLevelHostManagedEntityRowId)
+(
+select toplevelhostmanagedentityrowid from vmanagedentity where 
+ managedentityrowid in (
+	select  targetmanagedentityrowid from vRelationship 
+		where( 
+		sourcemanagedentityrowid in (select int_value from dbo.FS_SEA_ParseText2Table(@UserGroup,',')) 
+		OR 
+		( @UserGroup='-1' or @UserGroup is null )
 		)
-		)
-		group by toplevelhostmanagedentityrowid
-	)
+   )
+)
 
 	 SELECT  
-		(select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)  as TopHost
+		TopHost = (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID  FOR XML PATH('')  )  
 		,EventDisplayNumber
 		,EventLevelId 
 		,Datetime = Dateadd(minute,@localZoneOffset ,Datetime)  
 		,ved.RenderedDescription as [EventDescription]
 	FROM
+	(
+	select 
+	*
+	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelID, LoggingComputerRowID, DateTime Order by DateTime )
+	
+	FROM
 	Event.vEvent ve
+		 where 
+	(datetime >= @StartDate and datetime <= @EndDate) 
+	 and 
+	 (@EventIds is NULL OR
+		 @EventIds = '-1' OR
+		 @EventIds = '' OR
+		(
+		EventDisplayNumber IN  ( 
+		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventIds,',')  )    
+		)
+		)
+	) as ve
+	
 		LEFT OUTER JOIN 
 		Event.vEventRule  ver ON ve.EventOriginId = ver.EventOriginId
 		LEFT OUTER JOIN Event.vEventDetail  ved ON ve.EventOriginId = ved.EventOriginId 
@@ -88,23 +110,14 @@ BEGIN
 				 @UserGroup = '-1' OR
 				(
 				TopLevelHostManagedEntityRowID IN  ( 
-				select TopLevelHostManagedEntityRowId FROM   toplevelhost  )    
+				select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
 				)
 			) 
 	 INNER JOIN vEventPublisher vep ON vep.EventPublisherRowId = ve.EventPublisherRowId  
-	 where 
-	(datetime >= @StartDate and datetime <= @EndDate) 
-	 and 
-	 (@EventIds is NULL OR
-		 @EventIds = '-1' OR
-		 @EventIds = '' OR
-		(
-		EventDisplayNumber IN  ( 
-		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventIds,',')  )    
-		)
-	) 
+	 where ve.RN = 1
 	 --group by TopLevelHostManagedEntityRowID,Path,Name, EventDisplayNumber,EventLevelId, DateTime,vEventDetail.RenderedDescription
-	order by VME.path,DateTime
+order by TopHost,DateTime
+
 
 	SET @Error = @@ERROR
 	  

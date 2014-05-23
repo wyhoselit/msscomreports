@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.53</Version>
+      <Version>7.1.0.61</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -824,19 +824,19 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <TablixBody>
                     <TablixColumns>
                       <TablixColumn>
-                        <Width>1.4625cm</Width>
+                        <Width>1.33021cm</Width>
                       </TablixColumn>
                       <TablixColumn>
-                        <Width>1.70625cm</Width>
+                        <Width>1.91524cm</Width>
                       </TablixColumn>
                       <TablixColumn>
-                        <Width>10.725cm</Width>
+                        <Width>9.90479cm</Width>
                       </TablixColumn>
                       <TablixColumn>
-                        <Width>3.16875cm</Width>
+                        <Width>2.66601cm</Width>
                       </TablixColumn>
                       <TablixColumn>
-                        <Width>2.4375cm</Width>
+                        <Width>3.68375cm</Width>
                       </TablixColumn>
                     </TablixColumns>
                     <TablixRows>
@@ -1386,7 +1386,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="textbox2">
+                              <Textbox Name="Textbox2">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -1400,8 +1400,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>textbox2</rd:DefaultName>
-                                <ZIndex>4</ZIndex>
+                                <rd:DefaultName>Textbox2</rd:DefaultName>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -1414,6 +1413,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <PaddingBottom>2pt</PaddingBottom>
                                 </Style>
                               </Textbox>
+                              <rd:Selected>true</rd:Selected>
                             </CellContents>
                           </TablixCell>
                           <TablixCell>
@@ -1463,7 +1463,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>=Fields!EventDescription.Value </Value>
+                                        <Value>=iif( Code.getDesc( Fields!EventDisplayNumber.Value ) ="" ,  Fields!EventDescription.Value, Code.getDesc( Fields!EventDisplayNumber.Value ) )</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontSize>9pt</FontSize>
@@ -1501,7 +1501,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>=Fields!DateTime.Value</Value>
+                                        <Value>=FORMAT(CDate(Fields!DateTime.Value), "yyyy/MM/dd HH:mm:ss")</Value>
                                         <Style />
                                       </TextRun>
                                     </TextRuns>
@@ -1524,41 +1524,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <PaddingBottom>2pt</PaddingBottom>
                                 </Style>
                               </Textbox>
+                              <ColSpan>2</ColSpan>
                             </CellContents>
                           </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox6">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value />
-                                        <Style />
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style>
-                                      <TextAlign>Right</TextAlign>
-                                    </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox6</rd:DefaultName>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
+                          <TablixCell />
                         </TablixCells>
                       </TablixRow>
                       <TablixRow>
@@ -1642,7 +1611,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             <KeepTogether>true</KeepTogether>
                           </TablixMember>
                           <TablixMember>
-                            <Group Name="table1_Details_Group">
+                            <Group Name="Event_Group">
                               <DataElementName>Detail</DataElementName>
                             </Group>
                             <TablixMembers>
@@ -1721,7 +1690,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>="FirstDayMonth"</Value>
+                    <Value>="Sunday"</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[Start Date Base]</Prompt>
@@ -1731,7 +1700,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>=Now()</Value>
+                    <Value>01/01/2014 00:00:00</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[From]</Prompt>
@@ -1741,7 +1710,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>="Month"</Value>
+                    <Value>="Week"</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[Start Date Offset Type]</Prompt>
@@ -1754,7 +1723,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                     <Value>=-1</Value>
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>[Start Date Offset]</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
@@ -1762,7 +1730,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>="Today"</Value>
+                    <Value>="Saturday"</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[End Date Base]</Prompt>
@@ -1772,7 +1740,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>=Now()</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -1782,7 +1750,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>="None"</Value>
+                    <Value>="Week"</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[End Date Offset Type]</Prompt>
@@ -1792,10 +1760,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>Integer</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>=0</Value>
+                    <Value>=-1</Value>
                   </Values>
                 </DefaultValue>
-                <AllowBlank>true</AllowBlank>
                 <Prompt>[End Date Offset]</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
@@ -1819,6 +1786,16 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 </DefaultValue>
                 <AllowBlank>true</AllowBlank>
                 <Prompt>[Time Zone Name]</Prompt>
+                <Hidden>true</Hidden>
+              </ReportParameter>
+              <ReportParameter Name="DataAggregation">
+                <DataType>Integer</DataType>
+                <DefaultValue>
+                  <Values>
+                    <Value>0</Value>
+                  </Values>
+                </DefaultValue>
+                <Prompt>DataAggregation</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
               <ReportParameter Name="StartDate">
@@ -1881,7 +1858,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>主機關機統計報表</Value>
+                    <Value>Windows 主機關機統計報表</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>報表名稱</Prompt>
@@ -1913,23 +1890,6 @@ select case s
                   return "不正常關機 " 
  end select
 end Function 
-
-
-Function ResolutionState (ByVal s)
-select case s
-	case 0
-		return "New"
-	case 85
-		return "Act"
-	case 255
-		return "Closed"
-
-	case else
-		return s
-end select
-
-
-End Function
 
 Function getColor (ByVal s)
 select case s
@@ -1965,6 +1925,7 @@ Const ED_OffsetValueParameterName As String = "EndDate_OffsetValue"
 Const IsRelativeTimeSupported As Boolean = False
 Const TimeTypeParameterName As String = "TimeType"
 Const TimeWeekMapParameterName As String = "TimeWeekMap"
+Const DataAggregationParameterName As String = "DataAggregation"
 
 Dim LocTables As System.Collections.Generic.Dictionary(Of String, Microsoft.EnterpriseManagement.Reporting.XmlStringTable)
 Dim ReportTimeZone As Microsoft.EnterpriseManagement.Reporting.TimeZoneCoreInformation
@@ -2016,6 +1977,7 @@ Public Function ToReportDate(ByVal DateValue As DateTime) As DateTime
    return GetReportTimeZone.ToLocalTime(DateValue)
 End Function
 
+
 Public Function GetReportStartDate() As DateTime
   If (ReportStartDate = DateTime.MinValue) Then
     If (IsRelativeTimeSupported) Then
@@ -2023,6 +1985,10 @@ Public Function GetReportStartDate() As DateTime
     Else
       ReportStartDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(SD_BaseTypeParameterName).Value, Report.Parameters(SD_BaseValueParameterName).Value, Report.Parameters(SD_OffsetTypeParameterName).Value, Report.Parameters(SD_OffsetValueParameterName).Value)
     End if
+    
+    If (CInt(Report.Parameters(DataAggregationParameterName).Value) &gt; 0) Then
+       ReportStartDate = ReportStartDate.Date
+    End If
   End If
   return ReportStartDate
 End Function
@@ -2035,12 +2001,23 @@ Public Function GetReportEndDate() As DateTime
     Else
       ReportEndDate = ParameterProcessor.GetDateTime(ToReportDate(DateTime.UtcNow), Report.Parameters(ED_BaseTypeParameterName).Value, Report.Parameters(ED_BaseValueParameterName).Value, Report.Parameters(ED_OffsetTypeParameterName).Value, Report.Parameters(ED_OffsetValueParameterName).Value)
     End if
+
+    If (CInt(Report.Parameters(DataAggregationParameterName).Value) &gt; 0) Then
+       ReportEndDate = ReportEndDate.Date
+    End If
   End If
   return ReportEndDate
 End Function
 
 Public Function GetReportTimeFilter() As Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTime
-  If IsNothing(ReportTime) Then ReportTime = New Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTime(Report.Parameters(TimeTypeParameterName).Value, Report.Parameters(SD_BaseValueParameterName).Value, Report.Parameters(ED_BaseValueParameterName).Value, CStr(Join(Report.Parameters(TimeWeekMapParameterName).Value, ",")))
+  If IsNothing(ReportTime) Then
+    If (CInt(Report.Parameters(DataAggregationParameterName).Value) = 0)
+		ReportTime = New Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTime(Report.Parameters(TimeTypeParameterName).Value, Report.Parameters(SD_BaseValueParameterName).Value, Report.Parameters(ED_BaseValueParameterName).Value, CStr(Join(Report.Parameters(TimeWeekMapParameterName).Value, ",")))
+	Else
+		ReportTime = New Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTime(Microsoft.EnterpriseManagement.Reporting.ParameterProcessor.RelativeTimeType.Regular, Report.Parameters(SD_BaseValueParameterName).Value, Report.Parameters(ED_BaseValueParameterName).Value, CStr(Join(Report.Parameters(TimeWeekMapParameterName).Value, ",")))
+	End if
+  End If
+
   return ReportTime
 End Function
 
@@ -2574,11 +2551,11 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
       <DisplayStrings>
         <DisplayString ElementID="Foreshow.Reports.System.Event">
           <Name>Foreshow 客制化報表 - Windows事件</Name>
-          <Description>1. Windows事件統計報表 (例子: SQL 登入稽核，關機統計。。)</Description>
+          <Description>1. Windows事件統計報表</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Event.Analysis">
-          <Name>主機事件統計報表</Name>
-          <Description>主機事件統計報表</Description>
+          <Name>Windows 主機事件統計報表</Name>
+          <Description>主機事件統計報表 (例子: SQL 登入稽核，關機統計。。)</Description>
         </DisplayString>
         <DisplayString ElementID="logo.png">
           <Name>logo.png</Name>

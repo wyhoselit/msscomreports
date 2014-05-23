@@ -212,9 +212,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows效能趨勢比較表 {
+        internal static System.Drawing.Bitmap Windows_主機事件統計報表 {
             get {
-                object obj = ResourceManager.GetObject("Windows效能趨勢比較表", resourceCulture);
+                object obj = ResourceManager.GetObject("Windows_主機事件統計報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -222,29 +222,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap 伺服器_CPU效能趨勢比較表 {
+        internal static System.Drawing.Bitmap Windows_主機關機統計報表 {
             get {
-                object obj = ResourceManager.GetObject("伺服器_CPU效能趨勢比較表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 伺服器_磁碟使用率趨勢比較表 {
-            get {
-                object obj = ResourceManager.GetObject("伺服器_磁碟使用率趨勢比較表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 伺服器_記憶體效能趨勢比較表 {
-            get {
-                object obj = ResourceManager.GetObject("伺服器_記憶體效能趨勢比較表", resourceCulture);
+                object obj = ResourceManager.GetObject("Windows_主機關機統計報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

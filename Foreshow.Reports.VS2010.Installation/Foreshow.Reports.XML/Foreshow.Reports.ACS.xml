@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>7.1.0.298</Version>
+      <Version>7.1.0.305</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -10560,10 +10560,17 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" rowSpan="2">
+            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" rowSpan="1">
               <ReportParameters>
                 <ReportParameter name="DBName">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBName</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="EventMachine">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -10588,10 +10595,10 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
-                <ReportParameter name="EventMachine">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
+                <ReportParameter name="LoginType">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.LoginType</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -57590,7 +57597,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
       <DisplayStrings>
         <DisplayString ElementID="Foreshow.Reports.ACS">
           <Name>Foreshow 客制化報表 - ACS稽核報表</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Access.Fail.Audit">
           <Name>Windows 網域存取違例(失敗)紀錄</Name>
@@ -57698,16 +57704,13 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <MamlContent>
             <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
               <maml:title>Summary</maml:title>
-              <maml:para>1. Windows 使用者登入報表    </maml:para>
-              <maml:para>2. Windows 使用者登入失敗報表 </maml:para>
-              <maml:para>3. 網域授權變更追蹤紀錄 </maml:para>
-              <maml:para>4. 網域存取違例紀錄 </maml:para>
-              <maml:para>5. 網域特殊權限帳號使用之登入登出紀錄 </maml:para>
-              <maml:para>6. 網域帳號登入違例紀錄 </maml:para>
-              <maml:para>7. 網域軌跡紀錄 </maml:para>
-              <maml:para>8. ISMS: 鑑證報告-特定使用者事件總覽</maml:para>
-              <maml:para>9. ISMS: 鑑證報告-特定事件代碼總覽</maml:para>
-              <maml:para>10. ISMS: 鑑證報告-特定網域電腦事件總攬</maml:para>
+              <maml:para>1. Windows 網域內帳號登入稽核紀錄    </maml:para>
+              <maml:para>2. Windows 網域內登入失敗稽核紀錄</maml:para>
+              <maml:para>3. Windows 網域授權變更追蹤紀錄 </maml:para>
+              <maml:para>4. Windows 網域存取違例紀錄 </maml:para>
+              <maml:para>5. Windows 網域特殊權限帳號使用之登入登出紀錄 </maml:para>
+              <maml:para>6. Windows 網域帳號登入違例紀錄 </maml:para>
+              <maml:para>7. Windows 網域軌跡紀錄 </maml:para>
               <maml:para />
               <maml:para />
             </maml:section>

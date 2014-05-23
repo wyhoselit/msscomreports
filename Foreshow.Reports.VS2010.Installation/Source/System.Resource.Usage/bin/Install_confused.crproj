@@ -6,8 +6,6 @@
     <confusion id="ctor proxy" />
     <confusion id="mtd proxy" />
     <confusion id="rename" />
-    <confusion id="res encrypt" />
   </rule>
-  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Foreshow.Reports.Helper.dll" />
   <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Reports.System.Usage.exe" />
 </project>

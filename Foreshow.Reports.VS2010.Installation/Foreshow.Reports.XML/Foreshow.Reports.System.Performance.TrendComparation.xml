@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Performance.TrendComparation</ID>
-      <Version>7.0.0.24</Version>
+      <Version>7.0.0.25</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Performance.TrendComparation</Name>
     <References>
@@ -4725,139 +4725,13 @@ Parameters!CEndDate.Value
                                       <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
                                   </Textbox>
+                                  <ColSpan>5</ColSpan>
                                 </CellContents>
                               </TablixCell>
-                              <TablixCell>
-                                <CellContents>
-                                  <Textbox Name="Textbox13">
-                                    <CanGrow>true</CanGrow>
-                                    <KeepTogether>true</KeepTogether>
-                                    <Paragraphs>
-                                      <Paragraph>
-                                        <TextRuns>
-                                          <TextRun>
-                                            <Value />
-                                            <Style />
-                                          </TextRun>
-                                        </TextRuns>
-                                        <Style>
-                                          <TextAlign>Right</TextAlign>
-                                        </Style>
-                                      </Paragraph>
-                                    </Paragraphs>
-                                    <rd:DefaultName>Textbox13</rd:DefaultName>
-                                    <Style>
-                                      <Border>
-                                        <Color>Silver</Color>
-                                        <Style>Solid</Style>
-                                      </Border>
-                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
-                                      <PaddingLeft>2pt</PaddingLeft>
-                                      <PaddingRight>2pt</PaddingRight>
-                                      <PaddingTop>2pt</PaddingTop>
-                                      <PaddingBottom>2pt</PaddingBottom>
-                                    </Style>
-                                  </Textbox>
-                                </CellContents>
-                              </TablixCell>
-                              <TablixCell>
-                                <CellContents>
-                                  <Textbox Name="Textbox57">
-                                    <CanGrow>true</CanGrow>
-                                    <KeepTogether>true</KeepTogether>
-                                    <Paragraphs>
-                                      <Paragraph>
-                                        <TextRuns>
-                                          <TextRun>
-                                            <Value />
-                                            <Style />
-                                          </TextRun>
-                                        </TextRuns>
-                                        <Style>
-                                          <TextAlign>Right</TextAlign>
-                                        </Style>
-                                      </Paragraph>
-                                    </Paragraphs>
-                                    <rd:DefaultName>Textbox57</rd:DefaultName>
-                                    <Style>
-                                      <Border>
-                                        <Color>Silver</Color>
-                                        <Style>Solid</Style>
-                                      </Border>
-                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
-                                      <PaddingLeft>2pt</PaddingLeft>
-                                      <PaddingRight>2pt</PaddingRight>
-                                      <PaddingTop>2pt</PaddingTop>
-                                      <PaddingBottom>2pt</PaddingBottom>
-                                    </Style>
-                                  </Textbox>
-                                </CellContents>
-                              </TablixCell>
-                              <TablixCell>
-                                <CellContents>
-                                  <Textbox Name="Textbox46">
-                                    <CanGrow>true</CanGrow>
-                                    <KeepTogether>true</KeepTogether>
-                                    <Paragraphs>
-                                      <Paragraph>
-                                        <TextRuns>
-                                          <TextRun>
-                                            <Value />
-                                            <Style />
-                                          </TextRun>
-                                        </TextRuns>
-                                        <Style>
-                                          <TextAlign>Right</TextAlign>
-                                        </Style>
-                                      </Paragraph>
-                                    </Paragraphs>
-                                    <rd:DefaultName>Textbox46</rd:DefaultName>
-                                    <Style>
-                                      <Border>
-                                        <Color>Silver</Color>
-                                        <Style>Solid</Style>
-                                      </Border>
-                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
-                                      <PaddingLeft>2pt</PaddingLeft>
-                                      <PaddingRight>2pt</PaddingRight>
-                                      <PaddingTop>2pt</PaddingTop>
-                                      <PaddingBottom>2pt</PaddingBottom>
-                                    </Style>
-                                  </Textbox>
-                                </CellContents>
-                              </TablixCell>
-                              <TablixCell>
-                                <CellContents>
-                                  <Textbox Name="Textbox19">
-                                    <CanGrow>true</CanGrow>
-                                    <KeepTogether>true</KeepTogether>
-                                    <Paragraphs>
-                                      <Paragraph>
-                                        <TextRuns>
-                                          <TextRun>
-                                            <Value />
-                                            <Style />
-                                          </TextRun>
-                                        </TextRuns>
-                                        <Style>
-                                          <TextAlign>Right</TextAlign>
-                                        </Style>
-                                      </Paragraph>
-                                    </Paragraphs>
-                                    <rd:DefaultName>Textbox19</rd:DefaultName>
-                                    <Style>
-                                      <Border>
-                                        <Color>Silver</Color>
-                                        <Style>Solid</Style>
-                                      </Border>
-                                      <PaddingLeft>2pt</PaddingLeft>
-                                      <PaddingRight>2pt</PaddingRight>
-                                      <PaddingTop>2pt</PaddingTop>
-                                      <PaddingBottom>2pt</PaddingBottom>
-                                    </Style>
-                                  </Textbox>
-                                </CellContents>
-                              </TablixCell>
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
                               <TablixCell>
                                 <CellContents>
                                   <Textbox Name="Textbox21">
@@ -10060,14 +9934,13 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.CPU">
           <Name>伺服器 CPU效能趨勢比較表</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.DISK">
           <Name>伺服器 磁碟使用率趨勢比較表</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.MEM">
           <Name>伺服器 記憶體效能趨勢比較表</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="logo.png">
           <Name>logo.png</Name>

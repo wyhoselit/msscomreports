@@ -1,6 +1,0 @@
-=========================================================
-Error Status
-Message: Initialize Management Group Error
-Exception Message: The Data Access service is either not running or not yet initialized. Check the event log for more information.
-Exception Inner Message: Could not connect to net.tcp://devscom2k7:5724/DispatcherService. The connection attempt lasted for a time span of 00:00:04.2373047. TCP error code 10061: No connection could be made because the target machine actively refused it [2001:0:9d38:6ab8:107a:226d:f5ff:fdf0]:5724. 
-=========================================================

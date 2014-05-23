@@ -141,15 +141,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <Content Include="Resources\img\Windows 主機事件統計報表.png" />
+    <Content Include="Resources\img\Windows 主機關機統計報表.png" />
     <None Include="Resources\FS_SEA_GetGroupList.sql" />
     <None Include="Resources\FS_SEA_EventAnalysis.sql" />
     <None Include="Resources\FS_SEA_EVENTS_Trial.sql" />
     <None Include="Resources\FS_SEA_ParseText2Table.sql" />
     <None Include="Resources\FS_SEA_EVENTS.sql" />
-    <None Include="Resources\img\Windows效能趨勢比較表.png" />
-    <None Include="Resources\img\伺服器 CPU效能趨勢比較表.png" />
-    <None Include="Resources\img\伺服器 磁碟使用率趨勢比較表.png" />
-    <None Include="Resources\img\伺服器 記憶體效能趨勢比較表.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj">

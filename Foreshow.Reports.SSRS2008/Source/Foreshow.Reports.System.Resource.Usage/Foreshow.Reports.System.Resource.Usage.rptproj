@@ -30,20 +30,8 @@
       <FullPath>Foreshow.Reports.System.Resource.Usage.Monthly.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Foreshow.Reports.System.Resource.Usage.Process.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Resource.Usage.Process.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Usage.Weekly.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Usage.Weekly.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
-      <Name>Foreshow.Reports.System.Resource.Usage.WithEvents.Detail.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Resource.Usage.WithEvents.Detail.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
-      <Name>Foreshow.Reports.System.Resource.Usage.WithEvents.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Resource.Usage.WithEvents.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Usage.Yearly.rdl</Name>

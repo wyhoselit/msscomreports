@@ -9,7 +9,7 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Foreshow")]
 [assembly: AssemblyProduct("FSSCOMReportKeyGen")]
-[assembly: AssemblyCopyright("Copyright ©  2012")]
+[assembly: AssemblyCopyright("Copyright ©  2014")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -35,5 +35,5 @@ using System.Runtime.InteropServices;
 //      Build Number yearmonth
 //      Revision *
 
-[assembly: AssemblyVersion("1.0.1305.*")]
-[assembly: AssemblyFileVersion("1.0.1305.0")]
+[assembly: AssemblyVersion("7.1.1405.*")]
+[assembly: AssemblyFileVersion("7.1.1405.0")]

@@ -1,4 +1,3 @@
-│  Foreshow.Reports.Helper.dll
 │  Reports.Perf.TrendComparation.exe
 │  
 └─Windows效能趨勢比較表

@@ -94,7 +94,26 @@ from
 		,Datetime = Dateadd(minute,@localZoneOffset ,Datetime)  
 		,ved.RenderedDescription as [EventDescription]
 	FROM
+	(
+	select 
+	*
+	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelID, LoggingComputerRowID, DateTime Order by DateTime )
+	
+	FROM
 	Event.vEvent ve
+		 where 
+	(datetime >= @StartDate and datetime <= @EndDate) 
+	 and 
+	 (@EventIds is NULL OR
+		 @EventIds = '-1' OR
+		 @EventIds = '' OR
+		(
+		EventDisplayNumber IN  ( 
+		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventIds,',')  )    
+		)
+		)
+	) as ve
+	
 		LEFT OUTER JOIN 
 		Event.vEventRule  ver ON ve.EventOriginId = ver.EventOriginId
 		LEFT OUTER JOIN Event.vEventDetail  ved ON ve.EventOriginId = ved.EventOriginId 
@@ -117,21 +136,12 @@ from
 				)
 			) 
 	 INNER JOIN vEventPublisher vep ON vep.EventPublisherRowId = ve.EventPublisherRowId  
-	 where 
-	(datetime >= @StartDate and datetime <= @EndDate) 
-	 and 
-	 (@EventIds is NULL OR
-		 @EventIds = '-1' OR
-		 @EventIds = '' OR
-		(
-		EventDisplayNumber IN  ( 
-		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventIds,',')  )    
-		)
-	) 
+	 where ve.RN = 1
 	 --group by TopLevelHostManagedEntityRowID,Path,Name, EventDisplayNumber,EventLevelId, DateTime,vEventDetail.RenderedDescription
 ) as ED
 where ED.DR <= @maxview
 order by TopHost,DateTime
+
 
 	SET @Error = @@ERROR
 	  

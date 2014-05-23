@@ -181,7 +181,7 @@ namespace Foreshow.Reports.Install
 
             if (ComfrimFormError(header, message)) return;
 
-            CheckLicence(GetManagementServer(), "Foreshow.Reports.System.Performance.TrendComparation.mp");
+            CheckLicence(GetManagementServer(), "Foreshow.Reports.System.Event.mp");
             if (!_installationStatus.Status)
             {
                 return;

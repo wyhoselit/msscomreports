@@ -29,7 +29,7 @@ using System.Runtime.InteropServices;
 //      Build Number yearmonth
 //      Revision *
 
-[assembly: AssemblyVersion("7.1.1403.*")]
+[assembly: AssemblyVersion("7.1.1405.*")]
 //[assembly: AssemblyFileVersion("1.0.1203.*")]
 [assembly: NeutralResourcesLanguageAttribute("zh-TW")]
-[assembly: AssemblyFileVersionAttribute("7.1.1403.0418")]
+[assembly: AssemblyFileVersionAttribute("7.1.1405.2018")]

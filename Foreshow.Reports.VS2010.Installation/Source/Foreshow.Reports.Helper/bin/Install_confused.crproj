@@ -1,0 +1,12 @@
+<project outputDir="P:\Projects\SCOMReports\Foreshow.Reports.Package\Helper" snKey="" xmlns="http://confuser.codeplex.com">
+  <rule pattern=".*">
+    <confusion id="anti dump" />
+    <confusion id="anti ildasm" />
+    <confusion id="const encrypt" />
+    <confusion id="ctor proxy" />
+    <confusion id="mtd proxy" />
+    <confusion id="rename" />
+    <confusion id="res encrypt" />
+  </rule>
+  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.dll" />
+</project>
