@@ -346,7 +346,7 @@ select
 		WHEN  11 Then 'CachedInteractive' 
 		Else 'Unknown' 
 	 END )
-	 ,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,[S/F])
+	 ,EventDesc = dbo.FS_ACS_EVENTDESCRIPTION(EventId,[S/F])
  	, [EventMachineTotal] 
 	,[Total] 
 	   From

@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>FSACSFileDB</Name>
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=10.2.1.111;Initial Catalog=OperationsManagerACSample</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>87d028c9-a34c-4159-825d-93624ba94312</DataSourceID>
+</RptDataSource>

@@ -374,6 +374,37 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///EXEC [dbo].[FS_SRU_PerfUsageReport]
+        ///		@StartDate = &apos;2014/5/18&apos;,
+        ///		@EndDate = &apos;2014/5/30&apos;,
+        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
+        ///		@UserGroup=&apos;137&apos;, 
+        ///		@Servers = &apos;[ALL]&apos;,
+        ///		@FilterDisk = &apos;ALL&apos;,
+        ///		@MemObject =&apos;Memory&apos;,
+        ///		@MemCounter = &apos;PercentMemoryUsed&apos;,
+        ///		@Aggregation = &apos;Daily&apos;
+        ///		
+        ///*/		
+        ///
+        ///-- Date:		2014/6/5
+        ///-- ================================== [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SRU_PerfUsageReport {
+            get {
+                return ResourceManager.GetString("FS_SRU_PerfUsageReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to SET ANSI_NULLS ON
         ///GO
         ///SET QUOTED_IDENTIFIER ON
@@ -485,6 +516,16 @@ namespace Foreshow.Reports.Install.Properties {
         internal static System.Drawing.Bitmap 伺服器磁碟空間使用資源統計表 {
             get {
                 object obj = ResourceManager.GetObject("伺服器磁碟空間使用資源統計表", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap 作業系統效能及資源分析表 {
+            get {
+                object obj = ResourceManager.GetObject("作業系統效能及資源分析表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

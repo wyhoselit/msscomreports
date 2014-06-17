@@ -37,6 +37,10 @@
       <Name>Foreshow.Reports.System.Resource.Usage.Yearly.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Usage.Yearly.rdl</FullPath>
     </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</FullPath>
+    </ProjectItem>
   </Reports>
   <Configurations>
     <Configuration>

@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>7.1.0.305</Version>
+      <Version>7.1.0.310</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -7494,7 +7494,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Windows 網域帳號登入違例紀錄</Description>
+            <Description>網域內登入失敗稽核紀錄(主機統計)</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
@@ -10020,7 +10020,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp;"網域帳號登入違例紀錄"</Value>
+                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(主機統計)"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -17219,7 +17219,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccessViolation.Account_Locked" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccessViolation.Account_Locked" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -18176,7 +18176,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccessViolation.Unsuccessful_Logon_Attempts" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccessViolation.Unsuccessful_Logon_Attempts" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -21047,7 +21047,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.Domain_and_Builtin_Administrators_Changes" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.Domain_and_Builtin_Administrators_Changes" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -22337,7 +22337,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.Passwords_Change_Attempts_by_Nonowner" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.Passwords_Change_Attempts_by_Nonowner" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -23518,7 +23518,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Created" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Created" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -25034,7 +25034,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Deleted" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.AccountManagement.User_Accounts_Deleted" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -26525,7 +26525,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.DAC.Central_Access_Policy_For_File_Changes" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.DAC.Central_Access_Policy_For_File_Changes" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -28257,7 +28257,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.DAC.File_Resource_Property_Changes" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.DAC.File_Resource_Property_Changes" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -29951,7 +29951,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Computer" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Computer" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -31802,7 +31802,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Use" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Use" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -33697,7 +33697,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_With_Specified_Event_ID" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_With_Specified_Event_ID" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -35535,7 +35535,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Planning.Hourly_Event_Distribution" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Planning.Hourly_Event_Distribution" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -36676,7 +36676,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Account_Policy_Changed" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Account_Policy_Changed" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -37631,7 +37631,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Audit_Policy_Changed" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Audit_Policy_Changed" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -38941,7 +38941,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Object_Permissions_Changed" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Object_Permissions_Changed" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -40251,7 +40251,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Privilege_Added_Or_Removed" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Policy.Privilege_Added_Or_Removed" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -41371,7 +41371,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Failure" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Failure" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -42575,7 +42575,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Log_Cleared" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.SystemIntegrity.Audit_Log_Cleared" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -43993,7 +43993,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Object_Access" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Object_Access" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -45617,7 +45617,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Privileged_logon" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Privileged_logon" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -47176,7 +47176,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Sensitive_Security_Groups_Changes" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.Sensitive_Security_Groups_Changes" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -48462,7 +48462,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.User_Logon" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
+      <Report ID="Foreshow.Reports.ACS.ISMS.Usage.User_Logon" Accessibility="Public" Visible="false" Target="Windows!Microsoft.Windows.Server.Computer">
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
             <DataSources>
@@ -54288,7 +54288,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Windows 網域內登入失敗稽核紀錄</Description>
+            <Description>網域內登入失敗稽核紀錄(使用者帳號統計)</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
@@ -57108,7 +57108,7 @@ End Function
                           <Paragraph>
                             <TextRuns>
                               <TextRun>
-                                <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄"</Value>
+                                <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(使用者帳號統計)"</Value>
                                 <Style>
                                   <FontFamily>DFKai-SB</FontFamily>
                                   <FontSize>24pt</FontSize>
@@ -57607,8 +57607,8 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Description>Windows 網域授權變更追蹤紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Login.Fail.Audit">
-          <Name>Windows 網域帳號登入違例(失敗)紀錄</Name>
-          <Description>Windows 網域帳號登入違例(失敗)紀錄</Description>
+          <Name>Windows 網域內登入失敗稽核紀錄(主機統計)</Name>
+          <Description>Windows 網域內登入失敗稽核紀錄(主機統計)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Tracking.Audit">
           <Name>Windows 網域軌跡(追蹤)紀錄</Name>
@@ -57689,8 +57689,8 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Description>Windows 網域內帳號登入稽核(成功)紀錄(Windows 使用者登入報表)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Login.Fail.Audit">
-          <Name>Windows 網域內登入失敗稽核紀錄</Name>
-          <Description>Windows 網域內登入失敗稽核紀錄</Description>
+          <Name>Windows 網域內登入失敗稽核紀錄(使用者帳號統計)</Name>
+          <Description>網域內登入失敗稽核紀錄(使用者帳號統計)</Description>
         </DisplayString>
         <DisplayString ElementID="logo.png">
           <Name>Logo</Name>

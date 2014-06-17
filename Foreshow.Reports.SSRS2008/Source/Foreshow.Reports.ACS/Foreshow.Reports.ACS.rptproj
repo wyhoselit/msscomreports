@@ -6,6 +6,10 @@
       <Name>FSACSDB.rds</Name>
       <FullPath>FSACSDB.rds</FullPath>
     </ProjectItem>
+    <ProjectItem>
+      <Name>FSACSFileDB.rds</Name>
+      <FullPath>FSACSFileDB.rds</FullPath>
+    </ProjectItem>
   </DataSources>
   <Reports>
     <ResourceProjectItem>
@@ -40,6 +44,14 @@
     <ProjectItem>
       <Name>Foreshow.Reports.ACS.Login.Fail.Audit.rdl</Name>
       <FullPath>Foreshow.Reports.ACS.Login.Fail.Audit.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.ACS.Files.ACCESS.Audit.rdl</Name>
+      <FullPath>Foreshow.Reports.ACS.Files.ACCESS.Audit.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.ACS.Files.ACCESS.Audit - Copy.rdl</Name>
+      <FullPath>Foreshow.Reports.ACS.Files.ACCESS.Audit - Copy.rdl</FullPath>
     </ProjectItem>
   </Reports>
   <Configurations>

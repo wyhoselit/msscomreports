@@ -17,12 +17,6 @@ D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resou
 D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Foreshow.Reports.Install.ScomInfo.resources
 D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csprojResolveAssemblyReference.cache
 D:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csproj.GenerateResource.Cache
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csprojResolveAssemblyReference.cache
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Foreshow.Reports.Install.ScomInfo.resources
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Foreshow.Reports.Install.Properties.Resources.resources
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csproj.GenerateResource.Cache
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.exe
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.pdb
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Reports.System.Usage.exe.config
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Reports.System.Usage.exe.manifest
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Reports.System.Usage.application
@@ -34,5 +28,11 @@ P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resou
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Microsoft.EnterpriseManagement.Runtime.dll
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Foreshow.Reports.Helper.pdb
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\bin\Release\Foreshow.Reports.Helper.XmlSerializers.dll
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csprojResolveAssemblyReference.cache
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Foreshow.Reports.Install.ScomInfo.resources
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Foreshow.Reports.Install.Properties.Resources.resources
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\System.Resource.Usage.csproj.GenerateResource.Cache
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.exe.manifest
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.application
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.exe
+P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\System.Resource.Usage\obj\Release\Reports.System.Usage.pdb

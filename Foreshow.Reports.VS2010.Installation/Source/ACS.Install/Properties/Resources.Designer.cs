@@ -575,9 +575,19 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域內登入失敗稽核紀錄 {
+        internal static System.Drawing.Bitmap Windows_網域內登入失敗稽核紀錄_主機統計_ {
             get {
-                object obj = ResourceManager.GetObject("Windows_網域內登入失敗稽核紀錄", resourceCulture);
+                object obj = ResourceManager.GetObject("Windows_網域內登入失敗稽核紀錄_主機統計_", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Windows_網域內登入失敗稽核紀錄_使用者帳號統計_ {
+            get {
+                object obj = ResourceManager.GetObject("Windows_網域內登入失敗稽核紀錄_使用者帳號統計_", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -588,16 +598,6 @@ namespace Foreshow.Reports.Install.Properties {
         internal static System.Drawing.Bitmap Windows_網域存取違例_失敗_紀錄 {
             get {
                 object obj = ResourceManager.GetObject("Windows_網域存取違例_失敗_紀錄", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域帳號登入違例_失敗_紀錄 {
-            get {
-                object obj = ResourceManager.GetObject("Windows_網域帳號登入違例_失敗_紀錄", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

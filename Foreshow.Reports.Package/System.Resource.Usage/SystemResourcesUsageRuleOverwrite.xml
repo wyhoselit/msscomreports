@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8"?><ManagementPack ContentReadable="true" SchemaVersion="2.0" OriginalSchemaVersion="1.1" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <Manifest>
+    <Identity>
+      <ID>SystemResourcesUsageRuleOverwrite</ID>
+      <Version>7.0.0.0</Version>
+    </Identity>
+    <Name>System.Resources.Usage.Rule.Overwrite.2003</Name>
+    <References>
+      <Reference Alias="SystemCenter">
+        <ID>Microsoft.SystemCenter.Library</ID>
+        <Version>7.0.8433.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Server.2003</ID>
+        <Version>6.0.7061.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <Monitoring>
+    <Overrides>
+      <RulePropertyOverride ID="OverrideForRuleMicrosoftWindowsServer2003NetworkAdapterBytesSentPerSecCollectionForContextMicrosoftWindowsServer2003NetworkAdaptera1227763736440e69e099e1565919c0a" Context="Windows!Microsoft.Windows.Server.2003.NetworkAdapter" Enforced="false" Rule="Windows!Microsoft.Windows.Server.2003.NetworkAdapter.BytesSentPerSec.Collection" Property="Enabled">
+        <Value>false</Value>
+      </RulePropertyOverride>
+      <RulePropertyOverride ID="OverrideForRuleMicrosoftWindowsServer2003NetworkAdapterBytesReceivedPerSecCollectionForContextMicrosoftWindowsServer2003NetworkAdapter893f0b2b96fc493d8038b42496d307f0" Context="Windows!Microsoft.Windows.Server.2003.NetworkAdapter" Enforced="false" Rule="Windows!Microsoft.Windows.Server.2003.NetworkAdapter.BytesReceivedPerSec.Collection" Property="Enabled">
+        <Value>false</Value>
+      </RulePropertyOverride>
+    </Overrides>
+  </Monitoring>
+  <Presentation>
+    <Folders>
+      <Folder ID="Folder_e34dab8a44da4273b1f51e87404e9fe1" Accessibility="Public" ParentFolder="SystemCenter!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+    </Folders>
+  </Presentation>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="false">
+      <DisplayStrings>
+        <DisplayString ElementID="SystemResourcesUsageRuleOverwrite">
+          <Name>System.Resources.Usage.Rule.Overwrite.2003</Name>
+        </DisplayString>
+        <DisplayString ElementID="Folder_e34dab8a44da4273b1f51e87404e9fe1">
+          <Name>System.Resources.Usage.Rule.Overwrite.2003</Name>
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>

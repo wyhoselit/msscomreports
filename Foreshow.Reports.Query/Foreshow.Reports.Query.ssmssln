@@ -14,6 +14,10 @@ Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Performance.TrendCom
 EndProject
 Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Reports.ACS", "Reports.ACS\Reports.ACS.ssmssqlproj", "{BFB61D4F-5F42-4A8B-8073-0655479E0F5D}"
 EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "SCOM.Query", "SCOM.Query\SCOM.Query.ssmssqlproj", "{16952A6E-856D-4558-9A15-E4759D8E2A0C}"
+EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Report.ACS.File", "Report.ACS.File\Report.ACS.File.ssmssqlproj", "{B3A527B1-91F3-4139-91D4-24772997AE8F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Default|Default = Default|Default
@@ -26,7 +30,9 @@ Global
 		{61F1E312-49D7-4B7E-A41F-B15CE3101373}.Default|Default.ActiveCfg = Default
 		{7950CD7F-BD2C-4B12-B8FA-BD84D0344B13}.Default|Default.ActiveCfg = Default
 		{BFB61D4F-5F42-4A8B-8073-0655479E0F5D}.Default|Default.ActiveCfg = Default
+		{16952A6E-856D-4558-9A15-E4759D8E2A0C}.Default|Default.ActiveCfg = Default
 		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
+		{B3A527B1-91F3-4139-91D4-24772997AE8F}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

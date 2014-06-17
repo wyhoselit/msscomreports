@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
-  <Description>Windows 網域帳號登入違例紀錄</Description>
+  <Description>網域內登入失敗稽核紀錄(主機統計)</Description>
   <Author>Foreshow</Author>
   <DataSources>
     <DataSource Name="DB_Audit">
@@ -2526,7 +2526,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp;"網域帳號登入違例紀錄"</Value>
+                  <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(主機統計)"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

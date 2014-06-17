@@ -181,14 +181,14 @@
   <data name="Windows_網域內帳號登入稽核_成功_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\windows 網域內帳號登入稽核(成功)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_網域內登入失敗稽核紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域內登入失敗稽核紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Windows_網域內登入失敗稽核紀錄_主機統計_" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows 網域內登入失敗稽核紀錄(主機統計).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Windows_網域內登入失敗稽核紀錄_使用者帳號統計_" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows 網域內登入失敗稽核紀錄(使用者帳號統計).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Windows_網域存取違例_失敗_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\windows 網域存取違例(失敗)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Windows_網域帳號登入違例_失敗_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域帳號登入違例(失敗)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Windows_網域授權變更追蹤紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\windows 網域授權變更追蹤紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>

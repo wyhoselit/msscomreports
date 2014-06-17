@@ -156,7 +156,7 @@ END
 		select ROW_NUMBER() over 
 			(
 				PARTITION BY TopLevelHostManagedEntityRowId,InstanceName 
-				ORDER BY Datetime
+				ORDER BY Datetime DESC
 			) as ROW
 			, TopLevelHostManagedEntityRowId,InstanceName,Datetime
 			,AverageValue,MinValue,MaxValue

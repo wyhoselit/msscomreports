@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Performance</ID>
-      <Version>7.0.0.62</Version>
+      <Version>7.0.0.66</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Performance</Name>
     <References>

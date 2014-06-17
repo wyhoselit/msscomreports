@@ -21,10 +21,10 @@
         <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
       </ReportParameters>
     </Control>
-    <Control rowSpan="5" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+    <Control rowSpan="5" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
       <ReportParameters>
-        <ReportParameter name="AgentMachine">
-          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.AgentMachine</Prompt>
+        <ReportParameter name="EventMachine">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>
@@ -51,15 +51,15 @@
     </Control>
     <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
       <ReportParameters>
-        <ReportParameter name="string02">
-          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.string02</Prompt>
+        <ReportParameter name="ObjectName">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ObjectName</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>
     <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
       <ReportParameters>
-        <ReportParameter name="string05">
-          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.string05</Prompt>
+        <ReportParameter name="AccessType">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.AccessType</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>

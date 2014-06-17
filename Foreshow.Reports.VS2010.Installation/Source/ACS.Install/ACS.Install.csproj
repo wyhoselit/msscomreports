@@ -141,9 +141,9 @@
     <Content Include="Report.ico" />
     <Content Include="Resources\img\ACS稽核報表.png" />
     <Content Include="Resources\img\Windows 網域內帳號登入稽核%28成功%29紀錄.png" />
-    <Content Include="Resources\img\Windows 網域內登入失敗稽核紀錄.png" />
+    <Content Include="Resources\img\Windows 網域內登入失敗稽核紀錄%28主機統計%29.png" />
+    <Content Include="Resources\img\Windows 網域內登入失敗稽核紀錄%28使用者帳號統計%29.png" />
     <Content Include="Resources\img\Windows 網域存取違例%28失敗%29紀錄.png" />
-    <Content Include="Resources\img\Windows 網域帳號登入違例%28失敗%29紀錄.png" />
     <Content Include="Resources\img\Windows 網域授權變更追蹤紀錄.png" />
     <Content Include="Resources\img\Windows 網域特殊權限帳號使用之登入登出紀錄.png" />
     <Content Include="Resources\img\Windows 網域軌跡%28追蹤%29紀錄.png" />

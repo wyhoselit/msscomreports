@@ -38,8 +38,7 @@ WITH ENCRYPTION
 AS
 BEGIN
 set nocount on
- Declare @startProc datetime
- select @startProc = getdate(); 
+
   DECLARE @Error int
   DECLARE @ExecError int
 
@@ -182,7 +181,7 @@ select
 		WHEN  11 Then 'CachedInteractive' 
 		Else 'Unknown' 
 	 END )
- ,EventDesc = dbo.FS_EVENTDESCRIPTION(EventId,'F')
+ ,EventDesc = dbo.FS_ACS_EVENTDESCRIPTION(EventId,'F')
 
 From
 (
@@ -192,7 +191,6 @@ select
 ,[EventUserTotal] =  Count(DomainUser) OVER (PARTITION BY DomainUser )
 ,[EMTotal] =  Count(DomainUser) OVER (PARTITION BY EventMachine,NetWorkAddress, DomainUser )
 ,[Total] =  Count(EventMachine) OVER ()
-,[ExecTime] = DATEDIFF(S, @startProc, GETDATE())
 , *
 
  from ACSData

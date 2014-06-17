@@ -151,6 +151,9 @@
   <data name="FS_SRU_PerfHourly_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SRU_PerfHourly.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
+  <data name="FS_SRU_PerfUsageReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_PerfUsageReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
   <data name="FS_SRU_WeeklyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SRU_WeeklyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
@@ -174,5 +177,8 @@
   </data>
   <data name="伺服器磁碟空間使用資源統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\img\伺服器磁碟空間使用資源統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="作業系統效能及資源分析表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\作業系統效能及資源分析表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

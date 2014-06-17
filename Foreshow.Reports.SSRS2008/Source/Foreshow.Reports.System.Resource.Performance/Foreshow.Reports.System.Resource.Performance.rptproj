@@ -8,6 +8,11 @@
     </ProjectItem>
   </DataSources>
   <Reports>
+    <ResourceProjectItem>
+      <Name>foreshow.png</Name>
+      <FullPath>foreshow.png</FullPath>
+      <MimeType>image/x-png</MimeType>
+    </ResourceProjectItem>
     <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Performance.Analysis.Detail.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Performance.Analysis.Detail.rdl</FullPath>
@@ -23,11 +28,6 @@
     <ResourceProjectItem>
       <Name>logo.png</Name>
       <FullPath>logo.png</FullPath>
-      <MimeType>image/x-png</MimeType>
-    </ResourceProjectItem>
-    <ResourceProjectItem>
-      <Name>foreshow.png</Name>
-      <FullPath>foreshow.png</FullPath>
       <MimeType>image/x-png</MimeType>
     </ResourceProjectItem>
   </Reports>

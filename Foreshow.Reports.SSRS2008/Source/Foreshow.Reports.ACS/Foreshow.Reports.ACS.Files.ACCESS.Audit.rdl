@@ -5,38 +5,12 @@
   <DataSources>
     <DataSource Name="DB_Audit">
       <Transaction>true</Transaction>
-      <DataSourceReference>FSACSDB3</DataSourceReference>
+      <DataSourceReference>FSACSFileDB</DataSourceReference>
       <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
       <rd:SecurityType>None</rd:SecurityType>
     </DataSource>
   </DataSources>
   <DataSets>
-    <DataSet Name="AgentMachine">
-      <Fields>
-        <Field Name="Machine">
-          <DataField>Machine</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="AgentMachine">
-          <DataField>AgentMachine</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DB_Audit</DataSourceName>
-        <CommandText>
-					SELECT     '[ALL]' AS Machine,    '[ALL]' AS AgentMachine
-					UNION
-					SELECT
-					REPLACE( SUBSTRING(Description , CHARINDEX('\', Description ) + 1, LEN(Description )),'$','') AS Machine,
-					Description AS AgentMachine
-					FROM           dtMachine
-					GROUP BY  Description
-					ORDER BY  Machine
-				</CommandText>
-        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
-      </Query>
-    </DataSet>
     <DataSet Name="Parameterlist">
       <Fields>
         <Field Name="detail">
@@ -72,16 +46,16 @@
           <DataField>EventMachine</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
+        <Field Name="UserSID">
+          <DataField>UserSID</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
         <Field Name="UserDomain">
           <DataField>UserDomain</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="UserAccount">
           <DataField>UserAccount</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="UserSID">
-          <DataField>UserSID</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
         <Field Name="EventId">
@@ -107,15 +81,14 @@
       </Fields>
       <Query>
         <DataSourceName>DB_Audit</DataSourceName>
-        <CommandText>exec FS_FILES_ACCESS @StartDate, @EndDate,@AgentMachine ,@User_SID,@UserDomain,@UserAccount,@string02,@string05,@Default_NumList</CommandText>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>FS_ACS_FILE_ACCESS</CommandText>
         <QueryParameters>
           <QueryParameter Name="@StartDate">
-            <Value>
-							=iif(isnothing(Parameters!StartDate.Value),
-							Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
-							,Parameters!StartDate.Value
-							)
-						</Value>
+            <Value>=iif(isnothing(Parameters!StartDate.Value),
+	Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
+	,Parameters!StartDate.Value
+	)</Value>
           </QueryParameter>
           <QueryParameter Name="@EndDate">
             <Value>
@@ -125,10 +98,10 @@
 							)
 						</Value>
           </QueryParameter>
-          <QueryParameter Name="@AgentMachine">
-            <Value>=iif(instr(Join(Parameters!AgentMachine.Value,"@"),"[ALL]")&gt;0 , "[ALL]",Join(Parameters!AgentMachine.Value,",") )</Value>
+          <QueryParameter Name="@EventMachine">
+            <Value>=replace(Parameters!EventMachine.Value,"*","%")</Value>
           </QueryParameter>
-          <QueryParameter Name="@User_SID">
+          <QueryParameter Name="@user_SID">
             <Value>
 							=iif(instr(Join(Parameters!User_SID.Value,"@"),"[ALL]")&gt;0 ,"[ALL]"
 							, iif(instr(Join(Parameters!User_SID.Value,"@"),"[N/A]")&gt;0,"",Join(Parameters!User_SID.Value,",") ) )
@@ -140,17 +113,15 @@
           <QueryParameter Name="@UserAccount">
             <Value>=replace(Parameters!UserAccount.Value,"*","%")</Value>
           </QueryParameter>
-          <QueryParameter Name="@string02">
-            <Value>
-							=iif(Parameters!string02.Value &lt;&gt; "",
-							replace(Parameters!string02.Value,"*","%") ,
-							Parameters!filetype.Value)
-						</Value>
+          <QueryParameter Name="@ObjectName">
+            <Value>=iif(Parameters!ObjectName.Value &lt;&gt; "",
+	replace(Parameters!ObjectName.Value,"*","%") ,
+	Parameters!filetype.Value)</Value>
           </QueryParameter>
-          <QueryParameter Name="@string05">
-            <Value>=replace(Parameters!string05.Value,"*","%")</Value>
+          <QueryParameter Name="@AccessType">
+            <Value>=replace(Parameters!AccessType.Value,"*","%")</Value>
           </QueryParameter>
-          <QueryParameter Name="@Default_NumList">
+          <QueryParameter Name="@maxrow">
             <Value>=Parameters!Default_NumList.Value</Value>
           </QueryParameter>
         </QueryParameters>
@@ -188,24 +159,26 @@
           <DataField>name</DataField>
           <rd:TypeName>System.String</rd:TypeName>
         </Field>
-        <Field Name="description">
-          <DataField>description</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="Type">
-          <DataField>Type</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
       </Fields>
       <Query>
         <DataSourceName>DB_Audit</DataSourceName>
-        <CommandText>
-					select sid = '[ALL]',name = '[ALL]',description='',Type=''
-					UNION ALL
-					select sid = '[N/A]',name = '[Dont Use SID]',description='',Type=''
-					UNION ALL
-					select sid,name,description,Type from FS_WellKnownSID() where type = 'account'
-				</CommandText>
+        <CommandText>select sid = '&lt;ALL&gt;',name = '&lt;ALL&gt;'
+UNION ALL
+select 'S-1-5-7',N'Anonymous'
+UNION ALL
+select 'S-1-5-18',N'Local System'
+UNION ALL
+select 'S-1-5-19',N'Local Service'
+UNION ALL
+select 'S-1-5-20',N'Network Service'
+UNION ALL
+select 'S-1-5-21%-500',N'Administrator'
+UNION ALL
+select 'S-1-5-21%-501',N'Guest'
+UNION ALL
+select 'S-1-5-21%-502',N'KRBTGT'
+UNION ALL
+select 'S-1-5-80',N'NT Service'</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
@@ -468,7 +441,6 @@ Code.GetReportEndDate()
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
@@ -599,7 +571,7 @@ Code.GetReportEndDate()
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Join(Parameters!AgentMachine.Label,", ")</Value>
+                              <Value>=Parameters!EventMachine.Value</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                               </Style>
@@ -756,7 +728,7 @@ Code.GetReportEndDate()
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=iif(Parameters!string02.Value&lt;&gt;"", "全部", Parameters!filetype.Label)</Value>
+                              <Value>=iif(Parameters!ObjectName.Value&lt;&gt;"", "全部", Parameters!filetype.Label)</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                               </Style>
@@ -833,7 +805,7 @@ Code.GetReportEndDate()
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Parameters!string02.Value</Value>
+                              <Value>=Parameters!ObjectName.Value</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                               </Style>
@@ -909,7 +881,7 @@ Code.GetReportEndDate()
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=Parameters!string05.Value</Value>
+                              <Value>=Parameters!AccessType.Value</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                               </Style>
@@ -2795,31 +2767,31 @@ Code.GetReportEndDate()
       <Prompt>Report_Parameter_14</Prompt>
       <Hidden>true</Hidden>
     </ReportParameter>
-    <ReportParameter Name="AgentMachine">
+    <ReportParameter Name="EventMachine">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>[ALL]</Value>
+          <Value />
         </Values>
       </DefaultValue>
       <AllowBlank>true</AllowBlank>
-      <Prompt>主機名稱</Prompt>
-      <ValidValues>
-        <DataSetReference>
-          <DataSetName>AgentMachine</DataSetName>
-          <ValueField>AgentMachine</ValueField>
-          <LabelField>Machine</LabelField>
-        </DataSetReference>
-      </ValidValues>
-      <MultiValue>true</MultiValue>
+      <Prompt>主機名稱(多筆使用 ',')</Prompt>
     </ReportParameter>
     <ReportParameter Name="User_SID">
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>[N/A]</Value>
+          <Value>&lt;ALL&gt;</Value>
         </Values>
       </DefaultValue>
+      <Prompt>包含已知SID</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>wellKnownSID</DataSetName>
+          <ValueField>sid</ValueField>
+          <LabelField>name</LabelField>
+        </DataSetReference>
+      </ValidValues>
       <MultiValue>true</MultiValue>
     </ReportParameter>
     <ReportParameter Name="UserDomain">
@@ -2873,17 +2845,6 @@ Code.GetReportEndDate()
         </ParameterValues>
       </ValidValues>
     </ReportParameter>
-    <ReportParameter Name="string02">
-      <DataType>String</DataType>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>檔案名稱(多筆使用 | )</Prompt>
-      <UsedInQuery>True</UsedInQuery>
-    </ReportParameter>
-    <ReportParameter Name="string05">
-      <DataType>String</DataType>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>存取條件記錄(多筆使用 | )</Prompt>
-    </ReportParameter>
     <ReportParameter Name="Default_NumList">
       <DataType>Integer</DataType>
       <Nullable>true</Nullable>
@@ -2923,6 +2884,16 @@ Code.GetReportEndDate()
           </ParameterValue>
         </ParameterValues>
       </ValidValues>
+    </ReportParameter>
+    <ReportParameter Name="ObjectName">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>檔案名稱(多筆使用 | )</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="AccessType">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>存取條件記錄(多筆使用 | )</Prompt>
     </ReportParameter>
   </ReportParameters>
   <Code>

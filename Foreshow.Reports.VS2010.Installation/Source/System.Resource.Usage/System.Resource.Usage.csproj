@@ -140,6 +140,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <Content Include="Resources\img\作業系統效能及資源分析表.png" />
+    <None Include="Resources\FS_SRU_PerfUsageReport.sql" />
     <None Include="Resources\FS_SRU_YearlyReport.sql" />
     <None Include="Resources\FS_SRU_WeeklyReport.sql" />
     <None Include="Resources\FS_SRU_MonthlyReport.sql" />
