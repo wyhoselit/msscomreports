@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS.FILES</ID>
-      <Version>1.0.0.138</Version>
+      <Version>1.0.0.141</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS.FILES</Name>
     <References>
@@ -80,24 +80,10 @@
                 <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
               </ReportParameters>
             </Control>
-            <Control rowSpan="5" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+            <Control rowSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
               <ReportParameters>
                 <ReportParameter name="EventMachine">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventMachine</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
-              <ReportParameters>
-                <ReportParameter name="UserDomain">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserDomain</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
-              <ReportParameters>
-                <ReportParameter name="UserAccount">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -110,8 +96,22 @@
             </Control>
             <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
               <ReportParameters>
+                <ReportParameter name="UserDomain">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserDomain</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
                 <ReportParameter name="ObjectName">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ObjectName</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="UserAccount">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -122,7 +122,7 @@
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox" columnSpan="2">
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
               <ReportParameters>
                 <ReportParameter name="Title">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Title</Prompt>
@@ -2837,7 +2837,7 @@ Code.GetReportEndDate()
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>

@@ -571,7 +571,7 @@ namespace Foreshow.Reports.Install
             this.Controls.Add(this.Exit);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ScomInfo";
-            this.Text = "安裝 ACS 稽核報表";
+            this.Text = "安裝 ACS 檔案稽核報表";
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Form1_FormClosing);
             this.Load += new System.EventHandler(this.Form1_Load);
             this.DBSetting.ResumeLayout(false);

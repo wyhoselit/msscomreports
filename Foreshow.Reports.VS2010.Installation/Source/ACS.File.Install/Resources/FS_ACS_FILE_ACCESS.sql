@@ -114,12 +114,12 @@ if @EndDate is null
 				
 			 AND 
 				(
-					@ObjectName = '' or LTRIM(RTRIM(@ObjectName)) = '|' or 
+					@ObjectName = '' or @ObjectName is NULL or LTRIM(RTRIM(@ObjectName)) = '|' or 
 					 string02   like  ObjectName.item
 				)
 			 AND 
 				(
-					@AccessType = '' or LTRIM(RTRIM(@AccessType)) = '|' or 
+					@AccessType = '' or @AccessType is NULL or LTRIM(RTRIM(@AccessType)) = '|' or 
 					 string05   like  AccessType.item
 				)
 	AND

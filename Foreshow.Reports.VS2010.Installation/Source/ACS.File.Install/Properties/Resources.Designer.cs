@@ -63,9 +63,29 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap ACS稽核報表 {
+        internal static System.Drawing.Bitmap FileAccess_Filter {
             get {
-                object obj = ResourceManager.GetObject("ACS稽核報表", resourceCulture);
+                object obj = ResourceManager.GetObject("FileAccess_Filter", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap FileAccess_Format {
+            get {
+                object obj = ResourceManager.GetObject("FileAccess_Format", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap FileAccess_RAW {
+            get {
+                object obj = ResourceManager.GetObject("FileAccess_RAW", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -152,9 +172,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域內帳號登入稽核_成功_紀錄 {
+        internal static System.Drawing.Bitmap Report_ALL {
             get {
-                object obj = ResourceManager.GetObject("Windows_網域內帳號登入稽核_成功_紀錄", resourceCulture);
+                object obj = ResourceManager.GetObject("Report_ALL", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -162,9 +182,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域內登入失敗稽核紀錄_主機統計_ {
+        internal static System.Drawing.Bitmap Report_ALL_RAW {
             get {
-                object obj = ResourceManager.GetObject("Windows_網域內登入失敗稽核紀錄_主機統計_", resourceCulture);
+                object obj = ResourceManager.GetObject("Report_ALL_RAW", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -172,9 +192,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域內登入失敗稽核紀錄_使用者帳號統計_ {
+        internal static System.Drawing.Bitmap Report_File {
             get {
-                object obj = ResourceManager.GetObject("Windows_網域內登入失敗稽核紀錄_使用者帳號統計_", resourceCulture);
+                object obj = ResourceManager.GetObject("Report_File", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -182,39 +202,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域存取違例_失敗_紀錄 {
+        internal static System.Drawing.Bitmap Report_File_RAW {
             get {
-                object obj = ResourceManager.GetObject("Windows_網域存取違例_失敗_紀錄", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域授權變更追蹤紀錄 {
-            get {
-                object obj = ResourceManager.GetObject("Windows_網域授權變更追蹤紀錄", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域特殊權限帳號使用之登入登出紀錄 {
-            get {
-                object obj = ResourceManager.GetObject("Windows_網域特殊權限帳號使用之登入登出紀錄", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Windows_網域軌跡_追蹤_紀錄 {
-            get {
-                object obj = ResourceManager.GetObject("Windows_網域軌跡_追蹤_紀錄", resourceCulture);
+                object obj = ResourceManager.GetObject("Report_File_RAW", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

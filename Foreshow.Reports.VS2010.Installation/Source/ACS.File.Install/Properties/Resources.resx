@@ -118,8 +118,14 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="ACS稽核報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\acs稽核報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="FileAccess_Filter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\FileAccess_Filter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FileAccess_Format" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\FileAccess_Format.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FileAccess_RAW" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\FileAccess_RAW.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="FS_ACS_FILE_ACCESS" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_ACS_FILE_ACCESS.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
@@ -130,25 +136,16 @@
   <data name="FS_ACS_FILE_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_ACS_FILE_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="Windows_網域內帳號登入稽核_成功_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域內帳號登入稽核(成功)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Report_ALL" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\report_all.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_網域內登入失敗稽核紀錄_主機統計_" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域內登入失敗稽核紀錄(主機統計).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Report_ALL_RAW" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\report_all_raw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_網域內登入失敗稽核紀錄_使用者帳號統計_" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域內登入失敗稽核紀錄(使用者帳號統計).png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Report_File" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\report_file.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_網域存取違例_失敗_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域存取違例(失敗)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Windows_網域授權變更追蹤紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域授權變更追蹤紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Windows_網域特殊權限帳號使用之登入登出紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域特殊權限帳號使用之登入登出紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Windows_網域軌跡_追蹤_紀錄" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 網域軌跡(追蹤)紀錄.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="Report_File_RAW" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\report_file_raw.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
