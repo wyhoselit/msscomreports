@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Performance</ID>
-      <Version>7.0.0.66</Version>
+      <Version>7.0.0.69</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Performance</Name>
     <References>
@@ -268,7 +268,9 @@ exec FS_SRP_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -2136,7 +2138,7 @@ exec FS_SRP_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' or fullname like 'Group_%' or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -4023,7 +4025,9 @@ exec FS_SRP_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>

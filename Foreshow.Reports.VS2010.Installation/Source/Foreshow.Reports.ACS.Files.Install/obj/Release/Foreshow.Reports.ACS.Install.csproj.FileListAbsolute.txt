@@ -1,4 +1,0 @@
-Z:\Working\[SCOM]\SCOMReport\branches\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.ACS.Install\bin\Release\Foreshow.Reports.ACS.Install.exe.config
-Z:\Working\[SCOM]\SCOMReport\branches\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.ACS.Install\obj\Release\Foreshow.Reports.ACS.Install.exe
-Z:\Working\[SCOM]\SCOMReport\branches\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.ACS.Install\obj\Release\Foreshow.Reports.ACS.Install.pdb
-Z:\Working\[SCOM]\SCOMReport\branches\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.ACS.Install\obj\Release\Foreshow.Reports.ACS.Install.XmlSerializers.dll

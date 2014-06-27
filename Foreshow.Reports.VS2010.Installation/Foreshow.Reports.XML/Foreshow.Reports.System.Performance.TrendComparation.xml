@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Performance.TrendComparation</ID>
-      <Version>7.0.0.25</Version>
+      <Version>7.0.0.26</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Performance.TrendComparation</Name>
     <References>
@@ -99,7 +99,7 @@
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>主機及伺服器資源統計表</Description>
+            <Description>伺服器 CPU 效能趨勢比較表</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -259,7 +259,9 @@ exec FS_SRU_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -3402,7 +3404,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>主機及伺服器資源統計表</Description>
+            <Description>伺服器 磁碟使用率趨勢比較表</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -3570,7 +3572,9 @@ exec FS_SRU_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -6622,7 +6626,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>主機及伺服器資源統計表</Description>
+            <Description>伺服器 記憶體效能趨勢比較表</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -6788,7 +6792,9 @@ exec FS_SRU_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -9934,6 +9940,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.CPU">
           <Name>伺服器 CPU效能趨勢比較表</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.DISK">
           <Name>伺服器 磁碟使用率趨勢比較表</Name>
@@ -9941,6 +9948,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.MEM">
           <Name>伺服器 記憶體效能趨勢比較表</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="logo.png">
           <Name>logo.png</Name>

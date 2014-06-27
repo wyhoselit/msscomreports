@@ -156,7 +156,9 @@ exec FS_SEA_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' 
+or fullname like 'Group_%'
+or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -1305,7 +1307,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>

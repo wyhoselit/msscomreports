@@ -28,13 +28,18 @@ BEGIN
   
 	-- comment: sp_password 
 
+
 SELECT ManagedEntityRowID,ManagedEntityTypeRowID,FullName,DisplayName
   FROM [vManagedEntity]
 where managedentityrowid = toplevelhostmanagedentityRowid
 and path is null
 and Name is null
 and ManagedEntityTypeRowId in 
-		( select ManagedEntityTypeRowId from vManagedEntityType where  ManagedEntityTypeSystemName like '%computer%' or ManagedEntityTypeSystemName like 'Group_%')
+		( select ManagedEntityTypeRowId from vManagedEntityType 
+			where  ManagedEntityTypeSystemName like '%computer%' 
+			or ManagedEntityTypeSystemName like 'Group_%'
+			or ManagedEntityTypeSystemName like '%.Group'
+			)
 and managedentityrowid in 
 (
 	select sourcemanagedentityrowid from vrelationship 

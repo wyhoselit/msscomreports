@@ -162,7 +162,7 @@ exec FS_SRU_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
-where FullName like '%.Windows.%' or fullname like 'Group_%'
+where FullName like '%.Windows.%' or fullname like 'Group_%' or fullname like '%.Group'
 or FullName = 'Microsoft.SystemCenter.AllComputersGroup'
 order by DisplayName</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -563,7 +563,6 @@ from t</CommandText>
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
