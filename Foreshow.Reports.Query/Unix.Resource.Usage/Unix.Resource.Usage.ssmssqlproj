@@ -32,9 +32,9 @@
           <FullPath>FS_PerfHourly_Unix.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_GetGroupList_Unix.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_GetGroupList_Unix.sql</FullPath>
         </FileNode>
         <FileNode Name="CPU.Daily.sql">
