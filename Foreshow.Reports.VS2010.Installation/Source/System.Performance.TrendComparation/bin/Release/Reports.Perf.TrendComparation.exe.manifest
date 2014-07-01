@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.29938" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.25325" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Perf.TrendComparation.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1888768">
-      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.29938" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.25325" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>aOQuXNH8rb3zZtjg06bQ1t2v5pQ=</dsig:DigestValue>
+        <dsig:DigestValue>p6g6VNa2YJnex1CtwPeQUfIWt6U=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -169,13 +169,13 @@
       <dsig:DigestValue>s6Qzo3Zwo6Oh+tbZTZP6hrjSyxs=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\FS_SPTC_GetGroupList.sql" size="1339">
+  <file name="Resources\FS_SPTC_GetGroupList.sql" size="1406">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>9NOg6O9BChG10V15pY4RKjuvVtY=</dsig:DigestValue>
+      <dsig:DigestValue>dVbmI33IbMzrP94OmCDw5aN/JDE=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\FS_SPTC_GetLDInfo.sql" size="2457">
