@@ -5,7 +5,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2010/12/15
+-- Date:		2014/7/3
+/*
+
+*/
+
 -- =============================================
 
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SRU_PerfHourly')
@@ -43,21 +47,7 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
 
-  
-;WITH toplevelhost (toplevelhostmanagedentityrowid)
-AS 
-(
-select toplevelhostmanagedentityrowid from vmanagedentity where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null )
-	)
-	)
-)
-
+	
 select 
 TopHost =  (select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)
 ,vME.ManagedEntityRowId
@@ -92,8 +82,9 @@ and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.F
 and (@UserGroup is NULL OR
 	 @UserGroup = '-1' OR
 	(
-	TopLevelHostManagedEntityRowID IN  ( 
-	select TopLevelHostManagedEntityRowId FROM   toplevelhost  )    
+		TopLevelHostManagedEntityRowID IN  ( 
+		select TopLevelHostManagedEntityRowId FROM  dbo.FS_SRU_GetComputerList (@UserGroup)     
+		  )    
 	)
 
 )

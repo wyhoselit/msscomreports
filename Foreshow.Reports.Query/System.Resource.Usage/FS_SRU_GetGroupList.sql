@@ -8,11 +8,8 @@ GO
 /*
 exec FS_SRU_GetGroupList
 */
--- Date:		2010/12/15
+-- Date:		2014/7/3
 -- =============================================
---IF OBJECT_ID ( 'dbo.FS_SRU_GetGroupList', 'P' ) IS NOT NULL 
---    DROP PROCEDURE dbo.FS_SRU_GetGroupList;
---GO
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SRU_GetGroupList')
 	BEGIN
 		EXECUTE ('CREATE PROCEDURE dbo.[FS_SRU_GetGroupList] AS RETURN 1')

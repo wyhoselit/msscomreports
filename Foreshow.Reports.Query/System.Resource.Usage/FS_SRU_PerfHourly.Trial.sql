@@ -50,23 +50,16 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
   IF @Error <> 0 GOTO QuitError
 
   
-Declare @TopLevelhost TABLE
-(
-	TopLevelHostManagedEntityRowId int
-) 
+  	declare @ServerList Table
+	(
+	Name nvarchar(max)
+	,TopLevelHostManagedEntityRowId int
+	)
 
-insert into @TopLevelhost (TopLevelHostManagedEntityRowId)
-(
-select toplevelhostmanagedentityrowid from vmanagedentity where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null )
-		)
-   )
-)
+	insert into @ServerList
+	exec FS_SRU_GetComputerList 
+		@UserGroup
+		
 
 select TopHost = 
 	CASE
@@ -140,7 +133,7 @@ select
 			 @UserGroup = '-1' OR
 			(
 			TopLevelHostManagedEntityRowID IN  ( 
-			select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
+			select TopLevelHostManagedEntityRowId FROM   @ServerList  )    
 			)
 
 		)
