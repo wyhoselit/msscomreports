@@ -138,8 +138,8 @@ END
 AS
 
 (select r.TopHost
-,UserGroup = (Select '['+DisplayName +']' from vManagedEntity vME where (vME.FullName like 'UINameSpace%' or  vME.ManagedEntityRowId IN (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',') )) and vME.ManagedEntityRowId IN  (select SourceManagedEntityRowId FROM         vRelationship WHERE   TargetManagedEntityRowId = max(r.TopLevelHostManagedEntityRowID)  ) FOR XML PATH('') )
-,UserGroupID = (Select cast(ManagedEntityRowId as nvarchar(20)) +'#'  from vManagedEntity vME where (vME.FullName like 'UINameSpace%' or  vME.ManagedEntityRowId IN (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',') )) and vME.ManagedEntityRowId IN  (select SourceManagedEntityRowId FROM         vRelationship WHERE   TargetManagedEntityRowId = max(r.TopLevelHostManagedEntityRowID)  ) FOR XML PATH('') )
+,UserGroup = (Select '['+DisplayName +']' from vManagedEntity vME where (vME.FullName like 'Group_%' or vME.FullName like '%.Group' or  vME.ManagedEntityRowId IN (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',') )) and vME.ManagedEntityRowId IN  (select SourceManagedEntityRowId FROM         vRelationship WHERE   TargetManagedEntityRowId = max(r.TopLevelHostManagedEntityRowID)  ) FOR XML PATH('') )
+,UserGroupID = (Select cast(ManagedEntityRowId as nvarchar(20)) +'#'  from vManagedEntity vME where (vME.FullName like 'Group_%' or vME.FullName like '%.Group' or  vME.ManagedEntityRowId IN (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',') )) and vME.ManagedEntityRowId IN  (select SourceManagedEntityRowId FROM         vRelationship WHERE   TargetManagedEntityRowId = max(r.TopLevelHostManagedEntityRowID)  ) FOR XML PATH('') )
 ,HDDUsage= (select 100-min (minvalue) from @TempPerf where TopHost= r.TopHost and ObjectName ='LogicalDisk')
 ,CPUUsage= (select avg (AverageValue) from @TempPerf where TopHost= r.TopHost and ObjectName like 'Processor%')
 ,MEMUsage= (select avg (AverageValue) from @TempPerf where TopHost= r.TopHost and  ObjectName  in (select txt_value  from dbo.FS_SRU_ParseText2Table(@ThisMemObject,','))  )

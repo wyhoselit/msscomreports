@@ -60,7 +60,7 @@ namespace Foreshow.Reports.Install
                 };
 
             _myLogger.ReverseOrder = false; // Append new items
-            _myLogger.Timestamp = false; // No timestamp
+            _myLogger.Timestamp = true; // No timestamp
 
             //txtLog.ScrollBars = ScrollBars.Both; // use scroll bars; no text wrapping
             txtLog.MaxLength = _myLogger.MaxChars + 100;
@@ -466,6 +466,8 @@ namespace Foreshow.Reports.Install
         {
             var functionName = new List<string>();
             functionName.Add("FS_SRU_ParseText2Table");
+            functionName.Add("FS_SRU_GetComputerList"); 
+
             return functionName;
         }
 
@@ -624,6 +626,7 @@ namespace Foreshow.Reports.Install
                 List<string> functionNames = GetFunctionNames();
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_ParseText2Table);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetComputerList);
 
                 List<string> spNames = GetSPNames();
 
@@ -827,5 +830,7 @@ namespace Foreshow.Reports.Install
         {
             RunSlideshow();
         }
+
+
     }
 }

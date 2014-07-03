@@ -49,18 +49,6 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
 
-  
-  	declare @ServerList Table
-	(
-	Name nvarchar(max)
-	,TopLevelHostManagedEntityRowId int
-	)
-
-	insert into @ServerList
-	exec FS_SRU_GetComputerList 
-		@UserGroup
-		
-
 select TopHost = 
 	CASE
 		when  DR <= @hostview then
@@ -133,7 +121,8 @@ select
 			 @UserGroup = '-1' OR
 			(
 			TopLevelHostManagedEntityRowID IN  ( 
-			select TopLevelHostManagedEntityRowId FROM   @ServerList  )    
+					select TopLevelHostManagedEntityRowId FROM  dbo.FS_SRU_GetComputerList (@UserGroup)  
+			  )    
 			)
 
 		)

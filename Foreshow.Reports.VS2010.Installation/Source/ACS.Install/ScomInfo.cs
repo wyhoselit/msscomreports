@@ -649,13 +649,13 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
-
+                _myLogger.Add("Create Datasource - Done");
                 _myLogger.AddLine();
 
                 _myLogger.Add("Start Create Report Audit Model.");
                 var report = new Reportmodel();
                 report.Folder = "/";
-                report.Hidden = true;
+                report.Hidden = false;
                 report.ItemType = ItemTypeEnum.Model;
                 report.ReportDefinition = Resources.Audit;
                 report.ReportName = "FSAudit";
@@ -666,12 +666,13 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
+                _myLogger.Add("Create Report Audit Model- Done");
                 _myLogger.AddLine();
 
                 _myLogger.Add("Start Create Report Audit5 Model.");
                 report = new Reportmodel();
                 report.Folder = "/";
-                report.Hidden = true;
+                report.Hidden = false;
                 report.ItemType = ItemTypeEnum.Model;
                 report.ReportDefinition = Resources.Audit5;
                 report.ReportName = "FSAudit5";
@@ -682,6 +683,8 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
+                _myLogger.Add("Create Report Audit5 Model - Done");
+                _myLogger.AddLine();
             }
         }
 

@@ -5,11 +5,18 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2010/1/19
+-- Date:		2014/7/3
+/*
+exec FS_SRU_PerfDaily
+		@StartDate = '2013/5/20'
+		,@EndDate = '2013/5/27'
+		,@UserGroup='137'
+		,@Path = '[ALL]'
+		,@ObjectName = N'Processor Information,Processor,LogicalDisk'  
+		,@countername = N'% Processor Time,% Free Space' 
+
+*/
 -- =============================================
---IF OBJECT_ID ( 'dbo.FS_SRU_PerfDaily', 'P' ) IS NOT NULL 
---    DROP PROCEDURE dbo.FS_SRU_PerfDaily;
--- GO
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SRU_PerfDaily')
 	BEGIN
 		EXECUTE ('CREATE PROCEDURE dbo.[FS_SRU_PerfDaily] AS RETURN 1')
@@ -61,19 +68,6 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 --Print @StartDate
 --Print @EndDate
 
-;WITH toplevelhost (toplevelhostmanagedentityrowid)
-AS 
-(
-select toplevelhostmanagedentityrowid from vmanagedentity where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null	)
-	)
-	)
-)
  /*convert to local datetime*/
 select 
 TopHost =  (select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)
@@ -110,7 +104,8 @@ and (@UserGroup is NULL OR
 	 @UserGroup = '-1' OR
 	(
 	TopLevelHostManagedEntityRowID IN  ( 
-	select TopLevelHostManagedEntityRowId FROM   toplevelhost  )    
+		select TopLevelHostManagedEntityRowId FROM  dbo.FS_SRU_GetComputerList (@UserGroup)  
+		)    
 	)
 
 )

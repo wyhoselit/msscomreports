@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Performance</ID>
-      <Version>7.0.0.69</Version>
+      <Version>7.0.0.81</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Performance</Name>
     <References>
@@ -96,7 +96,7 @@
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Operating System Performance</Description>
+            <Description>作業系統效能分析表</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -1966,7 +1966,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Operating System Performance</Description>
+            <Description>作業系統效能分析表明細</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -7013,10 +7013,8 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>foreshow.png</Name>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance">
-          <Name>Foreshow 客制化報表 - 效能分析</Name>
-          <Description>1. 作業系統效能分析表
-2. 作業系統效能分析表明細
-</Description>
+          <Name>Foreshow 客制化報表 - Windows 效能分析</Name>
+          <Description>1. 作業系統效能分析表2. 作業系統效能分析表明細 3.作業系統效能及資源分析表</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Analysis">
           <Name>作業系統效能分析表</Name>

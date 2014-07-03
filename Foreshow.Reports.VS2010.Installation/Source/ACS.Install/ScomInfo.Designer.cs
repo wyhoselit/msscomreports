@@ -75,6 +75,8 @@ namespace Foreshow.Reports.Install
             this.RSServer = new System.Windows.Forms.TextBox();
             this.label11 = new System.Windows.Forms.Label();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.panel1 = new System.Windows.Forms.Panel();
             this.DBSetting.SuspendLayout();
             this.authBox.SuspendLayout();
             this.statusStrip1.SuspendLayout();
@@ -86,10 +88,13 @@ namespace Foreshow.Reports.Install
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
+            this.panel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // DBSetting
             // 
+            this.DBSetting.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
             this.DBSetting.Controls.Add(this.authBox);
             this.DBSetting.Controls.Add(this.DB);
             this.DBSetting.Controls.Add(this.DBServerPort);
@@ -97,15 +102,16 @@ namespace Foreshow.Reports.Install
             this.DBSetting.Controls.Add(this.label3);
             this.DBSetting.Controls.Add(this.label2);
             this.DBSetting.Controls.Add(this.label1);
-            this.DBSetting.Location = new System.Drawing.Point(12, 14);
+            this.DBSetting.Location = new System.Drawing.Point(7, 3);
             this.DBSetting.Name = "DBSetting";
-            this.DBSetting.Size = new System.Drawing.Size(292, 223);
+            this.DBSetting.Size = new System.Drawing.Size(286, 250);
             this.DBSetting.TabIndex = 50;
             this.DBSetting.TabStop = false;
             this.DBSetting.Text = "ACS DB 資訊";
             // 
             // authBox
             // 
+            this.authBox.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
             this.authBox.Controls.Add(this.label6);
             this.authBox.Controls.Add(this.DBUser);
             this.authBox.Controls.Add(this.DBPasswordLabel);
@@ -113,7 +119,7 @@ namespace Foreshow.Reports.Install
             this.authBox.Controls.Add(this.DBUserlabel);
             this.authBox.Controls.Add(this.authWindowsRadio);
             this.authBox.Controls.Add(this.authSQLRadio);
-            this.authBox.Location = new System.Drawing.Point(9, 103);
+            this.authBox.Location = new System.Drawing.Point(6, 116);
             this.authBox.Name = "authBox";
             this.authBox.Size = new System.Drawing.Size(270, 114);
             this.authBox.TabIndex = 71;
@@ -247,7 +253,8 @@ namespace Foreshow.Reports.Install
             // 
             // Exit
             // 
-            this.Exit.Location = new System.Drawing.Point(12, 459);
+            this.Exit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.Exit.Location = new System.Drawing.Point(-1, 220);
             this.Exit.Name = "Exit";
             this.Exit.Size = new System.Drawing.Size(292, 25);
             this.Exit.TabIndex = 12;
@@ -257,7 +264,8 @@ namespace Foreshow.Reports.Install
             // 
             // InstallReport
             // 
-            this.InstallReport.Location = new System.Drawing.Point(16, 427);
+            this.InstallReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.InstallReport.Location = new System.Drawing.Point(3, 188);
             this.InstallReport.Name = "InstallReport";
             this.InstallReport.Size = new System.Drawing.Size(113, 25);
             this.InstallReport.TabIndex = 10;
@@ -267,7 +275,8 @@ namespace Foreshow.Reports.Install
             // 
             // UninstallReport
             // 
-            this.UninstallReport.Location = new System.Drawing.Point(171, 427);
+            this.UninstallReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.UninstallReport.Location = new System.Drawing.Point(158, 188);
             this.UninstallReport.Name = "UninstallReport";
             this.UninstallReport.Size = new System.Drawing.Size(113, 25);
             this.UninstallReport.TabIndex = 11;
@@ -279,9 +288,9 @@ namespace Foreshow.Reports.Install
             // 
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusmsg});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 500);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 517);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(695, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(685, 22);
             this.statusStrip1.TabIndex = 9;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -300,7 +309,7 @@ namespace Foreshow.Reports.Install
             this.mgServerGroup.Controls.Add(this.label14);
             this.mgServerGroup.Controls.Add(this.mgServer);
             this.mgServerGroup.Controls.Add(this.label7);
-            this.mgServerGroup.Location = new System.Drawing.Point(12, 243);
+            this.mgServerGroup.Location = new System.Drawing.Point(0, 3);
             this.mgServerGroup.Name = "mgServerGroup";
             this.mgServerGroup.Size = new System.Drawing.Size(292, 124);
             this.mgServerGroup.TabIndex = 60;
@@ -379,12 +388,15 @@ namespace Foreshow.Reports.Install
             // 
             // txtLog
             // 
+            this.txtLog.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.txtLog.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.txtLog.ForeColor = System.Drawing.SystemColors.InactiveCaptionText;
             this.txtLog.Location = new System.Drawing.Point(2, 2);
             this.txtLog.Name = "txtLog";
             this.txtLog.ReadOnly = true;
-            this.txtLog.Size = new System.Drawing.Size(371, 250);
+            this.txtLog.Size = new System.Drawing.Size(365, 214);
             this.txtLog.TabIndex = 20;
             this.txtLog.Text = "";
             this.txtLog.WordWrap = false;
@@ -402,9 +414,12 @@ namespace Foreshow.Reports.Install
             // 
             // slideshow
             // 
+            this.slideshow.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.slideshow.Location = new System.Drawing.Point(1, 3);
             this.slideshow.Name = "slideshow";
-            this.slideshow.Size = new System.Drawing.Size(369, 254);
+            this.slideshow.Size = new System.Drawing.Size(363, 220);
             this.slideshow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.slideshow.TabIndex = 0;
             this.slideshow.TabStop = false;
@@ -412,12 +427,15 @@ namespace Foreshow.Reports.Install
             // 
             // scomSampleLogTab
             // 
+            this.scomSampleLogTab.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
             this.scomSampleLogTab.Controls.Add(this.sampleTab);
             this.scomSampleLogTab.Controls.Add(this.LogTab);
-            this.scomSampleLogTab.Location = new System.Drawing.Point(312, 183);
+            this.scomSampleLogTab.Location = new System.Drawing.Point(303, 259);
             this.scomSampleLogTab.Name = "scomSampleLogTab";
             this.scomSampleLogTab.SelectedIndex = 0;
-            this.scomSampleLogTab.Size = new System.Drawing.Size(381, 281);
+            this.scomSampleLogTab.Size = new System.Drawing.Size(377, 250);
             this.scomSampleLogTab.TabIndex = 72;
             // 
             // sampleTab
@@ -426,7 +444,7 @@ namespace Foreshow.Reports.Install
             this.sampleTab.Location = new System.Drawing.Point(4, 22);
             this.sampleTab.Name = "sampleTab";
             this.sampleTab.Padding = new System.Windows.Forms.Padding(3);
-            this.sampleTab.Size = new System.Drawing.Size(373, 255);
+            this.sampleTab.Size = new System.Drawing.Size(369, 224);
             this.sampleTab.TabIndex = 0;
             this.sampleTab.Text = "Report Sample";
             this.sampleTab.UseVisualStyleBackColor = true;
@@ -437,7 +455,7 @@ namespace Foreshow.Reports.Install
             this.LogTab.Location = new System.Drawing.Point(4, 22);
             this.LogTab.Name = "LogTab";
             this.LogTab.Padding = new System.Windows.Forms.Padding(3);
-            this.LogTab.Size = new System.Drawing.Size(373, 255);
+            this.LogTab.Size = new System.Drawing.Size(369, 219);
             this.LogTab.TabIndex = 1;
             this.LogTab.Text = "Installation Log";
             this.LogTab.UseVisualStyleBackColor = true;
@@ -447,9 +465,9 @@ namespace Foreshow.Reports.Install
             this.groupBox1.Controls.Add(this.groupBox2);
             this.groupBox1.Controls.Add(this.RSServer);
             this.groupBox1.Controls.Add(this.label11);
-            this.groupBox1.Location = new System.Drawing.Point(312, 14);
+            this.groupBox1.Location = new System.Drawing.Point(303, 3);
             this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(371, 159);
+            this.groupBox1.Size = new System.Drawing.Size(371, 198);
             this.groupBox1.TabIndex = 72;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Reporting Service 資訊";
@@ -462,7 +480,7 @@ namespace Foreshow.Reports.Install
             this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.Controls.Add(this.authRSWindowsRadio);
             this.groupBox2.Controls.Add(this.authRSWebRadio);
-            this.groupBox2.Location = new System.Drawing.Point(10, 47);
+            this.groupBox2.Location = new System.Drawing.Point(10, 73);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(355, 99);
             this.groupBox2.TabIndex = 71;
@@ -530,7 +548,7 @@ namespace Foreshow.Reports.Install
             // 
             // RSServer
             // 
-            this.RSServer.Location = new System.Drawing.Point(86, 21);
+            this.RSServer.Location = new System.Drawing.Point(86, 22);
             this.RSServer.Name = "RSServer";
             this.RSServer.Size = new System.Drawing.Size(237, 20);
             this.RSServer.TabIndex = 0;
@@ -539,7 +557,7 @@ namespace Foreshow.Reports.Install
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(7, 24);
+            this.label11.Location = new System.Drawing.Point(7, 25);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(79, 13);
             this.label11.TabIndex = 0;
@@ -547,28 +565,55 @@ namespace Foreshow.Reports.Install
             // 
             // groupBox3
             // 
+            this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.groupBox3.Controls.Add(this.serialno);
-            this.groupBox3.Location = new System.Drawing.Point(12, 373);
+            this.groupBox3.Location = new System.Drawing.Point(3, 134);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(292, 48);
             this.groupBox3.TabIndex = 73;
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "安裝序號";
             // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 300F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Controls.Add(this.panel1, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.scomSampleLogTab, 1, 1);
+            this.tableLayoutPanel1.Controls.Add(this.groupBox1, 1, 0);
+            this.tableLayoutPanel1.Controls.Add(this.DBSetting, 0, 0);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(2, 2);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 2;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(683, 512);
+            this.tableLayoutPanel1.TabIndex = 74;
+            // 
+            // panel1
+            // 
+            this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
+            this.panel1.Controls.Add(this.mgServerGroup);
+            this.panel1.Controls.Add(this.groupBox3);
+            this.panel1.Controls.Add(this.InstallReport);
+            this.panel1.Controls.Add(this.Exit);
+            this.panel1.Controls.Add(this.UninstallReport);
+            this.panel1.Location = new System.Drawing.Point(3, 259);
+            this.panel1.Name = "panel1";
+            this.panel1.Size = new System.Drawing.Size(294, 250);
+            this.panel1.TabIndex = 75;
+            // 
             // ScomInfo
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(695, 522);
-            this.Controls.Add(this.groupBox3);
-            this.Controls.Add(this.groupBox1);
-            this.Controls.Add(this.scomSampleLogTab);
-            this.Controls.Add(this.DBSetting);
-            this.Controls.Add(this.mgServerGroup);
+            this.ClientSize = new System.Drawing.Size(685, 539);
+            this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.statusStrip1);
-            this.Controls.Add(this.InstallReport);
-            this.Controls.Add(this.UninstallReport);
-            this.Controls.Add(this.Exit);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "ScomInfo";
             this.Text = "安裝 ACS 稽核報表";
@@ -592,6 +637,8 @@ namespace Foreshow.Reports.Install
             this.groupBox2.PerformLayout();
             this.groupBox3.ResumeLayout(false);
             this.groupBox3.PerformLayout();
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.panel1.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -645,6 +692,8 @@ namespace Foreshow.Reports.Install
         private System.Windows.Forms.TextBox RSServer;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.GroupBox groupBox3;
+        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
+        private System.Windows.Forms.Panel panel1;
     }
 }
 

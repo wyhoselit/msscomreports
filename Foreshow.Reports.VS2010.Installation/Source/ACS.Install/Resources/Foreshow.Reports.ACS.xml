@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>7.1.0.310</Version>
+      <Version>7.1.0.311</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -57644,9 +57644,11 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Computer">
           <Name>ISMS: 鑑證報告-特定網域電腦事件總攬</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Use">
           <Name>ISMS: 鑑證報告-特定使用者事件總覽</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_With_Specified_Event_ID">
           <Name>ISMS: 鑑證報告-特定事件代碼總覽</Name>

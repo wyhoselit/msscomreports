@@ -154,15 +154,54 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
         ///exec FS_SRU_GetGroupList
+        ///SELECT * FROM [FS_SRU_GetComputerList] (
+        ///		--&apos;137&apos;
+        ///		&apos;4970,4972&apos; 
+        ///		-- &apos;521&apos;
+        ///		)
         ///*/
-        ///-- Date:		2010/12/15
+        ///-- Date:		2014/7/3
         ///-- =============================================
-        ///--IF OBJECT_ID ( &apos;dbo.FS_SRU_GetGroupList&apos;, &apos;P&apos; ) IS NOT NULL 
-        ///--    DROP PROCEDURE dbo.FS_SRU_GetGroupList;
-        ///--GO
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SRU_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SRU_GetComputerList;
+        ///GO
+        ///
+        ///
+        ///CREATE FUNCTION dbo.FS_SRU_GetComputerList
+        ///	(
+        ///	@UserGroup n [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SRU_GetComputerList {
+            get {
+                return ResourceManager.GetString("FS_SRU_GetComputerList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///exec FS_SRU_GetGroupList
+        ///*/
+        ///-- Date:		2014/7/3
+        ///-- =============================================
         ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_GetGroupList&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetGroupLi [rest of string was truncated]&quot;;.
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetGroupList] AS RETURN 1&apos;)
+        ///	END
+        ///GO
+        ///
+        ///ALTER PROCEDURE dbo.FS_SRU_GetGroupList
+        ///WITH ENCRYPTION 
+        ///AS
+        ///BEGIN
+        ///
+        ///  DECLARE @Error [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SRU_GetGroupList {
             get {
@@ -266,19 +305,19 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2010/1/19
-        ///-- =============================================
-        ///--IF OBJECT_ID ( &apos;dbo.FS_SRU_PerfDaily&apos;, &apos;P&apos; ) IS NOT NULL 
-        ///--    DROP PROCEDURE dbo.FS_SRU_PerfDaily;
-        ///-- GO
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfDaily&apos;)
-        ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfDaily] AS RETURN 1&apos;)
-        ///	END
-        ///GO
+        ///-- Date:		2014/7/3
+        ////*
+        ///exec FS_SRU_PerfDaily
+        ///		@StartDate = &apos;2013/5/20&apos;
+        ///		,@EndDate = &apos;2013/5/27&apos;
+        ///		,@UserGroup=&apos;137&apos;
+        ///		,@Path = &apos;[ALL]&apos;
+        ///		,@ObjectName = N&apos;Processor Information,Processor,LogicalDisk&apos;  
+        ///		,@countername = N&apos;% Processor Time,% Free Space&apos; 
         ///
-        ///ALTER
-        /// PROCEDU [rest of string was truncated]&quot;;.
+        ///*/
+        ///-- =============================================
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SRU_PerfDaily {
             get {
@@ -323,7 +362,11 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2010/12/15
+        ///-- Date:		2014/7/3
+        ////*
+        ///
+        ///*/
+        ///
         ///-- =============================================
         ///
         ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfHourly&apos;)
@@ -336,7 +379,7 @@ namespace Foreshow.Reports.Install.Properties {
         /// PROCEDURE dbo.FS_SRU_PerfHourly
         ///	@StartDate datetime,
         ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Nu [rest of string was truncated]&quot;;.
+        ///	@UserGroup nvarchar [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SRU_PerfHourly {
             get {

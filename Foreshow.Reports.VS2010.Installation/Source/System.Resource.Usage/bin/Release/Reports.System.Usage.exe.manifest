@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.21499" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.30317" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.System.Usage.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="4823040">
-      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.21499" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="4822016">
+      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.30317" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Ho+0nAZaU07+9yIbO5BLmC5IJyc=</dsig:DigestValue>
+        <dsig:DigestValue>a8ngwRylCTbRU/QASrsveWBy44c=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -131,6 +131,15 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
       <dsig:DigestValue>7pMhGWXZpg2N03pbHmV7c6kzB2U=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\FS_SRU_GetComputerList.sql" size="2825">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>R4gZhZuxWy7zSg1Ftj2ol9B2J4E=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\img\作業系統效能及資源分析表.png" size="142594">

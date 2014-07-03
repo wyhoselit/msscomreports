@@ -30,8 +30,8 @@
     </Control>
     <Control rowSpan="4" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
       <ReportParameters>
-        <ReportParameter name="ServerList">
-          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ServerList</Prompt>
+        <ReportParameter name="Servers">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>
