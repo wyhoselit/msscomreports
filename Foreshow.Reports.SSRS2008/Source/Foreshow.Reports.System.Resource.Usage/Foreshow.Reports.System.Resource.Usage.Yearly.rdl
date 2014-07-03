@@ -110,39 +110,9 @@ Join(Parameters!Servers.Value,",") )</Value>
       </Fields>
       <Query>
         <DataSourceName>DataWarehouseMain</DataSourceName>
-        <CommandText>DECLARE @UserGroupMember  as varchar(100) 
-select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
-
-declare @GroupList Table
-(
- ManagedEntityRowID int,
-ManagedEntityTypeRowID int,
-FullName nvarchar(max),
-DisplayName nvarchar(max)
-)
-
-insert into @GroupList
-exec FS_SRU_getGrouplist
-
-SELECT   '[ALL]' as Name
+        <CommandText>SELECT   '[ALL]' as Name
 UNION
-select  Name from vmanagedentity where
-name is not null and
-FullName like @UserGroupMember
-and 
- managedentityrowid in
-(
-	select toplevelhostmanagedentityrowid from vmanagedentity where 
-	 managedentityrowid in (
-		select  targetmanagedentityrowid from vRelationship 
-			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.fS_SRU_ParseText2Table(@UserGroup,','))  
-			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
-			)
-			and  sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList)
-	)
-) 
-Group By Name
+select  Name FROM  dbo.FS_SRU_GetComputerList (@UserGroup)     
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
