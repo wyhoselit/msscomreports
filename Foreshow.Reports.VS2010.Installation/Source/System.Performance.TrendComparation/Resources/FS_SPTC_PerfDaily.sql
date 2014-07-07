@@ -62,27 +62,7 @@ SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
 Declare @localZoneOffset int
 SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 
---Convert to UTC Time
--- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
--- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
 
---Print @StartDate
---Print @EndDate
-
-;WITH toplevelhost (toplevelhostmanagedentityrowid)
-AS 
-(
-select toplevelhostmanagedentityrowid from vmanagedentity where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SPTC_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null	)
-	)
-	)
-)
- /*convert to local datetime*/
 select 
 TopHost =  (select Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)
 ,vME.ManagedEntityRowId
@@ -118,7 +98,7 @@ and (@UserGroup is NULL OR
 	 @UserGroup = '-1' OR
 	(
 	TopLevelHostManagedEntityRowID IN  ( 
-	select TopLevelHostManagedEntityRowId FROM   toplevelhost  )    
+	select TopLevelHostManagedEntityRowId FROM   dbo.FS_SPTC_GetComputerList (@UserGroup)  )    
 	)
 
 )

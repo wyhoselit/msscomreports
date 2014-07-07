@@ -44,6 +44,7 @@
             // 
             // MSInfo
             // 
+            this.MSInfo.AutoSize = true;
             this.MSInfo.Controls.Add(this.mpname);
             this.MSInfo.Controls.Add(this.FSKeyGen);
             this.MSInfo.Controls.Add(this.btn_Copy);
@@ -53,15 +54,16 @@
             this.MSInfo.Controls.Add(this.label3);
             this.MSInfo.Controls.Add(this.label2);
             this.MSInfo.Controls.Add(this.label1);
-            this.MSInfo.Location = new System.Drawing.Point(13, 14);
+            this.MSInfo.Location = new System.Drawing.Point(2, 12);
             this.MSInfo.Name = "MSInfo";
-            this.MSInfo.Size = new System.Drawing.Size(510, 241);
+            this.MSInfo.Size = new System.Drawing.Size(531, 272);
             this.MSInfo.TabIndex = 1000;
             this.MSInfo.TabStop = false;
             this.MSInfo.Text = "MS Information";
             // 
             // mpname
             // 
+            this.mpname.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.mpname.FormattingEnabled = true;
             this.mpname.Items.AddRange(new object[] {
             "Foreshow.Reports.ACS.mp",
@@ -71,7 +73,7 @@
             "Foreshow.Reports.System.Event.mp",
             "Foreshow.Reports.SQL.Resource.mp",
             "Foreshow.Reports.Unix.Resource.Usage.mp"});
-            this.mpname.Location = new System.Drawing.Point(73, 80);
+            this.mpname.Location = new System.Drawing.Point(73, 82);
             this.mpname.Name = "mpname";
             this.mpname.Size = new System.Drawing.Size(431, 21);
             this.mpname.TabIndex = 3;
@@ -83,10 +85,13 @@
             // 
             // FSKeyGen
             // 
-            this.FSKeyGen.Location = new System.Drawing.Point(6, 134);
+            this.FSKeyGen.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.FSKeyGen.Location = new System.Drawing.Point(6, 138);
             this.FSKeyGen.Name = "FSKeyGen";
             this.FSKeyGen.ReadOnly = true;
-            this.FSKeyGen.Size = new System.Drawing.Size(498, 68);
+            this.FSKeyGen.Size = new System.Drawing.Size(515, 84);
             this.FSKeyGen.TabIndex = 100;
             this.FSKeyGen.Text = "";
             this.FSKeyGen.MouseDown += new System.Windows.Forms.MouseEventHandler(this.FSKeyGen_OnClick);
@@ -94,7 +99,7 @@
             // btn_Copy
             // 
             this.btn_Copy.Enabled = false;
-            this.btn_Copy.Location = new System.Drawing.Point(223, 209);
+            this.btn_Copy.Location = new System.Drawing.Point(223, 228);
             this.btn_Copy.Name = "btn_Copy";
             this.btn_Copy.Size = new System.Drawing.Size(75, 25);
             this.btn_Copy.TabIndex = 5;
@@ -105,7 +110,7 @@
             // btn_Generate
             // 
             this.btn_Generate.Enabled = false;
-            this.btn_Generate.Location = new System.Drawing.Point(223, 107);
+            this.btn_Generate.Location = new System.Drawing.Point(223, 110);
             this.btn_Generate.Name = "btn_Generate";
             this.btn_Generate.Size = new System.Drawing.Size(75, 25);
             this.btn_Generate.TabIndex = 4;
@@ -115,6 +120,7 @@
             // 
             // txt_domain
             // 
+            this.txt_domain.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.txt_domain.Location = new System.Drawing.Point(73, 50);
             this.txt_domain.Name = "txt_domain";
             this.txt_domain.Size = new System.Drawing.Size(431, 20);
@@ -124,6 +130,7 @@
             // 
             // MSGroup
             // 
+            this.MSGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
             this.MSGroup.Location = new System.Drawing.Point(73, 21);
             this.MSGroup.Name = "MSGroup";
             this.MSGroup.Size = new System.Drawing.Size(431, 20);
@@ -162,7 +169,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(535, 268);
+            this.ClientSize = new System.Drawing.Size(542, 288);
             this.Controls.Add(this.MSInfo);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "FSCOMReportKeyGen";
@@ -171,6 +178,7 @@
             this.MSInfo.ResumeLayout(false);
             this.MSInfo.PerformLayout();
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 

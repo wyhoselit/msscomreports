@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="ACSFileInstall" version="7.1.1406.32082" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="ACSFileInstall" version="7.1.1406.28662" language="neutral" processorArchitecture="msil" />
     <commandLine file="ACSFileInstall.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -44,14 +44,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ACSFileInstall.exe" size="1672704">
-      <assemblyIdentity name="ACSFileInstall" version="7.1.1406.32082" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="ACSFileInstall.exe" size="1674240">
+      <assemblyIdentity name="ACSFileInstall" version="7.1.1406.28662" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>KbPMBbcbKDwitys/57jbYmfGk9k=</dsig:DigestValue>
+        <dsig:DigestValue>W3xc8gOzx6RG2jeOY8Wy+sjIbJw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.25325" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.28246" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Perf.TrendComparation.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1888768">
-      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.25325" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1891840">
+      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.28246" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>p6g6VNa2YJnex1CtwPeQUfIWt6U=</dsig:DigestValue>
+        <dsig:DigestValue>oW+pubW0p8nxnE/wPZ1+M1oYfQM=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -149,6 +149,15 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
       <dsig:DigestValue>MYyVvRh/QjvFSmTtNjYUDaFxg2E=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\FS_SPTC_GetComputerList.sql" size="2832">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>8s5IGZLAtAL+ruRNVHREjRUlocE=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\FS_SPTC_GetCPUInfo.sql" size="1876">
@@ -214,22 +223,22 @@
       <dsig:DigestValue>X4gvxKVh5tlv8usligsCgOCLQOw=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\FS_SPTC_PerfDaily.sql" size="4369">
+  <file name="Resources\FS_SPTC_PerfDaily.sql" size="3795">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>0ujNZBbw9NvIhOPeRdmCUSv7Xas=</dsig:DigestValue>
+      <dsig:DigestValue>VYp44KNSDV6J3YK4BF+uQL0UowI=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\FS_SPTC_PerfDaily_Trial.sql" size="5093">
+  <file name="Resources\FS_SPTC_PerfDaily_Trial.sql" size="4653">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>FKH9x23ENA01G7GOeMfayFJlxPs=</dsig:DigestValue>
+      <dsig:DigestValue>RMLpROp4VdsZ3gdpp4Y+SJVoO68=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

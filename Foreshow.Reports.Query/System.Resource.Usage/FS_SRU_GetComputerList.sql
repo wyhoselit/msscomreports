@@ -56,7 +56,7 @@ RelationshipRowId int
 		, HierarchyLevel =1
 		 from vRelationship 
 			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.fS_SRP_ParseText2Table(@UserGroup,','))  
+			sourcemanagedentityrowid in (select int_value from dbo.FS_SRU_ParseText2Table(@UserGroup,','))  
 			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
 			 )
 			 UNION ALL

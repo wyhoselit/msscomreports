@@ -126,6 +126,39 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///exec FS_SPTC_GetGroupList
+        ///SELECT * FROM [FS_SPTC_GetComputerList] (
+        ///		--&apos;137&apos;
+        ///		&apos;4970,4972&apos; 
+        ///		-- &apos;521&apos;
+        ///		)
+        ///*/
+        ///-- Date:		2014/7/3
+        ///-- =============================================
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SPTC_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SPTC_GetComputerList;
+        ///GO
+        ///
+        ///
+        ///CREATE FUNCTION dbo.FS_SPTC_GetComputerList
+        ///	(
+        ///	@UserGr [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SPTC_GetComputerList {
+            get {
+                return ResourceManager.GetString("FS_SPTC_GetComputerList", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///
         ////*
         ///exec FS_SPTC_GetCPUInfo

@@ -6,16 +6,20 @@ GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
 /*
+EXEC FS_SRP_GetGroupList
+
 EXEC [dbo].[FS_SRP_Analysis_InventoryReport]
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/27',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
-		@Servers = '[ALL]',
-		@FilterDisk = 'ALL',
-		@MemObject ='Memory,Paging File',
-		@MemCounter = '% Committed Bytes In Use,PercentMemoryUsed',
-		@Aggregation = 'Hourly'
+		@StartDate = '2013/5/20'
+		,@EndDate = '2013/5/27'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+--		,@UserGroup= '137'
+		,@UserGroup= '4887'
+--		,@UserGroup= '313,1144'
+		,@Servers = '[ALL]'
+		,@FilterDisk = 'ALL'
+		,@MemObject ='Memory,Paging File'
+		,@MemCounter = '% Committed Bytes In Use,PercentMemoryUsed'
+		,@Aggregation = 'Hourly'
 		
 */		
 

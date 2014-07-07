@@ -96,7 +96,7 @@ namespace Foreshow.Reports.Install.Properties {
         ////*
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/05/14
+        ///-- Date:		2014/07/7
         ///-- =============================================
         ///
         ///exec dbo.FS_SEA_EVENTS 
@@ -108,7 +108,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///*/
         ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_EVENTS&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_EVENTS] AS RETUR [rest of string was truncated]&quot;;.
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_EVENTS] AS RETURN [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SEA_EVENTS {
             get {
@@ -124,7 +124,7 @@ namespace Foreshow.Reports.Install.Properties {
         ////*
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/05/14
+        ///-- Date:		2014/07/7
         ///-- =============================================
         ///
         ///exec dbo.FS_SEA_EVENTS 
@@ -136,11 +136,44 @@ namespace Foreshow.Reports.Install.Properties {
         ///*/
         ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_EVENTS&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_EVENTS] AS RETUR [rest of string was truncated]&quot;;.
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_EVENTS] AS RETURN [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SEA_EVENTS_Trial {
             get {
                 return ResourceManager.GetString("FS_SEA_EVENTS_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///exec FS_SEA_GetGroupList
+        ///SELECT * FROM [FS_SEA_GetComputerList] (
+        ///		--&apos;137&apos;
+        ///		&apos;4970,4972&apos; 
+        ///		-- &apos;521&apos;
+        ///		)
+        ///*/
+        ///-- Date:		2014/7/3
+        ///-- =============================================
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SEA_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SEA_GetComputerList;
+        ///GO
+        ///
+        ///
+        ///CREATE FUNCTION dbo.FS_SEA_GetComputerList
+        ///	(
+        ///	@UserGroup n [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SEA_GetComputerList {
+            get {
+                return ResourceManager.GetString("FS_SEA_GetComputerList", resourceCulture);
             }
         }
         

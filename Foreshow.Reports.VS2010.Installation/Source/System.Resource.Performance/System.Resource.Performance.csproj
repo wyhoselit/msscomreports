@@ -140,6 +140,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <Content Include="Resources\FS_SRP_GetComputerList.sql" />
     <None Include="Resources\FS_SRP_AnalysisReport.sql" />
     <None Include="Resources\FS_SRP_Analysis_InventoryReport.sql" />
     <None Include="Resources\FS_SRP_GetGroupList.sql" />

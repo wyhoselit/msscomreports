@@ -141,6 +141,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <Content Include="Resources\FS_SEA_GetComputerList.sql" />
     <Content Include="Resources\img\Windows 主機事件統計報表.png" />
     <Content Include="Resources\img\Windows 主機關機統計報表.png" />
     <None Include="Resources\FS_SEA_GetGroupList.sql" />

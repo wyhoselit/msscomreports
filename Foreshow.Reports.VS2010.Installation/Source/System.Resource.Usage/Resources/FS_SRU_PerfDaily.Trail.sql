@@ -56,17 +56,6 @@ SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
 Declare @localZoneOffset int
 SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 
-   	declare @ServerList Table
-	(
-	Name nvarchar(max)
-	,TopLevelHostManagedEntityRowId int
-	)
-
-	insert into @ServerList
-	exec FS_SRU_GetComputerList 
-		@UserGroup
-
-
 select TopHost = 
 	CASE
 		when  DR <= @hostview then

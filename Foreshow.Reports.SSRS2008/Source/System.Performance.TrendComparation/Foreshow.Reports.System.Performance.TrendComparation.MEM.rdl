@@ -98,39 +98,9 @@
       </Fields>
       <Query>
         <DataSourceName>DataWarehouseMain</DataSourceName>
-        <CommandText>DECLARE @UserGroupMember  as varchar(100) 
-select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
-
-declare @GroupList Table
-(
- ManagedEntityRowID int,
-ManagedEntityTypeRowID int,
-FullName nvarchar(max),
-DisplayName nvarchar(max)
-)
-
-insert into @GroupList
-exec FS_SRU_getGrouplist
-
-SELECT   '[ALL]' as Name
+        <CommandText>SELECT   '[ALL]' as Name
 UNION
-select  Name from vmanagedentity where
-name is not null and
-FullName like @UserGroupMember
-and 
- managedentityrowid in
-(
-	select toplevelhostmanagedentityrowid from vmanagedentity where 
-	 managedentityrowid in (
-		select  targetmanagedentityrowid from vRelationship 
-			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.fS_SRU_ParseText2Table(@UserGroup,','))  
-			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
-			)
-			and  sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList)
-	)
-) 
-Group By Name
+select  Name FROM  dbo.FS_SPTC_GetComputerList (@UserGroup)     
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
@@ -2922,6 +2892,39 @@ End Function
           <Height>0.63492cm</Height>
           <Width>10.50002cm</Width>
           <Style>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox9">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>版本: 20140707-001</Value>
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <Color>Silver</Color>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox8</rd:DefaultName>
+          <Top>0.1257cm</Top>
+          <Left>0cm</Left>
+          <Height>0.49861cm</Height>
+          <Width>3.75cm</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
             <PaddingLeft>2pt</PaddingLeft>
             <PaddingRight>2pt</PaddingRight>
             <PaddingTop>2pt</PaddingTop>

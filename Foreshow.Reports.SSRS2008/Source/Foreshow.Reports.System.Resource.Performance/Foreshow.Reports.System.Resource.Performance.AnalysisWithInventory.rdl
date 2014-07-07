@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
-  <Description>作業系統效能及資源分析表</Description>
+  <Description>作業系統效能及資源分析表V: 20140704-002</Description>
   <Author>Foreshow</Author>
   <DataSources>
     <DataSource Name="DataWarehouseMain">
@@ -114,39 +114,9 @@ Join(Parameters!Servers.Value,",") )</Value>
       </Fields>
       <Query>
         <DataSourceName>DataWarehouseMain</DataSourceName>
-        <CommandText>DECLARE @UserGroupMember  as varchar(100) 
-select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
-
-declare @GroupList Table
-(
- ManagedEntityRowID int,
-ManagedEntityTypeRowID int,
-FullName nvarchar(max),
-DisplayName nvarchar(max)
-)
-
-insert into @GroupList
-exec FS_SRP_getGrouplist
-
-SELECT   '[ALL]' as Name
+        <CommandText>SELECT   '[ALL]' as Name
 UNION
-select  Name from vmanagedentity where
-name is not null and
-FullName like @UserGroupMember
-and 
- managedentityrowid in
-(
-	select toplevelhostmanagedentityrowid from vmanagedentity where 
-	 managedentityrowid in (
-		select  targetmanagedentityrowid from vRelationship 
-			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.fS_SRP_ParseText2Table(@UserGroup,','))  
-			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
-			)
-			and  sourcemanagedentityrowid in (select ManagedEntityRowID from @GroupList)
-	)
-) 
-Group By Name
+select  Name FROM  dbo.FS_SRP_GetComputerList (@UserGroup)     
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
@@ -2081,7 +2051,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
             </TablixMember>
           </TablixMembers>
         </TablixRowHierarchy>
+        <RepeatColumnHeaders>true</RepeatColumnHeaders>
         <RepeatRowHeaders>true</RepeatRowHeaders>
+        <FixedColumnHeaders>true</FixedColumnHeaders>
         <FixedRowHeaders>true</FixedRowHeaders>
         <DataSetName>PerformanceData</DataSetName>
         <Top>4.4887cm</Top>
@@ -2100,7 +2072,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>9.77095cm</Height>
+    <Height>7.33678cm</Height>
     <Style />
   </Body>
   <ReportParameters>
@@ -2753,6 +2725,39 @@ End Function
           <Height>0.63492cm</Height>
           <Width>10.5cm</Width>
           <Style>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox8">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>版本: 20140704-002</Value>
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <Color>LightGrey</Color>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox8</rd:DefaultName>
+          <Top>0.1257cm</Top>
+          <Left>0cm</Left>
+          <Height>0.49861cm</Height>
+          <Width>3.75cm</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
             <PaddingLeft>2pt</PaddingLeft>
             <PaddingRight>2pt</PaddingRight>
             <PaddingTop>2pt</PaddingTop>

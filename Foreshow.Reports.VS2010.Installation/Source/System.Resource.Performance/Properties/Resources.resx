@@ -124,6 +124,9 @@
   <data name="FS_SRP_Analysis_InventoryReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_srp_analysis_inventoryreport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
+  <data name="FS_SRP_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fs_srp_getcomputerlist.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
   <data name="FS_SRP_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_srp_getgrouplist.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>

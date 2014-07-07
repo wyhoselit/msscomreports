@@ -2514,7 +2514,7 @@ End Function
       </Style>
     </PageHeader>
     <PageFooter>
-      <Height>0.75cm</Height>
+      <Height>0.71487cm</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
@@ -2536,10 +2536,44 @@ End Function
               </Style>
             </Paragraph>
           </Paragraphs>
+          <Top>0in</Top>
           <Left>8.75cm</Left>
           <Height>0.63492cm</Height>
           <Width>10.50002cm</Width>
           <Style>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox8">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>版本: 20140704-001</Value>
+                  <Style>
+                    <FontSize>8pt</FontSize>
+                    <Color>LightGrey</Color>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox8</rd:DefaultName>
+          <Top>0.10813cm</Top>
+          <Left>0cm</Left>
+          <Height>0.49861cm</Height>
+          <Width>3.75cm</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
             <PaddingLeft>2pt</PaddingLeft>
             <PaddingRight>2pt</PaddingRight>
             <PaddingTop>2pt</PaddingTop>

@@ -53,20 +53,7 @@ SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
 
-  
-;WITH toplevelhost (toplevelhostmanagedentityrowid)
-AS 
-(
-select toplevelhostmanagedentityrowid from vmanagedentity WITH(NOLOCK) where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship WITH(NOLOCK) 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SRP_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null )
-	)
-	)
-)
+ 
 
 select 
 TopHost =  (select Name from vmanagedEntity TLH WITH(NOLOCK) where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID)
@@ -103,7 +90,7 @@ and (@UserGroup is NULL OR
 	 @UserGroup = '-1' OR
 	(
 	TopLevelHostManagedEntityRowID IN  ( 
-	select TopLevelHostManagedEntityRowId FROM   toplevelhost  )    
+	select TopLevelHostManagedEntityRowId FROM    FS_SRP_GetComputerList(@UserGroup)   )    
 	)
 
 )

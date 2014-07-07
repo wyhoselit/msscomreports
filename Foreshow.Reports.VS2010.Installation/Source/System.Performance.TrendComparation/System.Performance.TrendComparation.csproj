@@ -143,6 +143,7 @@
     <Content Include="Report.ico" />
     <Content Include="Resources\FS_SPTC_CPUReport.sql" />
     <Content Include="Resources\FS_SPTC_DISKReport.sql" />
+    <Content Include="Resources\FS_SPTC_GetComputerList.sql" />
     <Content Include="Resources\FS_SPTC_GetCPUInfo.sql" />
     <Content Include="Resources\FS_SPTC_GETDATE.sql" />
     <Content Include="Resources\FS_SPTC_GetGroupList.sql" />

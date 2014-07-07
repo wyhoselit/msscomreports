@@ -5,7 +5,7 @@ GO
 /*
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/05/14
+-- Date:		2014/07/7
 -- =============================================
 
 exec dbo.FS_SEA_EVENTS 
@@ -46,24 +46,6 @@ BEGIN
 	 IF @Error <> 0 GOTO QuitError
 
 
-
-Declare @TopLevelhost TABLE
-(
-	TopLevelHostManagedEntityRowId int
-) 
-
-insert into @TopLevelhost (TopLevelHostManagedEntityRowId)
-(
-select toplevelhostmanagedentityrowid from vmanagedentity where 
- managedentityrowid in (
-	select  targetmanagedentityrowid from vRelationship 
-		where( 
-		sourcemanagedentityrowid in (select int_value from dbo.FS_SEA_ParseText2Table(@UserGroup,',')) 
-		OR 
-		( @UserGroup='-1' or @UserGroup is null )
-		)
-   )
-)
 
 	 SELECT  
 		TopHost = (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID  FOR XML PATH('')  )  
@@ -110,7 +92,7 @@ select toplevelhostmanagedentityrowid from vmanagedentity where
 				 @UserGroup = '-1' OR
 				(
 				TopLevelHostManagedEntityRowID IN  ( 
-				select TopLevelHostManagedEntityRowId FROM   @TopLevelhost  )    
+				select TopLevelHostManagedEntityRowId FROM   dbo.FS_SEA_GetComputerList (@UserGroup)  )    
 				)
 			) 
 	 INNER JOIN vEventPublisher vep ON vep.EventPublisherRowId = ve.EventPublisherRowId  

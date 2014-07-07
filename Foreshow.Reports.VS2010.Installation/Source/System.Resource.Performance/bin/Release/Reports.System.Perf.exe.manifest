@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.30317" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.21162" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.System.Perf.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Perf.exe" size="1701888">
-      <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.30317" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Perf.exe" size="1702912">
+      <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.21162" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>2EiJ/p2e3CKJJNmFlAqDwd9JvPI=</dsig:DigestValue>
+        <dsig:DigestValue>uRLY33XZPIc/j6nCAmZL7hG6MVk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -131,6 +131,15 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
       <dsig:DigestValue>7pMhGWXZpg2N03pbHmV7c6kzB2U=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\FS_SRP_GetComputerList.sql" size="2825">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>y49PjCaVTny2sQV4TOp/yfIL8Wg=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

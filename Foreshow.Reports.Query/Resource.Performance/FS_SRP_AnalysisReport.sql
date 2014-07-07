@@ -6,11 +6,15 @@ GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
 /*
+EXEC FS_SRP_GetGroupList
+
 EXEC [dbo].[FS_SRP_AnalysisReport]
 		@StartDate = '2013/5/1',
 		@EndDate = '2013/5/30',
 		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
+--		@UserGroup='137', 
+		@UserGroup='4970', 
+--		@UserGroup='4970,4972', 
 		@Servers = '[ALL]',
 		@Aggregation = 'Daily'
 	

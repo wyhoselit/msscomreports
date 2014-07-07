@@ -194,7 +194,7 @@ namespace Foreshow.Reports.Install
             {
                 DateTime dt = DateTime.Now;
                 // TBD: Allow user supplied timestamp formatting.
-                toadd += dt.ToString() + ": ";
+                toadd += dt.ToString("yyyy/MM/dd HH:mm:ss.f") + ": ";
             }
 
             // Add the string

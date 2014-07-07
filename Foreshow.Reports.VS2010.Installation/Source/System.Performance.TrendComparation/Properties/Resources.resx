@@ -163,4 +163,7 @@
   <data name="伺服器_記憶體效能趨勢比較表" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\伺服器 記憶體效能趨勢比較表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="FS_SPTC_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fs_sptc_getcomputerlist.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
 </root>

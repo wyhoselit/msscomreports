@@ -69,20 +69,19 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
-        ///EXEC [dbo].[FS_SRP_Analysis_InventoryReport]
-        ///		@StartDate = &apos;2013/5/20&apos;,
-        ///		@EndDate = &apos;2013/5/27&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
-        ///		@Servers = &apos;[ALL]&apos;,
-        ///		@FilterDisk = &apos;ALL&apos;,
-        ///		@MemObject =&apos;Memory,Paging File&apos;,
-        ///		@MemCounter = &apos;% Committed Bytes In Use,PercentMemoryUsed&apos;,
-        ///		@Aggregation = &apos;Hourly&apos;
-        ///		
-        ///*/		
+        ///EXEC FS_SRP_GetGroupList
         ///
-        ///-- Date:		 [rest of string was truncated]&quot;;.
+        ///EXEC [dbo].[FS_SRP_Analysis_InventoryReport]
+        ///		@StartDate = &apos;2013/5/20&apos;
+        ///		,@EndDate = &apos;2013/5/27&apos;
+        ///		,@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;
+        ///--		,@UserGroup= &apos;137&apos;
+        ///		,@UserGroup= &apos;4887&apos;
+        ///--		,@UserGroup= &apos;313,1144&apos;
+        ///		,@Servers = &apos;[ALL]&apos;
+        ///		,@FilterDisk = &apos;ALL&apos;
+        ///		,@MemObject =&apos;Memory,Paging File&apos;
+        ///		,@MemCounter = &apos;% Committed B [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SRP_Analysis_InventoryReport {
             get {
@@ -99,23 +98,58 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
+        ///EXEC FS_SRP_GetGroupList
+        ///
         ///EXEC [dbo].[FS_SRP_AnalysisReport]
         ///		@StartDate = &apos;2013/5/1&apos;,
         ///		@EndDate = &apos;2013/5/30&apos;,
         ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGroup=&apos;137&apos;, 
+        ///--		@UserGroup=&apos;137&apos;, 
+        ///		@UserGroup=&apos;4970&apos;, 
+        ///--		@UserGroup=&apos;4970,4972&apos;, 
         ///		@Servers = &apos;[ALL]&apos;,
         ///		@Aggregation = &apos;Daily&apos;
         ///	
         ///	EXEC [dbo].[FS_SRP_AnalysisReport]
         ///		@StartDate = &apos;2013/12/1&apos;,
-        ///		@EndDate = &apos;2013/12/30&apos;,
-        ///		@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;,
-        ///		@UserGrou [rest of string was truncated]&quot;;.
+        ///		@End [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_SRP_AnalysisReport {
             get {
                 return ResourceManager.GetString("FS_SRP_AnalysisReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///exec FS_SRU_GetGroupList
+        ///SELECT * FROM [FS_SRP_GetComputerList] (
+        ///		--&apos;137&apos;
+        ///		&apos;4970,4972&apos; 
+        ///		-- &apos;521&apos;
+        ///		)
+        ///*/
+        ///-- Date:		2014/7/3
+        ///-- =============================================
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SRP_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SRP_GetComputerList;
+        ///GO
+        ///
+        ///
+        ///CREATE FUNCTION dbo.FS_SRP_GetComputerList
+        ///	(
+        ///	@UserGroup n [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SRP_GetComputerList {
+            get {
+                return ResourceManager.GetString("FS_SRP_GetComputerList", resourceCulture);
             }
         }
         
