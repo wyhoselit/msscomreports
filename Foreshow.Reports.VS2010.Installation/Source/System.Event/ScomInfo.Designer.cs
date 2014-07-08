@@ -267,9 +267,9 @@ namespace Foreshow.Reports.Install
             // 
             this.statusStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.statusmsg});
-            this.statusStrip1.Location = new System.Drawing.Point(0, 500);
+            this.statusStrip1.Location = new System.Drawing.Point(0, 511);
             this.statusStrip1.Name = "statusStrip1";
-            this.statusStrip1.Size = new System.Drawing.Size(717, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(792, 22);
             this.statusStrip1.TabIndex = 9;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -372,9 +372,9 @@ namespace Foreshow.Reports.Install
             | System.Windows.Forms.AnchorStyles.Right)));
             this.ViewLog.AutoSize = true;
             this.ViewLog.Controls.Add(this.txtLog);
-            this.ViewLog.Location = new System.Drawing.Point(323, 251);
+            this.ViewLog.Location = new System.Drawing.Point(323, 257);
             this.ViewLog.Name = "ViewLog";
-            this.ViewLog.Size = new System.Drawing.Size(391, 243);
+            this.ViewLog.Size = new System.Drawing.Size(466, 248);
             this.ViewLog.TabIndex = 70;
             this.ViewLog.TabStop = false;
             this.ViewLog.Text = "Log";
@@ -386,10 +386,10 @@ namespace Foreshow.Reports.Install
             | System.Windows.Forms.AnchorStyles.Right)));
             this.txtLog.BackColor = System.Drawing.SystemColors.InactiveCaption;
             this.txtLog.ForeColor = System.Drawing.SystemColors.InactiveCaptionText;
-            this.txtLog.Location = new System.Drawing.Point(0, 19);
+            this.txtLog.Location = new System.Drawing.Point(5, 19);
             this.txtLog.Name = "txtLog";
             this.txtLog.ReadOnly = true;
-            this.txtLog.Size = new System.Drawing.Size(388, 221);
+            this.txtLog.Size = new System.Drawing.Size(455, 226);
             this.txtLog.TabIndex = 20;
             this.txtLog.Text = "";
             this.txtLog.WordWrap = false;
@@ -414,7 +414,7 @@ namespace Foreshow.Reports.Install
             this.ViewSample.Controls.Add(this.slideshow);
             this.ViewSample.Location = new System.Drawing.Point(323, 3);
             this.ViewSample.Name = "ViewSample";
-            this.ViewSample.Size = new System.Drawing.Size(391, 242);
+            this.ViewSample.Size = new System.Drawing.Size(466, 248);
             this.ViewSample.TabIndex = 71;
             this.ViewSample.TabStop = false;
             this.ViewSample.Text = "Sample";
@@ -424,9 +424,9 @@ namespace Foreshow.Reports.Install
             this.slideshow.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.slideshow.Location = new System.Drawing.Point(0, 15);
+            this.slideshow.Location = new System.Drawing.Point(5, 15);
             this.slideshow.Name = "slideshow";
-            this.slideshow.Size = new System.Drawing.Size(388, 225);
+            this.slideshow.Size = new System.Drawing.Size(455, 231);
             this.slideshow.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.slideshow.TabIndex = 0;
             this.slideshow.TabStop = false;
@@ -434,6 +434,10 @@ namespace Foreshow.Reports.Install
             // 
             // tableLayoutPanel1
             // 
+            this.tableLayoutPanel1.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.tableLayoutPanel1.AutoScroll = true;
             this.tableLayoutPanel1.ColumnCount = 2;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Absolute, 320F));
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
@@ -446,7 +450,7 @@ namespace Foreshow.Reports.Install
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(717, 497);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(792, 508);
             this.tableLayoutPanel1.TabIndex = 72;
             // 
             // panel1
@@ -456,7 +460,7 @@ namespace Foreshow.Reports.Install
             this.panel1.Controls.Add(this.serialno);
             this.panel1.Controls.Add(this.UninstallReport);
             this.panel1.Controls.Add(this.InstallReport);
-            this.panel1.Location = new System.Drawing.Point(3, 251);
+            this.panel1.Location = new System.Drawing.Point(3, 257);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(299, 227);
             this.panel1.TabIndex = 73;
@@ -465,7 +469,7 @@ namespace Foreshow.Reports.Install
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(717, 522);
+            this.ClientSize = new System.Drawing.Size(792, 533);
             this.Controls.Add(this.tableLayoutPanel1);
             this.Controls.Add(this.statusStrip1);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));

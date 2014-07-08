@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Performance</ID>
-      <Version>7.1.0.96</Version>
+      <Version>7.1.0.100</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Performance</Name>
     <References>
@@ -96,7 +96,7 @@
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>作業系統效能分析表</Description>
+            <Description>作業系統效能分析表V: 20140708-001</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -206,7 +206,7 @@ select  Name FROM  dbo.FS_SRP_GetComputerList (@UserGroup)
 Order by Name</CommandText>
                   <QueryParameters>
                     <QueryParameter Name="@UserGroup">
-                      <Value>=Parameters!UserGroup.Value</Value>
+                      <Value>=Join(Parameters!UserGroup.Value,",")</Value>
                     </QueryParameter>
                   </QueryParameters>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -1524,7 +1524,7 @@ End Function</Code>
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20140704-001</Value>
+                            <Value>版本: 20140708-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>LightGrey</Color>
@@ -1969,7 +1969,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>作業系統效能分析表明細</Description>
+            <Description>作業系統效能分析表明細 V: 20140708-001</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DataWarehouseMain">
@@ -2079,7 +2079,7 @@ select  Name FROM  dbo.FS_SRP_GetComputerList (@UserGroup)
 Order by Name</CommandText>
                   <QueryParameters>
                     <QueryParameter Name="@UserGroup">
-                      <Value>=Parameters!UserGroup.Value</Value>
+                      <Value>=Join(Parameters!UserGroup.Value,",")</Value>
                     </QueryParameter>
                   </QueryParameters>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -3396,7 +3396,7 @@ End Function</Code>
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20140704-001</Value>
+                            <Value>版本: 20140708-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>

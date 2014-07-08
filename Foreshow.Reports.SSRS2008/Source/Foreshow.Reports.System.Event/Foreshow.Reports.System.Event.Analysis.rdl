@@ -25,7 +25,7 @@ select  Name FROM  dbo.FS_SEA_GetComputerList (@UserGroup)
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
-            <Value>=Parameters!UserGroup.Value</Value>
+            <Value>=Join(Parameters!UserGroup.Value,",")</Value>
           </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>

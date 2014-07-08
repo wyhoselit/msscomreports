@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.66</Version>
+      <Version>7.1.0.72</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -133,7 +133,7 @@ select  Name FROM  dbo.FS_SEA_GetComputerList (@UserGroup)
 Order by Name</CommandText>
                   <QueryParameters>
                     <QueryParameter Name="@UserGroup">
-                      <Value>=Parameters!UserGroup.Value</Value>
+                      <Value>=Join(Parameters!UserGroup.Value,",")</Value>
                     </QueryParameter>
                   </QueryParameters>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>

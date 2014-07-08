@@ -100,7 +100,7 @@ select  Name FROM  dbo.FS_SRU_GetComputerList (@UserGroup)
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
-            <Value>=Parameters!UserGroup.Value</Value>
+            <Value>=Join(Parameters!UserGroup.Value,",")</Value>
           </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -2190,7 +2190,7 @@ from t</CommandText>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140704-001</Value>
+                  <Value>版本: 20140707-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>
