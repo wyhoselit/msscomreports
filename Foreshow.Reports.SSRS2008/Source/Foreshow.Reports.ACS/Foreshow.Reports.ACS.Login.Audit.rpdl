@@ -1,7 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ParameterBlock xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings" columns="4">
   <Controls xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
-    <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+    <Control rowSpan="5" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
       <ReportParameters>
         <ReportParameter name="TimeZone" binding="TimeZone">
           <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
@@ -49,7 +49,7 @@
         </ReportParameter>
       </ReportParameters>
     </Control>
-    <Control rowSpan="3" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+    <Control rowSpan="4" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
       <ReportParameters>
         <ReportParameter name="LoginType">
           <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.LoginType</Prompt>
@@ -63,7 +63,7 @@
         </ReportParameter>
       </ReportParameters>
     </Control>
-    <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1">
+    <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1" rowSpan="2">
       <ReportParameters>
         <ReportParameter name="Default_NumList">
           <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Default_NumList</Prompt>
@@ -74,6 +74,13 @@
       <ReportParameters>
         <ReportParameter name="UserAccount">
           <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccount</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="UserAccountExclude">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccountExclude</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>

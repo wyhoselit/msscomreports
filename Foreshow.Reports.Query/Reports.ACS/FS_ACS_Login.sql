@@ -9,16 +9,22 @@ GO
 -- Author:		<Foreshow,Slowhand>
 -- Date:		2014/4/14
 /*
-
+select top 100 * from AdtServer.dvAll5 with ( NOLOCK ) where eventid in (528, 540 ,4624)
 EXEC	 [dbo].[FS_ACS_Login]
 		@StartDate =  '2012/10/5' --dateadd(dd,-2,getdate())
 		,@EndDate =  '2012/10/6' --dateadd(dd,0,getdate())
 		,@EventMachine = NULL
 		,@User_SID =   NULL -- '' --  '[N/A]' --'%18'--'<ALL>' -- N'%18' '%500'
 		,@UserDomain =  NULL -- 'NT%' -- NULL --'NT AUTHORITY'
-		,@UserAccount =  'Admin%,system' --NULL --  'ANO%' -- NULL -- 'a___p,c_____p,system'
-	,@LoginType  = NULL
-	,@maxrow = 100
+		,@UserAccount =  '%[^$]'
+		--,@UserAccount =   'Admin%,system' 
+		--,@UserAccount =  NULL
+		--,@UserAccount =   'ANO%' -- 'a___p,c_____p,system'
+	    --,@UserAccountExclude = NULL
+		,@UserAccountExclude = 'administrator,ANONYMOUS LOGON'
+		,@LoginType  = NULL
+		,@maxrow = 100
+		
 */
 
 -- =============================================
@@ -39,6 +45,7 @@ ALTER
 	@user_SID nvarchar(max) = Null,
 	@UserDomain nvarchar(max) = Null,
 	@UserAccount nvarchar(max) = NULL,
+	@UserAccountExclude nvarchar(max) = NULL,
 	@LoginType nvarchar(max) = NULL,
 	@maxrow int = NULL
 WITH ENCRYPTION 
@@ -67,9 +74,6 @@ SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
 Declare @localZoneOffset int
 SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 
---Convert to UTC Time
--- set @StartDate = Dateadd(minute,@TimeZoneOffset ,@StartDate)
--- set @EndDate = Dateadd(minute,@TimeZoneOffset,@EndDate)
 --528, 540 ,4624
 /*
 select * from AdtServer.dvHeader where 
@@ -81,7 +85,7 @@ select * from AdtServer.dvHeader where
 		
 --Print @StartDate
 --Print @EndDate
---528,538,551
+--528
 
 SELECT         
     AgentMachine
@@ -105,7 +109,7 @@ SELECT
 	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserAccount,',') userAccount
 	CROSS
 	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserDomain,',') userDomain
-		CROSS
+	CROSS
 		APPLY dbo.FS_ACS_DelimitedSplit8K(@EventMachine,',') MachineFilter
 WHERE 
 (        
@@ -124,7 +128,20 @@ WHERE
 				or @LoginType = '-1'
 				or String01 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
 				)
+	AND
+	 (
+		@UserAccountExclude = ''
+		or @UserAccountExclude is null
+		or 
+		case
+				when charindex('@', ( case when len(eventid) =3 then PrimaryUser else TargetUser end)  )> 0
+				 then left( (case when len(eventid) =3 then PrimaryUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then PrimaryUser else TargetUser end))-1)
+				else ( case when len(eventid) =3 then PrimaryUser else TargetUser end)
+			end
+			 NOT in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+	 )
 ) -- Event
+
 	AND
 	(
 		(
@@ -203,7 +220,18 @@ WHERE
 				CHARINDEX('<ALL>', @LoginType) > 0 
 				or String01 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
 				)
-	--and right(ClientUser,1) <>'$'
+	AND
+	 (
+		@UserAccountExclude = ''
+		or @UserAccountExclude is null
+		or 
+		case
+				when charindex('@', ( case when len(eventid) =3 then ClientUser else TargetUser end)  )> 0
+				 then left( (case when len(eventid) =3 then ClientUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else TargetUser end))-1)
+				else ( case when len(eventid) =3 then ClientUser else TargetUser end)
+			end
+		NOT  in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+	 )
 ) -- Event
 	AND
 	(
@@ -240,7 +268,7 @@ WHERE
 	)
 
 UNION 
---4624,4634,4647
+--4624
 SELECT         
     AgentMachine
 	, EventMachine
@@ -282,7 +310,19 @@ WHERE
 				or @LoginType = '-1'
 				or String02 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
 				)
-	--and right( targetUser,1) <>'$'
+	AND
+	 
+	 (
+		@UserAccountExclude = ''
+		or @UserAccountExclude is null
+		or 
+		case
+				when charindex('@', ( case when len(eventid) =3 then PrimaryUser else TargetUser end)  )> 0
+				 then left( (case when len(eventid) =3 then PrimaryUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then PrimaryUser else TargetUser end))-1)
+				else ( case when len(eventid) =3 then PrimaryUser else TargetUser end)
+			end
+			NOT	in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+	 )
 ) -- Event
 	AND
 	(

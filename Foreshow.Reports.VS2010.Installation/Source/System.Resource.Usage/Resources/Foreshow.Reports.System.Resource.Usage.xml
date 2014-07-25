@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Usage</ID>
-      <Version>7.1.0.218</Version>
+      <Version>7.1.0.270</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Usage</Name>
     <References>
@@ -26,6 +26,11 @@
         <Version>6.0.6278.0</Version>
         <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
       </Reference>
+      <Reference Alias="MWSLib">
+        <ID>Microsoft.Windows.Server.Library</ID>
+        <Version>6.0.7061.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
       <Reference Alias="Health">
         <ID>System.Health.Library</ID>
         <Version>6.0.6278.0</Version>
@@ -38,6 +43,135 @@
       </Reference>
     </References>
   </Manifest>
+  <Presentation>
+    <Views>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.Analysis" Accessibility="Public" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="1" Rows="3">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.CPU" />
+          <Cell Row="2" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.MEMORY.Dashboard" />
+          <Cell Row="3" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.Disk" Accessibility="Public" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="1" Rows="2">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Discovery.LogicalDisk" />
+          <Cell Row="2" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.DiskUsage" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.NetworkBytesReceivedsec" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.Network.BytesSentsec" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.PerfUsage" Accessibility="Public" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="3">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.CPU" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Usage.MEM.PercentMemoryUsed" />
+          <Cell Row="2" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage" ColumnSpan="2" />
+          <Cell Row="3" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Dashboard.DiskUsage" ColumnSpan="2" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Discovery.LogicalDisk" Accessibility="Internal" Enabled="true" Target="MWSLib!Microsoft.Windows.Server.LogicalDisk" TypeID="SC!Microsoft.SystemCenter.InventoryViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.MEM.PercentMemoryUsed" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>Memory</Object>
+          <Counter>PercentMemoryUsed</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.MEM.PerCommittedBytesInUse" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>Paging File</Object>
+          <Counter>% Committed Bytes In Use</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.MEMORY.Dashboard" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.MEM.PercentMemoryUsed" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Usage.MEM.PerCommittedBytesInUse" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Perf.CPU" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>Processor%</Object>
+          <Counter>% Processor Time</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>LogicalDisk</Object>
+          <Counter>% Free Space</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>LogicalDisk</Object>
+          <Counter>Free Megabytes</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Perf.Network.BytesSentsec" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>Operations</Category>
+        <Criteria>
+          <Object>Network %</Object>
+          <Counter>Bytes Sent/sec</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Perf.NetworkBytesReceivedsec" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria>
+          <Object>Network %</Object>
+          <Counter>Bytes Received/sec</Counter>
+        </Criteria>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Usage.Usage" Accessibility="Public" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="1" Rows="3">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.CPU" />
+          <Cell Row="2" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.MEMORY.Dashboard" />
+          <Cell Row="3" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace" />
+        </PanelConfiguration>
+      </View>
+    </Views>
+    <Folders>
+      <Folder ID="Foreshow.Reports.System.Resource.Usage.View" Accessibility="Internal" ParentFolder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+    </Folders>
+    <FolderItems>
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.Analysis" Folder="Foreshow.Reports.System.Resource.Usage.View" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.Disk" Folder="Foreshow.Reports.System.Resource.Usage.View" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.DiskUsage" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.PerfUsage" Folder="Foreshow.Reports.System.Resource.Usage.View" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Discovery.LogicalDisk" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.MEM.PercentMemoryUsed" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.MEM.PerCommittedBytesInUse" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.MEMORY.Dashboard" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Perf.CPU" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Perf.Network.BytesSentsec" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Perf.NetworkBytesReceivedsec" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Usage.Usage" Folder="Foreshow.Reports.System.Resource.Usage.View" />
+    </FolderItems>
+  </Presentation>
   <Reporting>
     <ReportResources>
       <ReportResource ID="foreshow.png" Accessibility="Internal" MIMEType="image/png">
@@ -157,7 +291,7 @@
             <DataSources>
               <DataSource Name="DataWarehouseMain">
                 <DataSourceReference>Data Warehouse Main</DataSourceReference>
-                <rd:DataSourceID>28cc91b7-1585-47a8-8f0a-31d7b2e43758</rd:DataSourceID>
+                <rd:DataSourceID>e16a7244-33fa-4343-b167-445644aca933</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
             </DataSources>
@@ -3185,7 +3319,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <DataSources>
               <DataSource Name="DataWarehouseMain">
                 <DataSourceReference>Data Warehouse Main</DataSourceReference>
-                <rd:DataSourceID>b215a9b9-98d1-47dd-ac11-ebdbfcf7c146</rd:DataSourceID>
+                <rd:DataSourceID>e16a7244-33fa-4343-b167-445644aca933</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
             </DataSources>
@@ -6769,7 +6903,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <DataSources>
               <DataSource Name="DataWarehouseMain">
                 <DataSourceReference>Data Warehouse Main</DataSourceReference>
-                <rd:DataSourceID>28cc91b7-1585-47a8-8f0a-31d7b2e43758</rd:DataSourceID>
+                <rd:DataSourceID>e16a7244-33fa-4343-b167-445644aca933</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
             </DataSources>
@@ -9428,7 +9562,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <DataSources>
               <DataSource Name="DataWarehouseMain">
                 <DataSourceReference>Data Warehouse Main</DataSourceReference>
-                <rd:DataSourceID>e47ec983-78d4-4c63-9207-89f3f5300176</rd:DataSourceID>
+                <rd:DataSourceID>e16a7244-33fa-4343-b167-445644aca933</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
             </DataSources>
@@ -13726,7 +13860,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                     </TablixColumns>
                     <TablixRows>
                       <TablixRow>
-                        <Height>0.6cm</Height>
+                        <Height>0.67937cm</Height>
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
@@ -14446,7 +14580,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>Total</Value>
+                                        <Value>Usage</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontWeight>Bold</FontWeight>
@@ -14482,7 +14616,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>Usage</Value>
+                                        <Value>Total</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontWeight>Bold</FontWeight>
@@ -15236,7 +15370,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>=FormatNumber((Fields!DISK_SIZEMB.Value/1024),0)</Value>
+                                        <Value>=iif(IsNumeric(Fields!DISK_USAGEMB.Value),FormatNumber(Fields!DISK_USAGEMB.Value/1024,1) ,"")</Value>
                                         <Style>
                                           <FontFamily>Tahoma</FontFamily>
                                         </Style>
@@ -15271,7 +15405,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>=iif(IsNumeric(Fields!DISK_USAGEMB.Value),FormatNumber(Fields!DISK_USAGEMB.Value/1024,1) ,"")</Value>
+                                        <Value>=FormatNumber((Fields!DISK_SIZEMB.Value/1024),0)</Value>
                                         <Style>
                                           <FontFamily>Tahoma</FontFamily>
                                         </Style>
@@ -15337,9 +15471,14 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <FixedColumnHeaders>true</FixedColumnHeaders>
                   <FixedRowHeaders>true</FixedRowHeaders>
                   <DataSetName>PerformanceData</DataSetName>
+                  <SortExpressions>
+                    <SortExpression>
+                      <Value>=Fields!TopHost.Value</Value>
+                    </SortExpression>
+                  </SortExpressions>
                   <Top>4.4887cm</Top>
                   <Left>0cm</Left>
-                  <Height>1.8cm</Height>
+                  <Height>1.87937cm</Height>
                   <Width>28cm</Width>
                   <ZIndex>2</ZIndex>
                   <Visibility>
@@ -15353,7 +15492,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   </Style>
                 </Tablix>
               </ReportItems>
-              <Height>9.77095cm</Height>
+              <Height>6.7547cm</Height>
               <Style />
             </Body>
             <ReportParameters>
@@ -16002,6 +16141,7 @@ End Function
                       </Paragraph>
                     </Paragraphs>
                     <rd:DefaultName>textbox20</rd:DefaultName>
+                    <Top>0in</Top>
                     <Left>17.21748cm</Left>
                     <Height>0.63492cm</Height>
                     <Width>10.5cm</Width>
@@ -16019,9 +16159,10 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20140704-001</Value>
+                            <Value>版本: 20140711-001</Value>
                             <Style>
-                              <Color>Silver</Color>
+                              <FontSize>8pt</FontSize>
+                              <Color>LightGrey</Color>
                             </Style>
                           </TextRun>
                         </TextRuns>
@@ -16029,9 +16170,9 @@ End Function
                       </Paragraph>
                     </Paragraphs>
                     <rd:DefaultName>Textbox8</rd:DefaultName>
-                    <Top>0.075cm</Top>
-                    <Left>0cm</Left>
-                    <Height>0.6cm</Height>
+                    <Top>0.1257cm</Top>
+                    <Left>0.06cm</Left>
+                    <Height>0.49861cm</Height>
                     <Width>3.75cm</Width>
                     <ZIndex>1</ZIndex>
                     <Style>
@@ -23706,17 +23847,69 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>Windows 主機及伺服器資源使用日報表</Name>
           <Description>資源使用日報表，以小時為單位</Description>
         </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.Analysis">
+          <Name>Windows 主機及伺服器資源統計表</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.Disk">
+          <Name>Windows 伺服器磁碟空間使用資源統計表</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.DiskUsage">
+          <Name>Disk Usage</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage">
+          <Name>Network Usage</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.PerfUsage">
+          <Name>Windows 作業系統效能使用率統計表</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Discovery.LogicalDisk">
+          <Name>磁碟可用空間</Name>
+        </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Disk">
           <Name>Windows 伺服器磁碟空間使用資源統計表</Name>
           <Description>伺服器磁碟空間使用資源統計表</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.MEM.PercentMemoryUsed">
+          <Name>實際記憶體使用率</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.MEM.PerCommittedBytesInUse">
+          <Name>Committed Bytes使用率</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.MEMORY.Dashboard">
+          <Name><![CDATA[記憶體使用率(%)]]></Name>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Monthly">
           <Name>Windows 主機及伺服器資源使用月報表</Name>
           <Description>資源使用報表，以日期為單位</Description>
         </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Perf.CPU">
+          <Name><![CDATA[CPU使用率(%)]]></Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Perf.DiskFreeSpace">
+          <Name><![CDATA[磁碟使用率(%) (100 - 剩餘空間%)]]></Name>
+          <Description><![CDATA[ 使用率(%)  = 100 - % FreeSpace]]></Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB">
+          <Name>剩餘空間(MB)(最後一次)</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Perf.Network.BytesSentsec">
+          <Name>Network Outbound Usage</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Perf.NetworkBytesReceivedsec">
+          <Name>Network Inbound Usage</Name>
+        </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.PerfUsageReport">
           <Name>Windows 作業系統效能使用率統計表</Name>
           <Description>作業系統效能使用率統計表</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Usage">
+          <Name>Windows 主機及伺服器資源使用日/週/月/年報表</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.View">
+          <Name>Foreshow報表-Windows 系統資源使用</Name>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Weekly">
           <Name>Windows 主機及伺服器資源使用週報表</Name>
@@ -23756,9 +23949,28 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 <maml:listItem>
                   <maml:para>Windows 伺服器磁碟空間使用資源統計表</maml:para>
                 </maml:listItem>
+                <maml:listItem>
+                  <maml:para>Windows 作業系統效能使用率統計表</maml:para>
+                </maml:listItem>
               </maml:list>
               <maml:para />
               <maml:para />
+              <maml:para />
+            </maml:section>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Configuration</maml:title>
+              <maml:para> 預設並沒有收集 Network Bytes Sent/Received/sec 自行啓用相關Rules 或 匯入以下相關MP</maml:para>
+              <maml:list>
+                <maml:listItem>
+                  <maml:para>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.xml</maml:para>
+                </maml:listItem>
+                <maml:listItem>
+                  <maml:para>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2008.xml</maml:para>
+                </maml:listItem>
+                <maml:listItem>
+                  <maml:para>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2010.xml</maml:para>
+                </maml:listItem>
+              </maml:list>
               <maml:para />
             </maml:section>
           </MamlContent>
@@ -23863,6 +24075,51 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
               <maml:para>伺服器： 可選者全部或個別電腦(可多選)</maml:para>
               <maml:para>磁碟過濾：可定義是否統計系統碟C:\或所有磁碟</maml:para>
               <maml:para>顯示統計數據：可選擇是否要顯示，每臺電腦的最大、最小或平均值</maml:para>
+            </maml:section>
+          </MamlContent>
+        </KnowledgeArticle>
+        <KnowledgeArticle ElementID="Foreshow.Reports.System.Resource.Usage.PerfUsageReport" Visible="true">
+          <MamlContent>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Summary</maml:title>
+              <maml:para>資料來源</maml:para>
+              <maml:para><![CDATA[• CPU Usage %]]></maml:para>
+              <maml:para><![CDATA[     Min = Avg (Daily Min(Processor*/% Processor Time))]]></maml:para>
+              <maml:para><![CDATA[     Max = Avg(Daily Max(Processor*/% Processor Time))]]></maml:para>
+              <maml:para><![CDATA[     Avg = Avg(Daily AVG(Processor*/% Processor Time))]]></maml:para>
+              <maml:para><![CDATA[ • Memory Usage %]]></maml:para>
+              <maml:para>     Min = Avg (Daily Min(Memory/PercentMemoryUsed))</maml:para>
+              <maml:para>     Max = Avg(Daily Max(Memory/PercentMemoryUsed))</maml:para>
+              <maml:para>     Avg = Avg(Daily AVG(Memory/PercentMemoryUsed))</maml:para>
+              <maml:para> • Network Inbound Usage(KB)</maml:para>
+              <maml:para>     Min = Avg (Daily Min(Network*/Bytes Received/sec))/1024</maml:para>
+              <maml:para>     Max =  Avg (Daily AVG(Network*/Bytes Received/sec))/1024</maml:para>
+              <maml:para>     Avg =  Avg (Daily MAX(Network*/Bytes Received/sec))/1024</maml:para>
+              <maml:para> • Network Inbound Usage(KB)</maml:para>
+              <maml:para>     Min = Avg (Daily Min(Network*/Bytes Sent/sec))/1024</maml:para>
+              <maml:para>     Max =  Avg (Daily AVG(Network*/Bytes Sent/sec))/1024</maml:para>
+              <maml:para>     Avg =  Avg (Daily MAX(Network*/Bytes Sent/sec))/1024</maml:para>
+              <maml:para />
+              <maml:para>• Disk Usage（GB)</maml:para>
+              <maml:para><![CDATA[      SUM( Usage = 最後一次收集 (100-LogicalDisk\Freespace %) * (LogicalDisk\Free Megabytes) / (LogicalDisk\Freespace %)/ 1024]]></maml:para>
+              <maml:para />
+              <maml:para>• Disk Total（GB) </maml:para>
+              <maml:para>      SUM(Total = 最後一次收集 ( (LogicalDisk\Free Megabytes) + Usage )/ 1024</maml:para>
+              <maml:para />
+              <maml:para>• SCOM DW 資料 為每天整理過的最高/平均/最小 資料 </maml:para>
+              <maml:para />
+            </maml:section>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Configuration</maml:title>
+              <maml:para> 其他可過濾條件介紹</maml:para>
+              <maml:para>時間： 可選者相對（只有在 SCOM 平台）或絕對起訖時間</maml:para>
+              <maml:para>電腦群組： 可選者全部或個別群組(可多選)</maml:para>
+              <maml:para>伺服器： 可選者全部或個別電腦(可多選)</maml:para>
+              <maml:para />
+              <maml:para> • 預設並沒有收集Network Bytes Sent/Received/sec 自行啓用相關Rules 或 匯入以下相關MP</maml:para>
+              <maml:para> • Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.xml</maml:para>
+              <maml:para> • Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2008.xml</maml:para>
+              <maml:para> • Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2010.xml</maml:para>
             </maml:section>
           </MamlContent>
         </KnowledgeArticle>

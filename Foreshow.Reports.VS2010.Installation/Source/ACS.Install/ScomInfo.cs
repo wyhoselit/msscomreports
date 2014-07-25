@@ -68,7 +68,7 @@ namespace Foreshow.Reports.Install
                     {authRSWebRadio, LoginType.WebForm}
                 };
             _myLogger.ReverseOrder = false; // Append new items
-            _myLogger.Timestamp = false; // No timestamp
+            _myLogger.Timestamp = true; // No timestamp
 
             //txtLog.ScrollBars = ScrollBars.Both; // use scroll bars; no text wrapping
             txtLog.MaxLength = _myLogger.MaxChars + 100;

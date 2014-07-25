@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>7.1.0.311</Version>
+      <Version>7.1.0.328</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -29957,7 +29957,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <DataSources>
               <DataSource Name="dataSource1">
                 <DataSourceReference>/FSAudit</DataSourceReference>
-                <rd:DataSourceID>463e2fcd-0f79-4345-a11e-484416824447</rd:DataSourceID>
+                <rd:DataSourceID>a3a8fbba-fa46-4ee8-a49f-ec79780b37b2</rd:DataSourceID>
                 <rd:SecurityType>None</rd:SecurityType>
               </DataSource>
             </DataSources>
@@ -50978,7 +50978,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
       <Report ID="Foreshow.Reports.ACS.Login.Audit" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Server.Computer">
         <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
           <Controls>
-            <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+            <Control rowSpan="5" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
               <ReportParameters>
                 <ReportParameter name="TimeZone" binding="TimeZone">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
@@ -51026,7 +51026,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="3" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="4" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="LoginType">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.LoginType</Prompt>
@@ -51040,7 +51040,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1">
+            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" columnSpan="1" rowSpan="2">
               <ReportParameters>
                 <ReportParameter name="Default_NumList">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Default_NumList</Prompt>
@@ -51054,11 +51054,18 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
+            <Control columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+              <ReportParameters>
+                <ReportParameter name="UserAccountExclude">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserAccountExclude</Prompt>
+                </ReportParameter>
+              </ReportParameters>
+            </Control>
           </Controls>
         </ParameterBlock>
         <Definition>
           <Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
-            <Description>Windows 網域內帳號登入稽核紀錄</Description>
+            <Description>Windows 網域內帳號登入稽核紀錄20140723002</Description>
             <Author>Foreshow</Author>
             <DataSources>
               <DataSource Name="DB_Audit">
@@ -51069,10 +51076,10 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
               <DataSource Name="FSACSDB">
                 <ConnectionProperties>
                   <DataProvider>SQL</DataProvider>
-                  <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";Integrated Security=SSPI"</ConnectString>
+                  <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";Integrated Security=SSPI;"</ConnectString>
                 </ConnectionProperties>
                 <rd:DataSourceID>a001ffbf-9d42-4d45-a29d-8dbfcea44bca</rd:DataSourceID>
-                <rd:SecurityType>None</rd:SecurityType>
+                <rd:SecurityType>DataBase</rd:SecurityType>
               </DataSource>
             </DataSources>
             <DataSets>
@@ -51186,6 +51193,10 @@ Code.GetReportEndDate()
                     </QueryParameter>
                     <QueryParameter Name="@maxrow">
                       <Value>=Parameters!Default_NumList.Value</Value>
+                    </QueryParameter>
+                    <QueryParameter Name="@UserAccountExclude">
+                      <Value>=Parameters!UserAccountExclude.Value</Value>
+                      <rd:UserDefined>true</rd:UserDefined>
                     </QueryParameter>
                   </QueryParameters>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -51426,7 +51437,6 @@ order by [Desc]</CommandText>
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#efefef</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51466,7 +51476,6 @@ Code.GetReportStartDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#efefef</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51509,7 +51518,6 @@ Code.GetReportStartDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51550,7 +51558,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51592,7 +51599,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>White</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51626,7 +51632,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>White</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51669,7 +51674,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51704,7 +51708,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51746,7 +51749,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51780,7 +51782,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51823,7 +51824,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>White</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51858,7 +51858,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>White</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51900,7 +51899,6 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51933,7 +51931,80 @@ Code.GetReportEndDate()
                                     <Color>Silver</Color>
                                     <Style>Solid</Style>
                                   </Border>
-                                  <BackgroundColor>#dee3e7</BackgroundColor>
+                                  <VerticalAlign>Middle</VerticalAlign>
+                                  <PaddingLeft>2pt</PaddingLeft>
+                                  <PaddingRight>2pt</PaddingRight>
+                                  <PaddingTop>2pt</PaddingTop>
+                                  <PaddingBottom>2pt</PaddingBottom>
+                                </Style>
+                              </Textbox>
+                            </CellContents>
+                          </TablixCell>
+                        </TablixCells>
+                      </TablixRow>
+                      <TablixRow>
+                        <Height>0.6cm</Height>
+                        <TablixCells>
+                          <TablixCell>
+                            <CellContents>
+                              <Textbox Name="Textbox5">
+                                <CanGrow>true</CanGrow>
+                                <KeepTogether>true</KeepTogether>
+                                <Paragraphs>
+                                  <Paragraph>
+                                    <TextRuns>
+                                      <TextRun>
+                                        <Value>排除作業人員</Value>
+                                        <Style>
+                                          <FontFamily>PMingLiU</FontFamily>
+                                          <FontWeight>Bold</FontWeight>
+                                        </Style>
+                                      </TextRun>
+                                    </TextRuns>
+                                    <Style>
+                                      <TextAlign>Right</TextAlign>
+                                    </Style>
+                                  </Paragraph>
+                                </Paragraphs>
+                                <rd:DefaultName>Textbox5</rd:DefaultName>
+                                <Style>
+                                  <Border>
+                                    <Color>Silver</Color>
+                                    <Style>Solid</Style>
+                                  </Border>
+                                  <VerticalAlign>Middle</VerticalAlign>
+                                  <PaddingLeft>2pt</PaddingLeft>
+                                  <PaddingRight>2pt</PaddingRight>
+                                  <PaddingTop>2pt</PaddingTop>
+                                  <PaddingBottom>2pt</PaddingBottom>
+                                </Style>
+                              </Textbox>
+                            </CellContents>
+                          </TablixCell>
+                          <TablixCell>
+                            <CellContents>
+                              <Textbox Name="Textbox18">
+                                <CanGrow>true</CanGrow>
+                                <KeepTogether>true</KeepTogether>
+                                <Paragraphs>
+                                  <Paragraph>
+                                    <TextRuns>
+                                      <TextRun>
+                                        <Value>=Parameters!UserAccountExclude.Value</Value>
+                                        <Style>
+                                          <FontFamily>PMingLiU</FontFamily>
+                                        </Style>
+                                      </TextRun>
+                                    </TextRuns>
+                                    <Style />
+                                  </Paragraph>
+                                </Paragraphs>
+                                <rd:DefaultName>Textbox18</rd:DefaultName>
+                                <Style>
+                                  <Border>
+                                    <Color>Silver</Color>
+                                    <Style>Solid</Style>
+                                  </Border>
                                   <VerticalAlign>Middle</VerticalAlign>
                                   <PaddingLeft>2pt</PaddingLeft>
                                   <PaddingRight>2pt</PaddingRight>
@@ -51971,6 +52042,7 @@ Code.GetReportEndDate()
                           <TablixMember />
                           <TablixMember />
                           <TablixMember />
+                          <TablixMember />
                         </TablixMembers>
                         <DataElementName>Detail_Collection</DataElementName>
                         <DataElementOutput>Output</DataElementOutput>
@@ -51979,120 +52051,626 @@ Code.GetReportEndDate()
                     </TablixMembers>
                   </TablixRowHierarchy>
                   <DataSetName>Parameterlist</DataSetName>
-                  <Height>5.04444cm</Height>
+                  <Height>5.64444cm</Height>
                   <Width>27.75cm</Width>
                   <Style />
                 </Tablix>
-                <Textbox Name="textbox1">
-                  <CanGrow>true</CanGrow>
-                  <KeepTogether>true</KeepTogether>
-                  <Paragraphs>
-                    <Paragraph>
-                      <TextRuns>
-                        <TextRun>
-                          <Value>--- 沒有找到符合相關條件的事件!!!</Value>
-                          <Style>
-                            <FontFamily>PMingLiU</FontFamily>
-                            <FontSize>12pt</FontSize>
-                            <FontWeight>Bold</FontWeight>
-                            <Color>Red</Color>
-                          </Style>
-                        </TextRun>
-                      </TextRuns>
-                      <Style>
-                        <TextAlign>Center</TextAlign>
-                      </Style>
-                    </Paragraph>
-                  </Paragraphs>
-                  <Top>9.33115cm</Top>
-                  <Left>3.02727cm</Left>
-                  <Height>0.75cm</Height>
-                  <Width>24.72272cm</Width>
-                  <ZIndex>1</ZIndex>
-                  <Visibility>
-                    <Hidden>=iif(CountRows("AuditData")&gt;0,true,false)</Hidden>
-                  </Visibility>
-                  <DataElementOutput>NoOutput</DataElementOutput>
-                  <Style>
-                    <PaddingLeft>2pt</PaddingLeft>
-                    <PaddingRight>2pt</PaddingRight>
-                    <PaddingTop>2pt</PaddingTop>
-                    <PaddingBottom>2pt</PaddingBottom>
-                  </Style>
-                </Textbox>
-                <Tablix Name="LoginAuditList">
-                  <TablixBody>
-                    <TablixColumns>
-                      <TablixColumn>
-                        <Width>1.46665cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>4.71603cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>3.17175cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>2.90975cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>1.83401cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>3.41682cm</Width>
-                      </TablixColumn>
-                      <TablixColumn>
-                        <Width>10.23498cm</Width>
-                      </TablixColumn>
-                    </TablixColumns>
-                    <TablixRows>
-                      <TablixRow>
-                        <Height>1cm</Height>
-                        <TablixCells>
-                          <TablixCell>
-                            <CellContents>
-                              <Rectangle Name="rectangle2">
-                                <DataElementOutput>ContentsOnly</DataElementOutput>
-                                <ZIndex>14</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gray</BackgroundColor>
-                                  <FontFamily>新細明體</FontFamily>
-                                </Style>
-                              </Rectangle>
-                              <ColSpan>7</ColSpan>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                        </TablixCells>
-                      </TablixRow>
-                      <TablixRow>
-                        <Height>1cm</Height>
-                        <TablixCells>
-                          <TablixCell>
-                            <CellContents>
-                              <Rectangle Name="rectangle1">
-                                <ReportItems>
-                                  <Textbox Name="EventMachine">
+                <Rectangle Name="Rectangle3">
+                  <ReportItems>
+                    <Tablix Name="LoginAuditList">
+                      <TablixBody>
+                        <TablixColumns>
+                          <TablixColumn>
+                            <Width>1.46665cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>4.71603cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>3.17175cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>2.90975cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>1.83401cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>3.41682cm</Width>
+                          </TablixColumn>
+                          <TablixColumn>
+                            <Width>10.23498cm</Width>
+                          </TablixColumn>
+                        </TablixColumns>
+                        <TablixRows>
+                          <TablixRow>
+                            <Height>1cm</Height>
+                            <TablixCells>
+                              <TablixCell>
+                                <CellContents>
+                                  <Rectangle Name="rectangle2">
+                                    <DataElementOutput>ContentsOnly</DataElementOutput>
+                                    <ZIndex>14</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gray</BackgroundColor>
+                                      <FontFamily>新細明體</FontFamily>
+                                    </Style>
+                                  </Rectangle>
+                                  <ColSpan>7</ColSpan>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                            </TablixCells>
+                          </TablixRow>
+                          <TablixRow>
+                            <Height>1cm</Height>
+                            <TablixCells>
+                              <TablixCell>
+                                <CellContents>
+                                  <Rectangle Name="rectangle1">
+                                    <ReportItems>
+                                      <Textbox Name="EventMachine">
+                                        <CanGrow>true</CanGrow>
+                                        <ToggleImage>
+                                          <InitialState>true</InitialState>
+                                        </ToggleImage>
+                                        <KeepTogether>true</KeepTogether>
+                                        <Paragraphs>
+                                          <Paragraph>
+                                            <TextRuns>
+                                              <TextRun>
+                                                <Value>=Fields!EventMachine.Value</Value>
+                                                <Style>
+                                                  <FontWeight>Bold</FontWeight>
+                                                </Style>
+                                              </TextRun>
+                                            </TextRuns>
+                                            <Style />
+                                          </Paragraph>
+                                        </Paragraphs>
+                                        <Top>0.25cm</Top>
+                                        <Height>0.63492cm</Height>
+                                        <Width>13.75cm</Width>
+                                        <Style>
+                                          <PaddingLeft>2pt</PaddingLeft>
+                                          <PaddingRight>2pt</PaddingRight>
+                                          <PaddingTop>2pt</PaddingTop>
+                                          <PaddingBottom>2pt</PaddingBottom>
+                                        </Style>
+                                      </Textbox>
+                                      <Chart Name="CountEvents">
+                                        <ChartCategoryHierarchy>
+                                          <ChartMembers>
+                                            <ChartMember>
+                                              <Label />
+                                            </ChartMember>
+                                          </ChartMembers>
+                                        </ChartCategoryHierarchy>
+                                        <ChartSeriesHierarchy>
+                                          <ChartMembers>
+                                            <ChartMember>
+                                              <Label />
+                                            </ChartMember>
+                                            <ChartMember>
+                                              <Label />
+                                            </ChartMember>
+                                          </ChartMembers>
+                                        </ChartSeriesHierarchy>
+                                        <ChartData>
+                                          <ChartSeriesCollection>
+                                            <ChartSeries Name="Series1">
+                                              <ChartDataPoints>
+                                                <ChartDataPoint>
+                                                  <ChartDataPointValues>
+                                                    <Y>=Fields!EventMachineTotal.Value</Y>
+                                                  </ChartDataPointValues>
+                                                  <ChartDataLabel>
+                                                    <Style />
+                                                    <Label>=Fields!EventMachineTotal.Value</Label>
+                                                    <Visible>true</Visible>
+                                                  </ChartDataLabel>
+                                                  <Style>
+                                                    <Border>
+                                                      <Width>0.376pt</Width>
+                                                    </Border>
+                                                    <Color>SteelBlue</Color>
+                                                  </Style>
+                                                  <ChartMarker>
+                                                    <Size>6pt</Size>
+                                                    <Style />
+                                                  </ChartMarker>
+                                                </ChartDataPoint>
+                                              </ChartDataPoints>
+                                              <Type>Bar</Type>
+                                              <Subtype>PercentStacked</Subtype>
+                                              <Style />
+                                              <ChartEmptyPoints>
+                                                <Style />
+                                                <ChartMarker>
+                                                  <Style />
+                                                </ChartMarker>
+                                                <ChartDataLabel>
+                                                  <Style />
+                                                </ChartDataLabel>
+                                              </ChartEmptyPoints>
+                                              <CustomProperties>
+                                                <CustomProperty>
+                                                  <Name>PointWidth</Name>
+                                                  <Value>0.6</Value>
+                                                </CustomProperty>
+                                              </CustomProperties>
+                                              <ValueAxisName>Primary</ValueAxisName>
+                                              <CategoryAxisName>Primary</CategoryAxisName>
+                                              <ChartSmartLabel>
+                                                <CalloutLineColor>Black</CalloutLineColor>
+                                                <MinMovingDistance>0pt</MinMovingDistance>
+                                              </ChartSmartLabel>
+                                            </ChartSeries>
+                                            <ChartSeries Name="Series2">
+                                              <ChartDataPoints>
+                                                <ChartDataPoint>
+                                                  <ChartDataPointValues>
+                                                    <Y>=Fields!Total.Value - Fields!EventMachineTotal.Value</Y>
+                                                  </ChartDataPointValues>
+                                                  <ChartDataLabel>
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>SemiBold</FontWeight>
+                                                      <Color>DimGray</Color>
+                                                    </Style>
+                                                    <Label>=Fields!Total.Value - Fields!EventMachineTotal.Value</Label>
+                                                    <Visible>true</Visible>
+                                                  </ChartDataLabel>
+                                                  <Style>
+                                                    <Border>
+                                                      <Width>0.376pt</Width>
+                                                    </Border>
+                                                    <Color>Silver</Color>
+                                                  </Style>
+                                                  <ChartMarker>
+                                                    <Size>6pt</Size>
+                                                    <Style />
+                                                  </ChartMarker>
+                                                </ChartDataPoint>
+                                              </ChartDataPoints>
+                                              <Type>Bar</Type>
+                                              <Subtype>PercentStacked</Subtype>
+                                              <Style />
+                                              <ChartEmptyPoints>
+                                                <Style />
+                                                <ChartMarker>
+                                                  <Style />
+                                                </ChartMarker>
+                                                <ChartDataLabel>
+                                                  <Style />
+                                                </ChartDataLabel>
+                                              </ChartEmptyPoints>
+                                              <CustomProperties>
+                                                <CustomProperty>
+                                                  <Name>PointWidth</Name>
+                                                  <Value>0.6</Value>
+                                                </CustomProperty>
+                                              </CustomProperties>
+                                              <ValueAxisName>Primary</ValueAxisName>
+                                              <CategoryAxisName>Primary</CategoryAxisName>
+                                              <ChartSmartLabel>
+                                                <CalloutLineColor>Black</CalloutLineColor>
+                                                <MinMovingDistance>0pt</MinMovingDistance>
+                                              </ChartSmartLabel>
+                                            </ChartSeries>
+                                          </ChartSeriesCollection>
+                                        </ChartData>
+                                        <ChartAreas>
+                                          <ChartArea Name="Default">
+                                            <ChartCategoryAxes>
+                                              <ChartAxis Name="Primary">
+                                                <Style>
+                                                  <Border>
+                                                    <Style>None</Style>
+                                                    <Width>0.75pt</Width>
+                                                  </Border>
+                                                </Style>
+                                                <ChartAxisTitle>
+                                                  <Caption />
+                                                  <Style>
+                                                    <FontSize>8pt</FontSize>
+                                                  </Style>
+                                                </ChartAxisTitle>
+                                                <Margin>False</Margin>
+                                                <ChartMajorGridLines>
+                                                  <Enabled>False</Enabled>
+                                                  <Style>
+                                                    <Border>
+                                                      <Style>Solid</Style>
+                                                      <Width>0.75pt</Width>
+                                                    </Border>
+                                                  </Style>
+                                                  <Interval>NaN</Interval>
+                                                </ChartMajorGridLines>
+                                                <ChartMinorGridLines>
+                                                  <Enabled>False</Enabled>
+                                                  <Style>
+                                                    <Border>
+                                                      <Style>Solid</Style>
+                                                      <Width>0.75pt</Width>
+                                                    </Border>
+                                                  </Style>
+                                                  <Interval>NaN</Interval>
+                                                  <IntervalOffset>-1</IntervalOffset>
+                                                </ChartMinorGridLines>
+                                                <ChartMajorTickMarks>
+                                                  <Type>None</Type>
+                                                </ChartMajorTickMarks>
+                                                <ChartMinorTickMarks>
+                                                  <Type>None</Type>
+                                                </ChartMinorTickMarks>
+                                                <HideLabels>true</HideLabels>
+                                                <PreventFontShrink>true</PreventFontShrink>
+                                                <PreventFontGrow>true</PreventFontGrow>
+                                                <IncludeZero>false</IncludeZero>
+                                              </ChartAxis>
+                                              <ChartAxis Name="Secondary">
+                                                <Style>
+                                                  <FontSize>8pt</FontSize>
+                                                </Style>
+                                                <ChartAxisTitle>
+                                                  <Caption />
+                                                  <Style>
+                                                    <FontSize>8pt</FontSize>
+                                                  </Style>
+                                                </ChartAxisTitle>
+                                                <CrossAt>NaN</CrossAt>
+                                                <Location>Opposite</Location>
+                                                <Minimum>NaN</Minimum>
+                                                <Maximum>NaN</Maximum>
+                                              </ChartAxis>
+                                            </ChartCategoryAxes>
+                                            <ChartValueAxes>
+                                              <ChartAxis Name="Primary">
+                                                <Style>
+                                                  <Border>
+                                                    <Style>None</Style>
+                                                    <Width>0.75pt</Width>
+                                                  </Border>
+                                                </Style>
+                                                <ChartAxisTitle>
+                                                  <Caption />
+                                                  <Style>
+                                                    <FontSize>8pt</FontSize>
+                                                  </Style>
+                                                </ChartAxisTitle>
+                                                <Margin>True</Margin>
+                                                <ChartMajorGridLines>
+                                                  <Enabled>False</Enabled>
+                                                  <Style>
+                                                    <Border>
+                                                      <Style>Solid</Style>
+                                                      <Width>0.75pt</Width>
+                                                    </Border>
+                                                  </Style>
+                                                  <Interval>NaN</Interval>
+                                                </ChartMajorGridLines>
+                                                <ChartMinorGridLines>
+                                                  <Enabled>False</Enabled>
+                                                  <Style>
+                                                    <Border>
+                                                      <Style>Solid</Style>
+                                                      <Width>0.75pt</Width>
+                                                    </Border>
+                                                  </Style>
+                                                  <Interval>NaN</Interval>
+                                                </ChartMinorGridLines>
+                                                <ChartMajorTickMarks>
+                                                  <Type>None</Type>
+                                                </ChartMajorTickMarks>
+                                                <ChartMinorTickMarks>
+                                                  <Type>None</Type>
+                                                </ChartMinorTickMarks>
+                                                <Scalar>true</Scalar>
+                                                <Minimum>0</Minimum>
+                                                <HideLabels>true</HideLabels>
+                                                <PreventFontShrink>true</PreventFontShrink>
+                                                <PreventFontGrow>true</PreventFontGrow>
+                                                <IncludeZero>false</IncludeZero>
+                                              </ChartAxis>
+                                              <ChartAxis Name="Secondary">
+                                                <Style>
+                                                  <FontSize>8pt</FontSize>
+                                                </Style>
+                                                <ChartAxisTitle>
+                                                  <Caption />
+                                                  <Style>
+                                                    <FontSize>8pt</FontSize>
+                                                  </Style>
+                                                </ChartAxisTitle>
+                                                <CrossAt>NaN</CrossAt>
+                                                <Location>Opposite</Location>
+                                                <Minimum>NaN</Minimum>
+                                                <Maximum>NaN</Maximum>
+                                              </ChartAxis>
+                                            </ChartValueAxes>
+                                            <ChartThreeDProperties>
+                                              <ProjectionMode>Perspective</ProjectionMode>
+                                              <Rotation>0</Rotation>
+                                              <Inclination>0</Inclination>
+                                              <Shading>Simple</Shading>
+                                              <WallThickness>0</WallThickness>
+                                              <Clustered>true</Clustered>
+                                            </ChartThreeDProperties>
+                                            <Style>
+                                              <Border>
+                                                <Width>0.75pt</Width>
+                                              </Border>
+                                              <BackgroundColor>LightGrey</BackgroundColor>
+                                            </Style>
+                                          </ChartArea>
+                                        </ChartAreas>
+                                        <ChartLegends>
+                                          <ChartLegend Name="Default">
+                                            <Hidden>true</Hidden>
+                                            <Style>
+                                              <Border>
+                                                <Style>Solid</Style>
+                                                <Width>0.75pt</Width>
+                                              </Border>
+                                            </Style>
+                                            <Position>RightCenter</Position>
+                                            <Layout>Column</Layout>
+                                            <ChartLegendTitle>
+                                              <Caption />
+                                              <Style>
+                                                <FontSize>8pt</FontSize>
+                                                <FontWeight>Bold</FontWeight>
+                                                <TextAlign>Center</TextAlign>
+                                              </Style>
+                                            </ChartLegendTitle>
+                                            <AutoFitTextDisabled>true</AutoFitTextDisabled>
+                                          </ChartLegend>
+                                        </ChartLegends>
+                                        <ChartBorderSkin>
+                                          <Style>
+                                            <BackgroundColor>Gray</BackgroundColor>
+                                            <BackgroundGradientType>None</BackgroundGradientType>
+                                            <Color>White</Color>
+                                          </Style>
+                                        </ChartBorderSkin>
+                                        <ChartNoDataMessage Name="NoDataMessage">
+                                          <Caption>沒有可用資料</Caption>
+                                          <Style>
+                                            <BackgroundGradientType>None</BackgroundGradientType>
+                                            <TextAlign>General</TextAlign>
+                                            <VerticalAlign>Top</VerticalAlign>
+                                          </Style>
+                                        </ChartNoDataMessage>
+                                        <DataSetName>AuditData</DataSetName>
+                                        <Top>0.25cm</Top>
+                                        <Left>19.25cm</Left>
+                                        <Height>0.5cm</Height>
+                                        <Width>6.25cm</Width>
+                                        <ZIndex>1</ZIndex>
+                                        <CustomProperties>
+                                          <CustomProperty>
+                                            <Name>__Upgraded2005__</Name>
+                                            <Value>__Upgraded2005__</Value>
+                                          </CustomProperty>
+                                        </CustomProperties>
+                                        <Style />
+                                      </Chart>
+                                      <Textbox Name="textbox24">
+                                        <CanGrow>true</CanGrow>
+                                        <KeepTogether>true</KeepTogether>
+                                        <Paragraphs>
+                                          <Paragraph>
+                                            <TextRuns>
+                                              <TextRun>
+                                                <Value>總計</Value>
+                                                <Style>
+                                                  <FontFamily>PMingLiU</FontFamily>
+                                                  <FontSize>8pt</FontSize>
+                                                  <FontWeight>Bold</FontWeight>
+                                                  <Color>DimGray</Color>
+                                                </Style>
+                                              </TextRun>
+                                            </TextRuns>
+                                            <Style>
+                                              <TextAlign>Left</TextAlign>
+                                            </Style>
+                                          </Paragraph>
+                                        </Paragraphs>
+                                        <Top>0.25cm</Top>
+                                        <Left>25.5cm</Left>
+                                        <Height>0.50265cm</Height>
+                                        <Width>0.97885cm</Width>
+                                        <ZIndex>2</ZIndex>
+                                        <Style>
+                                          <PaddingLeft>2pt</PaddingLeft>
+                                          <PaddingRight>2pt</PaddingRight>
+                                          <PaddingTop>2pt</PaddingTop>
+                                          <PaddingBottom>2pt</PaddingBottom>
+                                        </Style>
+                                      </Textbox>
+                                      <Textbox Name="textbox15">
+                                        <CanGrow>true</CanGrow>
+                                        <KeepTogether>true</KeepTogether>
+                                        <Paragraphs>
+                                          <Paragraph>
+                                            <TextRuns>
+                                              <TextRun>
+                                                <Value>="小計:"+ FormatPercent( Fields!EventMachineTotal.Value/Fields!Total.Value,0)</Value>
+                                                <Style>
+                                                  <FontFamily>PMingLiU</FontFamily>
+                                                  <FontSize>8pt</FontSize>
+                                                  <FontWeight>Bold</FontWeight>
+                                                  <Color>SteelBlue</Color>
+                                                </Style>
+                                              </TextRun>
+                                            </TextRuns>
+                                            <Style>
+                                              <TextAlign>Right</TextAlign>
+                                            </Style>
+                                          </Paragraph>
+                                        </Paragraphs>
+                                        <rd:DefaultName>textbox15</rd:DefaultName>
+                                        <Top>0.25cm</Top>
+                                        <Left>17.25cm</Left>
+                                        <Height>0.50265cm</Height>
+                                        <Width>2cm</Width>
+                                        <ZIndex>3</ZIndex>
+                                        <Style>
+                                          <PaddingLeft>2pt</PaddingLeft>
+                                          <PaddingRight>2pt</PaddingRight>
+                                          <PaddingTop>2pt</PaddingTop>
+                                          <PaddingBottom>2pt</PaddingBottom>
+                                        </Style>
+                                      </Textbox>
+                                    </ReportItems>
+                                    <DataElementOutput>ContentsOnly</DataElementOutput>
+                                    <ZIndex>13</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                    </Style>
+                                  </Rectangle>
+                                  <ColSpan>7</ColSpan>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                            </TablixCells>
+                          </TablixRow>
+                          <TablixRow>
+                            <Height>0.63492cm</Height>
+                            <TablixCells>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox3">
                                     <CanGrow>true</CanGrow>
-                                    <ToggleImage>
-                                      <InitialState>true</InitialState>
-                                    </ToggleImage>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>=Fields!EventMachine.Value</Value>
+                                            <Value>編號</Value>
                                             <Style>
+                                              <FontFamily>新細明體</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>textbox3</rd:DefaultName>
+                                    <ZIndex>12</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox10">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>時間</Value>
+                                            <Style>
+                                              <FontFamily>新細明體</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>textbox10</rd:DefaultName>
+                                    <ZIndex>11</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox11">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>網域(主機)</Value>
+                                            <Style>
+                                              <FontFamily>新細明體</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>textbox11</rd:DefaultName>
+                                    <ZIndex>10</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox14">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>作業人員</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
                                               <FontWeight>Bold</FontWeight>
                                             </Style>
                                           </TextRun>
@@ -52100,347 +52678,174 @@ Code.GetReportEndDate()
                                         <Style />
                                       </Paragraph>
                                     </Paragraphs>
-                                    <Top>0.25cm</Top>
-                                    <Height>0.63492cm</Height>
-                                    <Width>13.75cm</Width>
+                                    <rd:DefaultName>textbox14</rd:DefaultName>
+                                    <ZIndex>9</ZIndex>
                                     <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
                                       <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
                                   </Textbox>
-                                  <Chart Name="CountEvents">
-                                    <ChartCategoryHierarchy>
-                                      <ChartMembers>
-                                        <ChartMember>
-                                          <Label />
-                                        </ChartMember>
-                                      </ChartMembers>
-                                    </ChartCategoryHierarchy>
-                                    <ChartSeriesHierarchy>
-                                      <ChartMembers>
-                                        <ChartMember>
-                                          <Label />
-                                        </ChartMember>
-                                        <ChartMember>
-                                          <Label />
-                                        </ChartMember>
-                                      </ChartMembers>
-                                    </ChartSeriesHierarchy>
-                                    <ChartData>
-                                      <ChartSeriesCollection>
-                                        <ChartSeries Name="Series1">
-                                          <ChartDataPoints>
-                                            <ChartDataPoint>
-                                              <ChartDataPointValues>
-                                                <Y>=Fields!EventMachineTotal.Value</Y>
-                                              </ChartDataPointValues>
-                                              <ChartDataLabel>
-                                                <Style />
-                                                <Label>=Fields!EventMachineTotal.Value</Label>
-                                                <Visible>true</Visible>
-                                              </ChartDataLabel>
-                                              <Style>
-                                                <Border>
-                                                  <Width>0.376pt</Width>
-                                                </Border>
-                                                <Color>SteelBlue</Color>
-                                              </Style>
-                                              <ChartMarker>
-                                                <Size>6pt</Size>
-                                                <Style />
-                                              </ChartMarker>
-                                            </ChartDataPoint>
-                                          </ChartDataPoints>
-                                          <Type>Bar</Type>
-                                          <Subtype>PercentStacked</Subtype>
-                                          <Style />
-                                          <ChartEmptyPoints>
-                                            <Style />
-                                            <ChartMarker>
-                                              <Style />
-                                            </ChartMarker>
-                                            <ChartDataLabel>
-                                              <Style />
-                                            </ChartDataLabel>
-                                          </ChartEmptyPoints>
-                                          <CustomProperties>
-                                            <CustomProperty>
-                                              <Name>PointWidth</Name>
-                                              <Value>0.6</Value>
-                                            </CustomProperty>
-                                          </CustomProperties>
-                                          <ValueAxisName>Primary</ValueAxisName>
-                                          <CategoryAxisName>Primary</CategoryAxisName>
-                                          <ChartSmartLabel>
-                                            <CalloutLineColor>Black</CalloutLineColor>
-                                            <MinMovingDistance>0pt</MinMovingDistance>
-                                          </ChartSmartLabel>
-                                        </ChartSeries>
-                                        <ChartSeries Name="Series2">
-                                          <ChartDataPoints>
-                                            <ChartDataPoint>
-                                              <ChartDataPointValues>
-                                                <Y>=Fields!Total.Value - Fields!EventMachineTotal.Value</Y>
-                                              </ChartDataPointValues>
-                                              <ChartDataLabel>
-                                                <Style>
-                                                  <FontSize>9pt</FontSize>
-                                                  <FontWeight>SemiBold</FontWeight>
-                                                  <Color>DimGray</Color>
-                                                </Style>
-                                                <Label>=Fields!Total.Value - Fields!EventMachineTotal.Value</Label>
-                                                <Visible>true</Visible>
-                                              </ChartDataLabel>
-                                              <Style>
-                                                <Border>
-                                                  <Width>0.376pt</Width>
-                                                </Border>
-                                                <Color>Silver</Color>
-                                              </Style>
-                                              <ChartMarker>
-                                                <Size>6pt</Size>
-                                                <Style />
-                                              </ChartMarker>
-                                            </ChartDataPoint>
-                                          </ChartDataPoints>
-                                          <Type>Bar</Type>
-                                          <Subtype>PercentStacked</Subtype>
-                                          <Style />
-                                          <ChartEmptyPoints>
-                                            <Style />
-                                            <ChartMarker>
-                                              <Style />
-                                            </ChartMarker>
-                                            <ChartDataLabel>
-                                              <Style />
-                                            </ChartDataLabel>
-                                          </ChartEmptyPoints>
-                                          <CustomProperties>
-                                            <CustomProperty>
-                                              <Name>PointWidth</Name>
-                                              <Value>0.6</Value>
-                                            </CustomProperty>
-                                          </CustomProperties>
-                                          <ValueAxisName>Primary</ValueAxisName>
-                                          <CategoryAxisName>Primary</CategoryAxisName>
-                                          <ChartSmartLabel>
-                                            <CalloutLineColor>Black</CalloutLineColor>
-                                            <MinMovingDistance>0pt</MinMovingDistance>
-                                          </ChartSmartLabel>
-                                        </ChartSeries>
-                                      </ChartSeriesCollection>
-                                    </ChartData>
-                                    <ChartAreas>
-                                      <ChartArea Name="Default">
-                                        <ChartCategoryAxes>
-                                          <ChartAxis Name="Primary">
-                                            <Style>
-                                              <Border>
-                                                <Style>None</Style>
-                                                <Width>0.75pt</Width>
-                                              </Border>
-                                            </Style>
-                                            <ChartAxisTitle>
-                                              <Caption />
-                                              <Style>
-                                                <FontSize>8pt</FontSize>
-                                              </Style>
-                                            </ChartAxisTitle>
-                                            <Margin>False</Margin>
-                                            <ChartMajorGridLines>
-                                              <Enabled>False</Enabled>
-                                              <Style>
-                                                <Border>
-                                                  <Style>Solid</Style>
-                                                  <Width>0.75pt</Width>
-                                                </Border>
-                                              </Style>
-                                              <Interval>NaN</Interval>
-                                            </ChartMajorGridLines>
-                                            <ChartMinorGridLines>
-                                              <Enabled>False</Enabled>
-                                              <Style>
-                                                <Border>
-                                                  <Style>Solid</Style>
-                                                  <Width>0.75pt</Width>
-                                                </Border>
-                                              </Style>
-                                              <Interval>NaN</Interval>
-                                              <IntervalOffset>-1</IntervalOffset>
-                                            </ChartMinorGridLines>
-                                            <ChartMajorTickMarks>
-                                              <Type>None</Type>
-                                            </ChartMajorTickMarks>
-                                            <ChartMinorTickMarks>
-                                              <Type>None</Type>
-                                            </ChartMinorTickMarks>
-                                            <HideLabels>true</HideLabels>
-                                            <PreventFontShrink>true</PreventFontShrink>
-                                            <PreventFontGrow>true</PreventFontGrow>
-                                            <IncludeZero>false</IncludeZero>
-                                          </ChartAxis>
-                                          <ChartAxis Name="Secondary">
-                                            <Style>
-                                              <FontSize>8pt</FontSize>
-                                            </Style>
-                                            <ChartAxisTitle>
-                                              <Caption />
-                                              <Style>
-                                                <FontSize>8pt</FontSize>
-                                              </Style>
-                                            </ChartAxisTitle>
-                                            <CrossAt>NaN</CrossAt>
-                                            <Location>Opposite</Location>
-                                            <Minimum>NaN</Minimum>
-                                            <Maximum>NaN</Maximum>
-                                          </ChartAxis>
-                                        </ChartCategoryAxes>
-                                        <ChartValueAxes>
-                                          <ChartAxis Name="Primary">
-                                            <Style>
-                                              <Border>
-                                                <Style>None</Style>
-                                                <Width>0.75pt</Width>
-                                              </Border>
-                                            </Style>
-                                            <ChartAxisTitle>
-                                              <Caption />
-                                              <Style>
-                                                <FontSize>8pt</FontSize>
-                                              </Style>
-                                            </ChartAxisTitle>
-                                            <Margin>True</Margin>
-                                            <ChartMajorGridLines>
-                                              <Enabled>False</Enabled>
-                                              <Style>
-                                                <Border>
-                                                  <Style>Solid</Style>
-                                                  <Width>0.75pt</Width>
-                                                </Border>
-                                              </Style>
-                                              <Interval>NaN</Interval>
-                                            </ChartMajorGridLines>
-                                            <ChartMinorGridLines>
-                                              <Enabled>False</Enabled>
-                                              <Style>
-                                                <Border>
-                                                  <Style>Solid</Style>
-                                                  <Width>0.75pt</Width>
-                                                </Border>
-                                              </Style>
-                                              <Interval>NaN</Interval>
-                                            </ChartMinorGridLines>
-                                            <ChartMajorTickMarks>
-                                              <Type>None</Type>
-                                            </ChartMajorTickMarks>
-                                            <ChartMinorTickMarks>
-                                              <Type>None</Type>
-                                            </ChartMinorTickMarks>
-                                            <Scalar>true</Scalar>
-                                            <Minimum>0</Minimum>
-                                            <HideLabels>true</HideLabels>
-                                            <PreventFontShrink>true</PreventFontShrink>
-                                            <PreventFontGrow>true</PreventFontGrow>
-                                            <IncludeZero>false</IncludeZero>
-                                          </ChartAxis>
-                                          <ChartAxis Name="Secondary">
-                                            <Style>
-                                              <FontSize>8pt</FontSize>
-                                            </Style>
-                                            <ChartAxisTitle>
-                                              <Caption />
-                                              <Style>
-                                                <FontSize>8pt</FontSize>
-                                              </Style>
-                                            </ChartAxisTitle>
-                                            <CrossAt>NaN</CrossAt>
-                                            <Location>Opposite</Location>
-                                            <Minimum>NaN</Minimum>
-                                            <Maximum>NaN</Maximum>
-                                          </ChartAxis>
-                                        </ChartValueAxes>
-                                        <ChartThreeDProperties>
-                                          <ProjectionMode>Perspective</ProjectionMode>
-                                          <Rotation>0</Rotation>
-                                          <Inclination>0</Inclination>
-                                          <Shading>Simple</Shading>
-                                          <WallThickness>0</WallThickness>
-                                          <Clustered>true</Clustered>
-                                        </ChartThreeDProperties>
-                                        <Style>
-                                          <Border>
-                                            <Width>0.75pt</Width>
-                                          </Border>
-                                          <BackgroundColor>LightGrey</BackgroundColor>
-                                        </Style>
-                                      </ChartArea>
-                                    </ChartAreas>
-                                    <ChartLegends>
-                                      <ChartLegend Name="Default">
-                                        <Hidden>true</Hidden>
-                                        <Style>
-                                          <Border>
-                                            <Style>Solid</Style>
-                                            <Width>0.75pt</Width>
-                                          </Border>
-                                        </Style>
-                                        <Position>RightCenter</Position>
-                                        <Layout>Column</Layout>
-                                        <ChartLegendTitle>
-                                          <Caption />
-                                          <Style>
-                                            <FontSize>8pt</FontSize>
-                                            <FontWeight>Bold</FontWeight>
-                                            <TextAlign>Center</TextAlign>
-                                          </Style>
-                                        </ChartLegendTitle>
-                                        <AutoFitTextDisabled>true</AutoFitTextDisabled>
-                                      </ChartLegend>
-                                    </ChartLegends>
-                                    <ChartBorderSkin>
-                                      <Style>
-                                        <BackgroundColor>Gray</BackgroundColor>
-                                        <BackgroundGradientType>None</BackgroundGradientType>
-                                        <Color>White</Color>
-                                      </Style>
-                                    </ChartBorderSkin>
-                                    <ChartNoDataMessage Name="NoDataMessage">
-                                      <Caption>沒有可用資料</Caption>
-                                      <Style>
-                                        <BackgroundGradientType>None</BackgroundGradientType>
-                                        <TextAlign>General</TextAlign>
-                                        <VerticalAlign>Top</VerticalAlign>
-                                      </Style>
-                                    </ChartNoDataMessage>
-                                    <DataSetName>AuditData</DataSetName>
-                                    <Top>0.25cm</Top>
-                                    <Left>19.25cm</Left>
-                                    <Height>0.5cm</Height>
-                                    <Width>6.25cm</Width>
-                                    <ZIndex>1</ZIndex>
-                                    <CustomProperties>
-                                      <CustomProperty>
-                                        <Name>__Upgraded2005__</Name>
-                                        <Value>__Upgraded2005__</Value>
-                                      </CustomProperty>
-                                    </CustomProperties>
-                                    <Style />
-                                  </Chart>
-                                  <Textbox Name="textbox24">
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox16">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>總計</Value>
+                                            <Value>事件代碼</Value>
+                                            <Style>
+                                              <FontFamily>新細明體</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <ZIndex>8</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox31">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>登入類型</Value>
                                             <Style>
                                               <FontFamily>PMingLiU</FontFamily>
-                                              <FontSize>8pt</FontSize>
+                                              <FontSize>9pt</FontSize>
                                               <FontWeight>Bold</FontWeight>
-                                              <Color>DimGray</Color>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <ZIndex>7</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="Textbox35">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>IP</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
+                                              <FontSize>9pt</FontSize>
+                                              <FontWeight>Bold</FontWeight>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>Textbox35</rd:DefaultName>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>Gainsboro</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                            </TablixCells>
+                          </TablixRow>
+                          <TablixRow>
+                            <Height>0.63492cm</Height>
+                            <TablixCells>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox43">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=RowNumber("LoginAuditList_EventMachine")</Value>
+                                            <Style />
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>textbox43</rd:DefaultName>
+                                    <ZIndex>5</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox28">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=FORMAT(CDate(Fields!CreationTime.Value), "yyyy/MM/dd HH:mm:ss")</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
                                             </Style>
                                           </TextRun>
                                         </TextRuns>
@@ -52449,31 +52854,102 @@ Code.GetReportEndDate()
                                         </Style>
                                       </Paragraph>
                                     </Paragraphs>
-                                    <Top>0.25cm</Top>
-                                    <Left>25.5cm</Left>
-                                    <Height>0.50265cm</Height>
-                                    <Width>0.97885cm</Width>
-                                    <ZIndex>2</ZIndex>
+                                    <rd:DefaultName>textbox28</rd:DefaultName>
+                                    <ZIndex>4</ZIndex>
                                     <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
                                       <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
                                   </Textbox>
-                                  <Textbox Name="textbox15">
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox42">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value>="小計:"+ FormatPercent( Fields!EventMachineTotal.Value/Fields!Total.Value,0)</Value>
+                                            <Value>=Fields!UserDomain.Value</Value>
                                             <Style>
                                               <FontFamily>PMingLiU</FontFamily>
-                                              <FontSize>8pt</FontSize>
-                                              <FontWeight>Bold</FontWeight>
-                                              <Color>SteelBlue</Color>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <ZIndex>3</ZIndex>
+                                    <DataElementOutput>Output</DataElementOutput>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="UserAccount">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=Fields!UserAccount.Value</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
+                                        <Style />
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>UserAccount</rd:DefaultName>
+                                    <ZIndex>2</ZIndex>
+                                    <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
+                                    </Style>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox29">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=Fields!EventId.Value</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
                                             </Style>
                                           </TextRun>
                                         </TextRuns>
@@ -52482,669 +52958,280 @@ Code.GetReportEndDate()
                                         </Style>
                                       </Paragraph>
                                     </Paragraphs>
-                                    <rd:DefaultName>textbox15</rd:DefaultName>
-                                    <Top>0.25cm</Top>
-                                    <Left>17.25cm</Left>
-                                    <Height>0.50265cm</Height>
-                                    <Width>2cm</Width>
-                                    <ZIndex>3</ZIndex>
+                                    <ZIndex>1</ZIndex>
+                                    <DataElementOutput>Output</DataElementOutput>
                                     <Style>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
                                       <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
                                   </Textbox>
-                                </ReportItems>
-                                <DataElementOutput>ContentsOnly</DataElementOutput>
-                                <ZIndex>13</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                </Style>
-                              </Rectangle>
-                              <ColSpan>7</ColSpan>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                        </TablixCells>
-                      </TablixRow>
-                      <TablixRow>
-                        <Height>0.63492cm</Height>
-                        <TablixCells>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox3">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>編號</Value>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox32">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=Fields!LoginTypeDesc.Value</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
                                         <Style>
-                                          <FontFamily>新細明體</FontFamily>
+                                          <TextAlign>Left</TextAlign>
                                         </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox3</rd:DefaultName>
-                                <ZIndex>12</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox10">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>時間</Value>
-                                        <Style>
-                                          <FontFamily>新細明體</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox10</rd:DefaultName>
-                                <ZIndex>11</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox11">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>網域(主機)</Value>
-                                        <Style>
-                                          <FontFamily>新細明體</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox11</rd:DefaultName>
-                                <ZIndex>10</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox14">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>作業人員</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                          <FontWeight>Bold</FontWeight>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox14</rd:DefaultName>
-                                <ZIndex>9</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox16">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>事件代碼</Value>
-                                        <Style>
-                                          <FontFamily>新細明體</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <ZIndex>8</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox31">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>登入類型</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                          <FontSize>9pt</FontSize>
-                                          <FontWeight>Bold</FontWeight>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <ZIndex>7</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="Textbox35">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>IP</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                          <FontSize>9pt</FontSize>
-                                          <FontWeight>Bold</FontWeight>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>Textbox35</rd:DefaultName>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>Gainsboro</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                        </TablixCells>
-                      </TablixRow>
-                      <TablixRow>
-                        <Height>0.63492cm</Height>
-                        <TablixCells>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox43">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=RowNumber("LoginAuditList_EventMachine")</Value>
-                                        <Style />
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox43</rd:DefaultName>
-                                <ZIndex>5</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox28">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=FORMAT(CDate(Fields!CreationTime.Value), "yyyy/MM/dd HH:mm:ss")</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <DataElementOutput>Output</DataElementOutput>
                                     <Style>
-                                      <TextAlign>Left</TextAlign>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox28</rd:DefaultName>
-                                <ZIndex>4</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox42">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=Fields!UserDomain.Value</Value>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="Textbox36">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=Fields!NetworkAddress.Value+":"+Fields!Port.Value</Value>
+                                            <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
+                                            </Style>
+                                          </TextRun>
+                                        </TextRuns>
                                         <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
+                                          <TextAlign>Left</TextAlign>
                                         </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <ZIndex>3</ZIndex>
-                                <DataElementOutput>Output</DataElementOutput>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="UserAccount">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=Fields!UserAccount.Value</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style />
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>UserAccount</rd:DefaultName>
-                                <ZIndex>2</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox29">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=Fields!EventId.Value</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>Textbox36</rd:DefaultName>
                                     <Style>
-                                      <TextAlign>Right</TextAlign>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <ZIndex>1</ZIndex>
-                                <DataElementOutput>Output</DataElementOutput>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox32">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=Fields!LoginTypeDesc.Value</Value>
+                                  </Textbox>
+                                </CellContents>
+                              </TablixCell>
+                            </TablixCells>
+                          </TablixRow>
+                          <TablixRow>
+                            <Height>0.63492cm</Height>
+                            <TablixCells>
+                              <TablixCell>
+                                <CellContents>
+                                  <Textbox Name="textbox30">
+                                    <CanGrow>true</CanGrow>
+                                    <KeepTogether>true</KeepTogether>
+                                    <Paragraphs>
+                                      <Paragraph>
+                                        <TextRuns>
+                                          <TextRun>
+                                            <Value>=FORMAT(Now, "yyyy/MM/dd HH:mm")</Value>
+                                            <Style />
+                                          </TextRun>
+                                        </TextRuns>
                                         <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
+                                          <TextAlign>Right</TextAlign>
                                         </Style>
-                                      </TextRun>
-                                    </TextRuns>
+                                      </Paragraph>
+                                    </Paragraphs>
+                                    <rd:DefaultName>textbox30</rd:DefaultName>
+                                    <ZIndex>6</ZIndex>
                                     <Style>
-                                      <TextAlign>Left</TextAlign>
+                                      <Border>
+                                        <Color>Silver</Color>
+                                        <Style>Solid</Style>
+                                      </Border>
+                                      <BackgroundColor>DarkGray</BackgroundColor>
+                                      <PaddingLeft>2pt</PaddingLeft>
+                                      <PaddingRight>2pt</PaddingRight>
+                                      <PaddingTop>2pt</PaddingTop>
+                                      <PaddingBottom>2pt</PaddingBottom>
                                     </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <DataElementOutput>Output</DataElementOutput>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="Textbox36">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=Fields!NetworkAddress.Value+":"+Fields!Port.Value</Value>
-                                        <Style>
-                                          <FontFamily>PMingLiU</FontFamily>
-                                        </Style>
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style>
-                                      <TextAlign>Left</TextAlign>
-                                    </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>Textbox36</rd:DefaultName>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>=Iif(RowNumber("LoginAuditList_EventMachine") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                            </CellContents>
-                          </TablixCell>
-                        </TablixCells>
-                      </TablixRow>
-                      <TablixRow>
-                        <Height>0.63492cm</Height>
-                        <TablixCells>
-                          <TablixCell>
-                            <CellContents>
-                              <Textbox Name="textbox30">
-                                <CanGrow>true</CanGrow>
-                                <KeepTogether>true</KeepTogether>
-                                <Paragraphs>
-                                  <Paragraph>
-                                    <TextRuns>
-                                      <TextRun>
-                                        <Value>=FORMAT(Now, "yyyy/MM/dd HH:mm")</Value>
-                                        <Style />
-                                      </TextRun>
-                                    </TextRuns>
-                                    <Style>
-                                      <TextAlign>Right</TextAlign>
-                                    </Style>
-                                  </Paragraph>
-                                </Paragraphs>
-                                <rd:DefaultName>textbox30</rd:DefaultName>
-                                <ZIndex>6</ZIndex>
-                                <Style>
-                                  <Border>
-                                    <Color>Silver</Color>
-                                    <Style>Solid</Style>
-                                  </Border>
-                                  <BackgroundColor>DarkGray</BackgroundColor>
-                                  <PaddingLeft>2pt</PaddingLeft>
-                                  <PaddingRight>2pt</PaddingRight>
-                                  <PaddingTop>2pt</PaddingTop>
-                                  <PaddingBottom>2pt</PaddingBottom>
-                                </Style>
-                              </Textbox>
-                              <ColSpan>7</ColSpan>
-                            </CellContents>
-                          </TablixCell>
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                          <TablixCell />
-                        </TablixCells>
-                      </TablixRow>
-                    </TablixRows>
-                  </TablixBody>
-                  <TablixColumnHierarchy>
-                    <TablixMembers>
-                      <TablixMember />
-                      <TablixMember />
-                      <TablixMember />
-                      <TablixMember />
-                      <TablixMember />
-                      <TablixMember />
-                      <TablixMember />
-                    </TablixMembers>
-                  </TablixColumnHierarchy>
-                  <TablixRowHierarchy>
-                    <TablixMembers>
-                      <TablixMember>
-                        <FixedData>true</FixedData>
-                        <KeepWithGroup>After</KeepWithGroup>
-                        <RepeatOnNewPage>true</RepeatOnNewPage>
-                        <KeepTogether>true</KeepTogether>
-                      </TablixMember>
-                      <TablixMember>
-                        <Group Name="LoginAuditList_EventMachine">
-                          <GroupExpressions>
-                            <GroupExpression>=Fields!EventMachine.Value</GroupExpression>
-                          </GroupExpressions>
-                        </Group>
-                        <SortExpressions>
-                          <SortExpression>
-                            <Value>=Fields!EventMachine.Value</Value>
-                          </SortExpression>
-                        </SortExpressions>
+                                  </Textbox>
+                                  <ColSpan>7</ColSpan>
+                                </CellContents>
+                              </TablixCell>
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                              <TablixCell />
+                            </TablixCells>
+                          </TablixRow>
+                        </TablixRows>
+                      </TablixBody>
+                      <TablixColumnHierarchy>
+                        <TablixMembers>
+                          <TablixMember />
+                          <TablixMember />
+                          <TablixMember />
+                          <TablixMember />
+                          <TablixMember />
+                          <TablixMember />
+                          <TablixMember />
+                        </TablixMembers>
+                      </TablixColumnHierarchy>
+                      <TablixRowHierarchy>
                         <TablixMembers>
                           <TablixMember>
+                            <FixedData>true</FixedData>
                             <KeepWithGroup>After</KeepWithGroup>
                             <RepeatOnNewPage>true</RepeatOnNewPage>
                             <KeepTogether>true</KeepTogether>
                           </TablixMember>
                           <TablixMember>
-                            <KeepWithGroup>After</KeepWithGroup>
-                            <RepeatOnNewPage>true</RepeatOnNewPage>
-                            <KeepTogether>true</KeepTogether>
-                          </TablixMember>
-                          <TablixMember>
-                            <Group Name="LoginAuditList_Details_Group">
-                              <DataElementName>Detail</DataElementName>
+                            <Group Name="LoginAuditList_EventMachine">
+                              <GroupExpressions>
+                                <GroupExpression>=Fields!EventMachine.Value</GroupExpression>
+                              </GroupExpressions>
                             </Group>
                             <SortExpressions>
-                              <SortExpression>
-                                <Value>=Fields!CreationTime.Value</Value>
-                              </SortExpression>
                               <SortExpression>
                                 <Value>=Fields!EventMachine.Value</Value>
                               </SortExpression>
                             </SortExpressions>
                             <TablixMembers>
                               <TablixMember>
-                                <Visibility>
-                                  <Hidden>=iif(isnothing(Parameters!Default_NumList.Value) 
+                                <KeepWithGroup>After</KeepWithGroup>
+                                <RepeatOnNewPage>true</RepeatOnNewPage>
+                                <KeepTogether>true</KeepTogether>
+                              </TablixMember>
+                              <TablixMember>
+                                <KeepWithGroup>After</KeepWithGroup>
+                                <RepeatOnNewPage>true</RepeatOnNewPage>
+                                <KeepTogether>true</KeepTogether>
+                              </TablixMember>
+                              <TablixMember>
+                                <Group Name="LoginAuditList_Details_Group">
+                                  <DataElementName>Detail</DataElementName>
+                                </Group>
+                                <SortExpressions>
+                                  <SortExpression>
+                                    <Value>=Fields!CreationTime.Value</Value>
+                                  </SortExpression>
+                                  <SortExpression>
+                                    <Value>=Fields!EventMachine.Value</Value>
+                                  </SortExpression>
+                                </SortExpressions>
+                                <TablixMembers>
+                                  <TablixMember>
+                                    <Visibility>
+                                      <Hidden>=iif(isnothing(Parameters!Default_NumList.Value) 
 , False,
 iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Value,true,False)
 )</Hidden>
-                                </Visibility>
+                                    </Visibility>
+                                  </TablixMember>
+                                </TablixMembers>
+                                <DataElementName>Detail_Collection</DataElementName>
+                                <DataElementOutput>Output</DataElementOutput>
+                                <KeepTogether>true</KeepTogether>
                               </TablixMember>
                             </TablixMembers>
-                            <DataElementName>Detail_Collection</DataElementName>
-                            <DataElementOutput>Output</DataElementOutput>
+                          </TablixMember>
+                          <TablixMember>
+                            <KeepWithGroup>Before</KeepWithGroup>
                             <KeepTogether>true</KeepTogether>
                           </TablixMember>
                         </TablixMembers>
-                      </TablixMember>
-                      <TablixMember>
-                        <KeepWithGroup>Before</KeepWithGroup>
-                        <KeepTogether>true</KeepTogether>
-                      </TablixMember>
-                    </TablixMembers>
-                  </TablixRowHierarchy>
-                  <DataSetName>AuditData</DataSetName>
-                  <Top>5.25cm</Top>
-                  <Height>3.90476cm</Height>
-                  <Width>27.74999cm</Width>
-                  <ZIndex>2</ZIndex>
-                  <Visibility>
-                    <Hidden>=iif(CountRows("AuditData")&gt;0,false,true)</Hidden>
-                  </Visibility>
-                  <DataElementOutput>NoOutput</DataElementOutput>
-                  <Style />
-                </Tablix>
+                      </TablixRowHierarchy>
+                      <DataSetName>AuditData</DataSetName>
+                      <Top>0.06378cm</Top>
+                      <Left>0.01615in</Left>
+                      <Height>3.90476cm</Height>
+                      <Width>27.74999cm</Width>
+                      <Visibility>
+                        <Hidden>=iif(CountRows("AuditData")&gt;0,false,true)</Hidden>
+                      </Visibility>
+                      <DataElementOutput>NoOutput</DataElementOutput>
+                      <Style />
+                    </Tablix>
+                    <Textbox Name="textbox1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>--- 沒有找到符合相關條件的事件!!!</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontSize>12pt</FontSize>
+                                <FontWeight>Bold</FontWeight>
+                                <Color>Red</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <Top>4.14493cm</Top>
+                      <Left>3.06829cm</Left>
+                      <Height>0.75cm</Height>
+                      <Width>24.72272cm</Width>
+                      <ZIndex>1</ZIndex>
+                      <Visibility>
+                        <Hidden>=iif(CountRows("AuditData")&gt;0,true,false)</Hidden>
+                      </Visibility>
+                      <DataElementOutput>NoOutput</DataElementOutput>
+                      <Style>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </ReportItems>
+                  <KeepTogether>true</KeepTogether>
+                  <Top>5.93716cm</Top>
+                  <Left>0cm</Left>
+                  <Height>4.89493cm</Height>
+                  <Width>27.79101cm</Width>
+                  <ZIndex>1</ZIndex>
+                  <Style>
+                    <Border>
+                      <Style>None</Style>
+                    </Border>
+                  </Style>
+                </Rectangle>
               </ReportItems>
-              <Height>10.32938cm</Height>
+              <Height>11.20251cm</Height>
               <Style />
             </Body>
             <ReportParameters>
@@ -53245,7 +53332,7 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -53361,6 +53448,16 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 </DefaultValue>
                 <AllowBlank>true</AllowBlank>
                 <Prompt>作業人員(多筆使用 , )</Prompt>
+              </ReportParameter>
+              <ReportParameter Name="UserAccountExclude">
+                <DataType>String</DataType>
+                <DefaultValue>
+                  <Values>
+                    <Value />
+                  </Values>
+                </DefaultValue>
+                <AllowBlank>true</AllowBlank>
+                <Prompt>排除作業人員(多筆使用 , )</Prompt>
               </ReportParameter>
               <ReportParameter Name="LoginType">
                 <DataType>String</DataType>
@@ -53754,6 +53851,38 @@ End Function
                         <Width>5.29101cm</Width>
                         <Style />
                       </Image>
+                      <Textbox Name="Textbox21">
+                        <CanGrow>true</CanGrow>
+                        <KeepTogether>true</KeepTogether>
+                        <Paragraphs>
+                          <Paragraph>
+                            <TextRuns>
+                              <TextRun>
+                                <Value>Version: 20140723002</Value>
+                                <Style>
+                                  <Color>LightGrey</Color>
+                                </Style>
+                              </TextRun>
+                            </TextRuns>
+                            <Style />
+                          </Paragraph>
+                        </Paragraphs>
+                        <rd:DefaultName>Textbox21</rd:DefaultName>
+                        <Top>0cm</Top>
+                        <Left>0cm</Left>
+                        <Height>0.6cm</Height>
+                        <Width>5.54271cm</Width>
+                        <ZIndex>1</ZIndex>
+                        <Style>
+                          <Border>
+                            <Style>None</Style>
+                          </Border>
+                          <PaddingLeft>2pt</PaddingLeft>
+                          <PaddingRight>2pt</PaddingRight>
+                          <PaddingTop>2pt</PaddingTop>
+                          <PaddingBottom>2pt</PaddingBottom>
+                        </Style>
+                      </Textbox>
                     </ReportItems>
                     <DataElementOutput>ContentsOnly</DataElementOutput>
                     <Height>2.08995cm</Height>
@@ -57648,7 +57777,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_For_Specified_Use">
           <Name>ISMS: 鑑證報告-特定使用者事件總覽</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.ISMS.Forensic.All_Events_With_Specified_Event_ID">
           <Name>ISMS: 鑑證報告-特定事件代碼總覽</Name>

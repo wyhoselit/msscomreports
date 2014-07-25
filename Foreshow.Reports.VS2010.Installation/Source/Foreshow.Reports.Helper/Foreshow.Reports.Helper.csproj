@@ -59,7 +59,9 @@
     <Compile Include="CommonExtensions.cs" />
     <Compile Include="CommonHelper.cs" />
     <Compile Include="DebugExtensions.cs" />
+    <Compile Include="EventLogHelper.cs" />
     <Compile Include="ICommonHelper.cs" />
+    <Compile Include="IEventHelper.cs" />
     <Compile Include="ILicenceHelper.cs" />
     <Compile Include="IRegistryHelper.cs" />
     <Compile Include="IReportingServiceHelper.cs" />

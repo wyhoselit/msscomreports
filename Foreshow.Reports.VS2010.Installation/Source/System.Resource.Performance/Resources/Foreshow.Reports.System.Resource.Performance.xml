@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Performance</ID>
-      <Version>7.1.0.100</Version>
+      <Version>7.1.0.105</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Performance</Name>
     <References>
@@ -38,6 +38,98 @@
       </Reference>
     </References>
   </Manifest>
+  <Presentation>
+    <Views>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Analysis.View" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="1" Rows="3">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Dashboard.Processor" />
+          <Cell Row="2" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Dashboard.Memory" />
+          <Cell Row="3" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Dashboard.LogicalDisk" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory.VIew" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="0" Rows="0">
+          <Cell Row="0" Column="0" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Dashboard.LogicalDisk" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="3" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.FreeSpace" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecRead" />
+          <Cell Row="1" Column="3" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecWrite" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Dashboard.Memory" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.AvailableMBytes" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.PagesSec" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Dashboard.Processor" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="2" Rows="1">
+          <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.ProcessorProcessorTime" />
+          <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Performance.Perf.System.ProcessorQueueLength" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.LogicalDisk.Info" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
+        <Category>MyDefaultCategory</Category>
+        <PanelConfiguration Columns="0" Rows="0">
+          <Cell Row="0" Column="0" />
+        </PanelConfiguration>
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecRead" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecWrite" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.FreeSpace" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.AvailableMBytes" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.PagesSec" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.ProcessorProcessorTime" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+      <View ID="Foreshow.Reports.System.Resource.Performance.Perf.System.ProcessorQueueLength" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.PerformanceViewType" Visible="false">
+        <Category>PerformanceCollection</Category>
+        <Criteria />
+      </View>
+    </Views>
+    <Folders>
+      <Folder ID="Foreshow.Reports.System.Resource.Performance.VIewFolder" Accessibility="Internal" ParentFolder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+    </Folders>
+    <FolderItems>
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Analysis.View" Folder="Foreshow.Reports.System.Resource.Performance.VIewFolder" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory.VIew" Folder="Foreshow.Reports.System.Resource.Performance.VIewFolder" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.LogicalDisk" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Memory" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Processor" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.LogicalDisk.Info" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecRead" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecWrite" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.FreeSpace" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.AvailableMBytes" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.PagesSec" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.ProcessorProcessorTime" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+      <FolderItem ElementID="Foreshow.Reports.System.Resource.Performance.Perf.System.ProcessorQueueLength" Folder="SC!Microsoft.SystemCenter.Monitoring.ViewFolder.Root" />
+    </FolderItems>
+  </Presentation>
   <Reporting>
     <ReportResources>
       <ReportResource ID="foreshow.png" Accessibility="Internal" MIMEType="image/png">
@@ -6994,9 +7086,65 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>作業系統效能分析表明細</Name>
           <Description>作業系統效能分析表明細</Description>
         </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Analysis.View">
+          <Name>作業系統效能分析表/明細</Name>
+          <Description />
+        </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory">
           <Name>作業系統效能及資源分析表</Name>
           <Description>作業系統效能及資源分析表</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory.VIew">
+          <Name>作業系統效能及資源分析表</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.LogicalDisk">
+          <Name>LogicalDisk</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Memory">
+          <Name>Memory</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Processor">
+          <Name>Processor</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.LogicalDisk.Info">
+          <Name>LogicalDisk</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecRead">
+          <Name>Avg. Disk sec/Read</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecWrite">
+          <Name>Avg. Disk sec/Write</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.FreeSpace">
+          <Name><![CDATA[% Free Space]]></Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.AvailableMBytes">
+          <Name>Available MBytes</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.PagesSec">
+          <Name>Pages/Sec</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.ProcessorProcessorTime">
+          <Name><![CDATA[% Processor Time]]></Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.System.ProcessorQueueLength">
+          <Name>Queue Length</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.VIewFolder">
+          <Name>Foreshow報表 - Windows 效能分析</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="logo.png">
           <Name>logo.png</Name>
@@ -7010,9 +7158,19 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <MamlContent>
             <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
               <maml:title>Summary</maml:title>
-              <maml:para> 1. 作業系統效能分析表</maml:para>
-              <maml:para>2. 作業系統效能分析表明細</maml:para>
-              <maml:para>3. 作業系統效能及資源分析表</maml:para>
+              <maml:para />
+              <maml:list>
+                <maml:listItem>
+                  <maml:para>作業系統效能分析表</maml:para>
+                </maml:listItem>
+                <maml:listItem>
+                  <maml:para>作業系統效能分析表明細</maml:para>
+                </maml:listItem>
+                <maml:listItem>
+                  <maml:para>作業系統效能及資源分析表</maml:para>
+                </maml:listItem>
+              </maml:list>
+              <maml:para />
               <maml:para />
             </maml:section>
           </MamlContent>
@@ -7036,9 +7194,58 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>作業系統效能分析表明細</Name>
           <Description>作業系統效能分析表明細</Description>
         </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Analysis.View">
+          <Name>作業系統效能分析表</Name>
+          <Description />
+        </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory">
           <Name>作業系統效能及資源分析表</Name>
           <Description>作業系統效能及資源分析表</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.AnalysisWithInventory.VIew">
+          <Name>作業系統效能及資源分析表</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.LogicalDisk">
+          <Name>LogicalDisk</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Memory">
+          <Name>Memory</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Dashboard.Processor">
+          <Name>Processor</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.LogicalDisk.Info">
+          <Name>LogicalDisk</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecRead">
+          <Name>Avg. Disk sec/Read</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.Avg.DisksecWrite">
+          <Name>Avg. Disk sec/Write</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.LogicalDisk.FreeSpace">
+          <Name><![CDATA[% Free Space]]></Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.AvailableMBytes">
+          <Name>Available MBytes</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.Memory.PagesSec">
+          <Name>Pages/Sec</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.ProcessorProcessorTime">
+          <Name><![CDATA[% Processor Time]]></Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Perf.System.ProcessorQueueLength">
+          <Name>Queue Length</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.VIewFolder">
+          <Name>Foreshow</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="logoBlank.png">
           <Name>logoBlank.png</Name>

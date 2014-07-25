@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.32425" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.19007" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.System.Usage.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -45,25 +45,25 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.dll" size="266752">
-      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.30660" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper" version="7.0.1312.19001" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>LG2OPLKIe/hM3QeemKwhyxtbXWw=</dsig:DigestValue>
+        <dsig:DigestValue>TwnvKqSHvntUXq+uM3Smw6z1Rg8=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Foreshow.Reports.Helper.XmlSerializers.dll" size="538112">
-      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.30660" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Foreshow.Reports.Helper.XmlSerializers" version="7.0.1312.19001" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>SFH9lyzssI/rbLeG6iC1os9WiP4=</dsig:DigestValue>
+        <dsig:DigestValue>FWCFzEV3BmHbhxMersMsBPDnfEw=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="4826112">
-      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.32425" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="4831744">
+      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.19007" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Kk+RbBKauJtj9h7SOx0Xlostg7o=</dsig:DigestValue>
+        <dsig:DigestValue>ztyEelb89hikgfwYLHATzttzKiI=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -142,13 +142,13 @@
       <dsig:DigestValue>zg84MGHWKGvA6KXUvGLEKCX6grg=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\img\作業系統效能及資源分析表.png" size="142594">
+  <file name="Resources\img\Windows 作業系統效能使用率統計表.png" size="142427">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>3gHQGbEWhhKYLW44TVL69RdmMq4=</dsig:DigestValue>
+      <dsig:DigestValue>Muk9i84B4pqxbS2NAh4PqW4m3x8=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

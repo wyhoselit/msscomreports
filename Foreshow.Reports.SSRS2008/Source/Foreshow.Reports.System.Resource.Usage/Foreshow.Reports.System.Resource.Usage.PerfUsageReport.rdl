@@ -750,7 +750,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>0.6cm</Height>
+              <Height>0.67937cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -1470,7 +1470,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Total</Value>
+                              <Value>Usage</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                                 <FontWeight>Bold</FontWeight>
@@ -1506,7 +1506,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>Usage</Value>
+                              <Value>Total</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                                 <FontWeight>Bold</FontWeight>
@@ -2260,7 +2260,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=FormatNumber((Fields!DISK_SIZEMB.Value/1024),0)</Value>
+                              <Value>=iif(IsNumeric(Fields!DISK_USAGEMB.Value),FormatNumber(Fields!DISK_USAGEMB.Value/1024,1) ,"")</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                               </Style>
@@ -2295,7 +2295,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>=iif(IsNumeric(Fields!DISK_USAGEMB.Value),FormatNumber(Fields!DISK_USAGEMB.Value/1024,1) ,"")</Value>
+                              <Value>=FormatNumber((Fields!DISK_SIZEMB.Value/1024),0)</Value>
                               <Style>
                                 <FontFamily>Tahoma</FontFamily>
                               </Style>
@@ -2361,9 +2361,14 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         <FixedColumnHeaders>true</FixedColumnHeaders>
         <FixedRowHeaders>true</FixedRowHeaders>
         <DataSetName>PerformanceData</DataSetName>
+        <SortExpressions>
+          <SortExpression>
+            <Value>=Fields!TopHost.Value</Value>
+          </SortExpression>
+        </SortExpressions>
         <Top>4.4887cm</Top>
         <Left>0cm</Left>
-        <Height>1.8cm</Height>
+        <Height>1.87937cm</Height>
         <Width>28cm</Width>
         <ZIndex>2</ZIndex>
         <Visibility>
@@ -2377,7 +2382,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>9.77095cm</Height>
+    <Height>6.7547cm</Height>
     <Style />
   </Body>
   <ReportParameters>
@@ -3044,7 +3049,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140704-001</Value>
+                  <Value>版本: 20140711-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

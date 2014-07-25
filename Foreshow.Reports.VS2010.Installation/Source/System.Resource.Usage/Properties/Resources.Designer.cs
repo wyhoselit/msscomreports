@@ -506,6 +506,16 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Windows_作業系統效能使用率統計表 {
+            get {
+                object obj = ResourceManager.GetObject("Windows_作業系統效能使用率統計表", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap 主機及伺服器資源使用年報表 {
             get {
                 object obj = ResourceManager.GetObject("主機及伺服器資源使用年報表", resourceCulture);
@@ -559,16 +569,6 @@ namespace Foreshow.Reports.Install.Properties {
         internal static System.Drawing.Bitmap 伺服器磁碟空間使用資源統計表 {
             get {
                 object obj = ResourceManager.GetObject("伺服器磁碟空間使用資源統計表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 作業系統效能及資源分析表 {
-            get {
-                object obj = ResourceManager.GetObject("作業系統效能及資源分析表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

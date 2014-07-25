@@ -141,7 +141,7 @@
   <ItemGroup>
     <Content Include="Report.ico" />
     <Content Include="Resources\FS_SRU_GetComputerList.sql" />
-    <Content Include="Resources\img\作業系統效能及資源分析表.png" />
+    <Content Include="Resources\img\Windows 作業系統效能使用率統計表.png" />
     <None Include="Resources\FS_SRU_PerfUsageReport.sql" />
     <None Include="Resources\FS_SRU_YearlyReport.sql" />
     <None Include="Resources\FS_SRU_WeeklyReport.sql" />

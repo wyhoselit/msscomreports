@@ -1,7 +1,12 @@
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.xml
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2008.xml
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2012.xml
 │  Installation.System.Usage.pdf
 │  Reports.System.Usage.exe
 │  
 └─Windows 系統資源使用
+    │  Windows 作業系統效能使用率統計表.pdf
+    │  Windows 作業系統效能使用率統計表.png
     │  主機及伺服器資源使用年報表.pdf
     │  主機及伺服器資源使用年報表.png
     │  主機及伺服器資源使用日報表.pdf

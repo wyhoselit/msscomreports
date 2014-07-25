@@ -86,13 +86,11 @@ namespace Foreshow.Reports.Helper
             try
             {
                 var properties = new Property[1];
-                if (report.Hidden)
-                {
-                    var setProperty = new Property();
-                    setProperty.Name = "Hidden";
-                    setProperty.Value = (report.Hidden) ? "true" : "false";
-                    properties[0] = setProperty;
-                }
+                var setProperty = new Property();
+                setProperty.Name = "Hidden";
+                setProperty.Value = (report.Hidden) ? "true" : "false";
+                properties[0] = setProperty;
+
 
                 var warnings = new Warning[] { };
                 switch (report.ItemType)

@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003</ID>
-      <Version>7.0.0.6</Version>
+      <Version>7.0.0.8</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003</Name>
     <References>
@@ -54,7 +54,8 @@
           <Name>NetworkAdapter Bytes Received/sec Override</Name>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.BytesSentPerSec">
-          <Name>NetworkAdapter Bytes Sent/sec Overwrite</Name>
+          <Name>NetworkAdapter Bytes Sent/sec Override</Name>
+          <Description />
         </DisplayString>
       </DisplayStrings>
     </LanguagePack>

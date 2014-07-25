@@ -1,0 +1,69 @@
+<ManagementPack ContentReadable="true" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <Manifest>
+    <Identity>
+      <ID>Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008</ID>
+      <Version>7.0.0.12</Version>
+    </Identity>
+    <Name>Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008</Name>
+    <References>
+      <Reference Alias="SC">
+        <ID>Microsoft.SystemCenter.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows1">
+        <ID>Microsoft.Windows.Server.2008.Discovery</ID>
+        <Version>6.0.7061.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="MWS2008Monitoring">
+        <ID>Microsoft.Windows.Server.2008.Monitoring</ID>
+        <Version>6.0.7061.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Health">
+        <ID>System.Health.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="System">
+        <ID>System.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <Monitoring>
+    <Overrides>
+      <RulePropertyOverride ID="Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008.AverageDiskSecondsPerRead" Context="Windows1!Microsoft.Windows.Server.2008.LogicalDisk" Enforced="false" Rule="MWS2008Monitoring!Microsoft.Windows.Server.2008.LogicalDisk.AvgDiskSecPerRead.Collection" Property="Enabled">
+        <Value>true</Value>
+      </RulePropertyOverride>
+      <RulePropertyOverride ID="Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008.AverageDiskSecondsPerWrite" Context="Windows1!Microsoft.Windows.Server.2008.LogicalDisk" Enforced="false" Rule="MWS2008Monitoring!Microsoft.Windows.Server.2008.LogicalDisk.AvgDiskSecPerWrite.Collection" Property="Enabled">
+        <Value>true</Value>
+      </RulePropertyOverride>
+    </Overrides>
+  </Monitoring>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008">
+          <Name>Windows 2008 Rule Override by Foreshow</Name>
+          <Description>Enable Collection Rule for Foreshow Reports</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008.AverageDiskSecondsPerRead">
+          <Name>Average Disk Seconds Per Read Override</Name>
+          <Description />
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008.AverageDiskSecondsPerWrite">
+          <Name>Average Disk Seconds Per Write Override</Name>
+          <Description />
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>
