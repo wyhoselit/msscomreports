@@ -456,6 +456,39 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///-- Date:		2014/3/6
         ////*
+        ///
+        ///EXEC 	[dbo].[FS_SRU_TracePerf]
+        ///		@StartDate = &apos;2014/7/20&apos;,
+        ///		@EndDate = &apos;2014/8/19&apos;,
+        ///		@UserGroup=&apos;137&apos;, 
+        ///		@Servers = &apos;[ALL]&apos;,
+        ///		@Aggregation = &apos;Daily&apos;
+        ///		
+        ///		
+        ///EXEC 	[dbo].[FS_SRU_TracePerf]
+        ///		@StartDate = &apos;2013/5/20&apos;,
+        ///		@EndDate = &apos;2013/5/27&apos;,
+        ///		@UserGroup=&apos;137&apos;, 
+        ///		@Servers = &apos;[ALL]&apos;,
+        ///		@Aggregation = &apos;Daily&apos;
+        ///
+        ///EXEC 	[dbo].[FS_SRU_Tr [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_SRU_TracePerf {
+            get {
+                return ResourceManager.GetString("FS_SRU_TracePerf", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/3/6
+        ////*
         ///EXEC 	[dbo].[FS_SRU_WeeklyReport]
         ///		@StartDate = &apos;2013/5/20&apos;,
         ///		@EndDate = &apos;2013/5/27&apos;,

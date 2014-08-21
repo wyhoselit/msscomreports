@@ -456,6 +456,7 @@ namespace Foreshow.Reports.Install
             spName.Add("FS_SRU_AnalysisReport");
 
             spName.Add("FS_SRU_PerfUsageReport");
+            spName.Add("FS_SRU_TracePerf");
 
             spName.Add("FS_SRU_GetLDInfo");
             spName.Add("FS_SRU_DiskReport");
@@ -653,6 +654,7 @@ namespace Foreshow.Reports.Install
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_AnalysisReport);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DiskReport);
 
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_TracePerf);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfUsageReport);
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);

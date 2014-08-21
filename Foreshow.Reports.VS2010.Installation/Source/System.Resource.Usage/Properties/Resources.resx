@@ -157,6 +157,9 @@
   <data name="FS_SRU_PerfUsageReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SRU_PerfUsageReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
+  <data name="FS_SRU_TracePerf" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fs_sru_traceperf.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
   <data name="FS_SRU_WeeklyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SRU_WeeklyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
