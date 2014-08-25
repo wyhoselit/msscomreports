@@ -3,10 +3,46 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="(local)\sqlexpress:SCOMDEV\slowhand_huang">
+          <Created>2014-08-19T14:12:41.6425078+08:00</Created>
+          <Type>SQL</Type>
+          <Server>(local)\sqlexpress</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.1.111:slowhand">
           <Created>2014-03-05T14:08:51.793584+08:00</Created>
           <Type>SQL</Type>
           <Server>10.2.1.111</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.1.15:slowhand">
+          <Created>2014-08-11T09:40:48.1376406+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.1.15</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.5.15:slowhand">
+          <Created>2014-08-11T09:47:39.752875+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.5.15</Server>
           <UserName>slowhand</UserName>
           <Authentication>SQL</Authentication>
           <InitialDB />
@@ -20,26 +56,26 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="FS_SRU_GetGroupList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_ParseText2Table.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfDaily.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfHourly.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfHourly.sql</FullPath>
         </FileNode>
@@ -62,8 +98,8 @@
           <FullPath>FS_SRU_PerfDaily.Trail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_AnalysisReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_AnalysisReport.sql</FullPath>
         </FileNode>
@@ -104,10 +140,22 @@
           <FullPath>FS_SRU_PerfUsageReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_GetComputerList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SRU_GetComputerList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRU_TracePerf.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SRU_TracePerf.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Maintenance.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>Maintenance.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

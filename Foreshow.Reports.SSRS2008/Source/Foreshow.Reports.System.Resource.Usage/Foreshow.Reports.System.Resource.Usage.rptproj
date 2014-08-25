@@ -6,6 +6,18 @@
       <Name>Data Warehouse Main.rds</Name>
       <FullPath>Data Warehouse Main.rds</FullPath>
     </ProjectItem>
+    <ProjectItem>
+      <Name>Data Warehouse Main2012.rds</Name>
+      <FullPath>Data Warehouse Main2012.rds</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Data Warehouse Main1.15.rds</Name>
+      <FullPath>Data Warehouse Main1.15.rds</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Data Warehouse Main.2013.rds</Name>
+      <FullPath>Data Warehouse Main.2013.rds</FullPath>
+    </ProjectItem>
   </DataSources>
   <Reports>
     <ResourceProjectItem>
@@ -30,16 +42,20 @@
       <FullPath>Foreshow.Reports.System.Resource.Usage.Monthly.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
+      <Name>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Resource.Usage.TracePerf.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Resource.Usage.TracePerf.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Usage.Weekly.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Usage.Weekly.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Usage.Yearly.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Usage.Yearly.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
-      <Name>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</FullPath>
     </ProjectItem>
   </Reports>
   <Configurations>

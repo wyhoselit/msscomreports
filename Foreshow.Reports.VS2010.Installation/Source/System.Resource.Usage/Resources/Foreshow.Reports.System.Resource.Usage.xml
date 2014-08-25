@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Usage</ID>
-      <Version>7.1.0.271</Version>
+      <Version>7.1.0.276</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Usage</Name>
     <References>
@@ -16559,7 +16559,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
       <Report ID="Foreshow.Reports.System.Resource.Usage.TracePerf" Accessibility="Public" Visible="true" Target="SC!Microsoft.SystemCenter.AllComputersGroup">
         <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
           <Controls>
-            <Control rowSpan="3" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+            <Control rowSpan="2" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
               <ReportParameters>
                 <ReportParameter name="TimeZone" binding="TimeZone">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
@@ -16579,66 +16579,24 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
               </ReportParameters>
             </Control>
-            <Control rowSpan="3" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="UserGroup">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserGroup</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="3" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="2" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="Servers">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" rowSpan="1" columnSpan="1">
+            <Control rowSpan="2" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.ComboBox">
               <ReportParameters>
-                <ReportParameter name="CPUSLA">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.CPUSLA</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" rowSpan="1" columnSpan="1">
-              <ReportParameters>
-                <ReportParameter name="MEMSLA">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MEMSLA</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.NumericUpDown" rowSpan="1" columnSpan="1">
-              <ReportParameters>
-                <ReportParameter name="DISKSLA">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DISKSLA</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.ComboBox" rowSpan="2" columnSpan="1">
-              <ReportParameters>
-                <ReportParameter name="FilterDisk">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.FilterDisk</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.ComboBox" rowSpan="1" columnSpan="1">
-              <ReportParameters>
-                <ReportParameter name="SortBy">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.SortBy</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.BooleanPicker" rowSpan="1" columnSpan="1">
-              <ReportParameters>
-                <ReportParameter name="SLAOnly">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.SLAOnly</Prompt>
+                <ReportParameter name="DBAggregation">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DBAggregation</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -16926,7 +16884,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
 Join(Parameters!Servers.Value,",") )</Value>
                     </QueryParameter>
                     <QueryParameter Name="@Aggregation">
-                      <Value>=Parameters!Aggregation.Value</Value>
+                      <Value>=Parameters!DBAggregation.Value</Value>
                     </QueryParameter>
                   </QueryParameters>
                   <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -17310,7 +17268,7 @@ ORDER BY [Available Space]</CommandText>
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
-                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -17343,7 +17301,7 @@ ORDER BY [Available Space]</CommandText>
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
-                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -18168,6 +18126,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18198,6 +18157,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18230,6 +18190,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18262,6 +18223,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18294,6 +18256,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18326,6 +18289,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -18358,6 +18322,7 @@ ORDER BY [Available Space]</CommandText>
                                                       <Color>LightGrey</Color>
                                                       <Style>Solid</Style>
                                                     </Border>
+                                                    <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                                     <PaddingLeft>2pt</PaddingLeft>
                                                     <PaddingRight>2pt</PaddingRight>
                                                     <PaddingTop>2pt</PaddingTop>
@@ -19102,6 +19067,7 @@ ORDER BY [Available Space]</CommandText>
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19145,6 +19111,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19180,6 +19147,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19214,6 +19182,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19248,6 +19217,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19282,6 +19252,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19728,6 +19699,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19758,6 +19730,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19788,6 +19761,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19820,6 +19794,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19852,6 +19827,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19884,6 +19860,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19916,6 +19893,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -19946,6 +19924,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20321,6 +20300,7 @@ Format( Fields!row_count.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20360,6 +20340,7 @@ and Code.getStartDate(Parameters!StartDate.Value) &lt;= CDate(Fields!MaxDateTime
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20396,6 +20377,7 @@ and Code.getEndDate(Parameters!EndDate.Value) &lt;= CDate(Fields!MaxDateTime.Val
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20429,6 +20411,7 @@ and Code.getEndDate(Parameters!EndDate.Value) &lt;= CDate(Fields!MaxDateTime.Val
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20472,6 +20455,7 @@ Format( Fields!RowCount.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20506,6 +20490,7 @@ Format( Fields!RowCount.Value
                                         <Color>LightGrey</Color>
                                         <Style>Solid</Style>
                                       </Border>
+                                      <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "WhiteSmoke")</BackgroundColor>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -20753,7 +20738,7 @@ Format( Fields!RowCount.Value
                 <Prompt>Report_Parameter_19</Prompt>
                 <Hidden>true</Hidden>
               </ReportParameter>
-              <ReportParameter Name="Aggregation">
+              <ReportParameter Name="DBAggregation">
                 <DataType>String</DataType>
                 <Nullable>true</Nullable>
                 <DefaultValue>
@@ -20779,7 +20764,7 @@ Format( Fields!RowCount.Value
                 <DataType>String</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>V: 20140811-001</Value>
+                    <Value>V: 20140825-001</Value>
                   </Values>
                 </DefaultValue>
                 <Hidden>true</Hidden>
@@ -21018,7 +21003,6 @@ End Function
                       </Image>
                     </ReportItems>
                     <DataElementOutput>ContentsOnly</DataElementOutput>
-                    <Left>0in</Left>
                     <Height>2.08995cm</Height>
                     <Width>28cm</Width>
                     <Style>
