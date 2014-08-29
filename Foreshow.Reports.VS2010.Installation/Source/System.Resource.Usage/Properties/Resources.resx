@@ -166,7 +166,19 @@
   <data name="FS_SRU_YearlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SRU_YearlyReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
+  <data name="Windows__效能數據檢驗維護報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows  效能數據檢驗維護報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Windows__效能數據檢驗維護報表DBStatus" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows  效能數據檢驗維護報表dbstatus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Windows__效能數據檢驗維護報表Detail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows  效能數據檢驗維護報表detail.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
   <data name="Windows_作業系統效能使用率統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\windows 作業系統效能使用率統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Windows_作業系統效能使用率統計表1" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\windows 作業系統效能使用率統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="主機及伺服器資源使用年報表" type="System.Resources.ResXFileRef, System.Windows.Forms">

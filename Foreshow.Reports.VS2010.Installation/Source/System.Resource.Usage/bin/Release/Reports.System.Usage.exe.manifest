@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.28109" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.19650" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.System.Usage.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -104,14 +104,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="5261312">
-      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.28109" language="neutral" processorArchitecture="msil" />
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Usage.exe" size="6161920">
+      <assemblyIdentity name="Reports.System.Usage" version="7.1.1405.19650" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>AEzoxBVYqUDQrcHRgCJDwngnx1Y=</dsig:DigestValue>
+        <dsig:DigestValue>JioWEBG5f1BBg/0UkuRmgAbtZwY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -149,6 +149,33 @@
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
       <dsig:DigestValue>DahFslArdagUM3U4zYDWRtRyyhU=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows  效能數據檢驗維護報表.png" size="216071">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>9BeHrLc3lVFk9Z5G7bukzm9dJF0=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows  效能數據檢驗維護報表DBStatus.png" size="410912">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>Dou3SRgMg3wBxTWzM7QEYfZQlwE=</dsig:DigestValue>
+    </hash>
+  </file>
+  <file name="Resources\img\Windows  效能數據檢驗維護報表Detail.png" size="199033">
+    <hash>
+      <dsig:Transforms>
+        <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
+      </dsig:Transforms>
+      <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
+      <dsig:DigestValue>sNJM0ESC1TpXVKRXKI6rM5ozH98=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\img\Windows 作業系統效能使用率統計表.png" size="142427">

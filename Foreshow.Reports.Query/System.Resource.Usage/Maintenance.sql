@@ -1,3 +1,42 @@
+-- http://blogs.technet.com/b/stefan_stranger/archive/2009/08/15/everything-you-wanted-to-know-about-opsmgr-data-warehouse-grooming-but-were-afraid-to-ask.aspx
+
+
+
+select 
+[AggregationType] = 
+case AggregationTypeId 
+	when  0 then N'Raw資料表(PerfRaw)'
+	when 10 then N'Subhourly'
+	when 20 then N'每小時資料表(PerfHourly)'
+	when 30 then N'每天資料表(PerfDaily)'
+	else convert(nvarchar,AggregationTypeId)
+ end
+
+,* FROM StandardDatasetAggregation
+where BuildAggregationStoredProcedureName  = 'PerformanceAggregate'
+
+--Current Grooming Settings 
+
+select * FROM StandardDatasetAggregation
+SELECT AggregationIntervalDurationMinutes, BuildAggregationStoredProcedureName, GroomStoredProcedureName, MaxDataAgeDays, GroomingIntervalMinutes, MaxRowsToGroom FROM StandardDatasetAggregation
+
+SELECT so.name, 
+8 * Sum(CASE WHEN si.indid IN (0, 1) THEN si.reserved END) AS data_kb, 
+Coalesce(8 * Sum(CASE WHEN si.indid NOT IN (0, 1, 255) THEN si.reserved END), 0) AS index_kb, 
+Coalesce(8 * Sum(CASE WHEN si.indid IN (255) THEN si.reserved END), 0) AS blob_kb 
+FROM dbo.sysobjects AS so JOIN dbo.sysindexes AS si ON (si.id = so.id) 
+WHERE 'U' = so.type GROUP BY so.name  ORDER BY data_kb DESC
+
+
+--Last Grooming Time 
+select 
+min(datetime) as MinDate, 
+max(datetime) as MaxDate, 
+datediff(d,min(datetime),max(datetime)) AS NoOfDaysInDataSet 
+from Perf.vPerfHourly
+
+
+
 Declare @localZoneOffset int
 SELECT @localZoneOffset = DATEDIFF(MINUTE,GetUTCDate(),GetDate());
 

@@ -539,9 +539,49 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表 {
+            get {
+                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表DBStatus {
+            get {
+                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表DBStatus", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表Detail {
+            get {
+                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表Detail", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Windows_作業系統效能使用率統計表 {
             get {
                 object obj = ResourceManager.GetObject("Windows_作業系統效能使用率統計表", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Windows_作業系統效能使用率統計表1 {
+            get {
+                object obj = ResourceManager.GetObject("Windows_作業系統效能使用率統計表1", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
