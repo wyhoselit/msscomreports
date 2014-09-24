@@ -5,7 +5,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/4/15
+-- Date:		2014/9/24
 /*
 
 EXEC	 [dbo].[FS_ACS_LoginFail]
@@ -46,7 +46,7 @@ set nocount on
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview =10
   
   
 --remove hour min sec....

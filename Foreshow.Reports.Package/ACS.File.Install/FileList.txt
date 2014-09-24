@@ -1,0 +1,12 @@
+
+│  ACSFileInstall.exe
+│  Windows 檔案成功存取紀錄.pdf
+│  Windows 檔案成功存取紀錄_RAW.pdf
+│  
+└─20140626FileAudit
+        20140626-12t14.evtx
+        20140626.evtx
+        20140626FileAudit.evtx
+        Audit.sql
+        OperationManagerAC.zip
+        

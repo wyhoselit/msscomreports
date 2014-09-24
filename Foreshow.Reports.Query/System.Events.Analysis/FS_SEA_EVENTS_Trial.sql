@@ -5,7 +5,7 @@ GO
 /*
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/07/7
+-- Date:		2014/9/24
 -- =============================================
 
 exec dbo.FS_SEA_EVENTS 
@@ -38,7 +38,7 @@ BEGIN
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview = 10
   
 	  DECLARE @Error int
 	  DECLARE @ExecError int

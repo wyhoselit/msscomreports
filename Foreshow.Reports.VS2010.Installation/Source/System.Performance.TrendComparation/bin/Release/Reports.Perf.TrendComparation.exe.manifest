@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.24411" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.22245" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Perf.TrendComparation.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1891840">
-      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.24411" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.22245" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>vzjsUwwP2JtVzyjG2dcjVeKrwLY=</dsig:DigestValue>
+        <dsig:DigestValue>wsIel/bFCw0l5N9rXm1k/lWotCk=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -232,13 +232,13 @@
       <dsig:DigestValue>VYp44KNSDV6J3YK4BF+uQL0UowI=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\FS_SPTC_PerfDaily_Trial.sql" size="4653">
+  <file name="Resources\FS_SPTC_PerfDaily_Trial.sql" size="4657">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>RMLpROp4VdsZ3gdpp4Y+SJVoO68=</dsig:DigestValue>
+      <dsig:DigestValue>U8Pnh2DJyJAwpzBQithr2xx9gxI=</dsig:DigestValue>
     </hash>
   </file>
 </asmv1:assembly>

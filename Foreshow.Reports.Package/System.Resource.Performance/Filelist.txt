@@ -1,3 +1,6 @@
+¢x  Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2003.xml
+¢x  Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2008.xml
+¢x  Foreshow.Reports.System.Resource.Performance.Rule.Overide.Win2012.xml
 ¢x  Reports.System.Perf.exe
 ¢x  
 ¢|¢wWindows ®Ä¯à¤ÀªR

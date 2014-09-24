@@ -7,7 +7,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/4/14
+-- Date:		2014/9/24
 /*
 
 select top 100 * from AdtServer.dvAll5 with ( NOLOCK ) where eventid in (528, 540 ,4624)
@@ -56,7 +56,7 @@ set nocount on
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview =10
   
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError

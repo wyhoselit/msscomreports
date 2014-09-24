@@ -62,7 +62,7 @@ if @EndDate is null
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview =10
   
   
 	-- comment: sp_password 

@@ -5,7 +5,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/4/11
+-- Date:		2014/9/24
 -- =============================================
 --IF OBJECT_ID ( 'dbo.FS_ACS_Domain_Tracking', 'P' ) IS NOT NULL 
 --    DROP PROCEDURE dbo.FS_ACS_Domain_Tracking;
@@ -84,7 +84,7 @@ set nocount on
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview = 10
  /*
 FS_Domain_Authorization_Changed
 	ClientDomain , ClientUser

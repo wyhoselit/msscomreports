@@ -7,7 +7,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/5/17
+-- Date:		2014/9/24
 /*
 
 EXEC	 [dbo].[FS_ACS_Domain_LoginLogout]
@@ -63,7 +63,7 @@ if @EndDate is null
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview =10
   
  -- comment: sp_password 
  

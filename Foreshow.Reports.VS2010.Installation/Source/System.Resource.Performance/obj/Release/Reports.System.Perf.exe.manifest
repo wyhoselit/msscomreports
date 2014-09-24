@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.24412" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.22260" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.System.Perf.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.System.Perf.exe" size="1702912">
-      <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.24412" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.System.Perf" version="7.1.1405.22260" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>EH9p3oBBV0v0p7GImxtbNk84Btk=</dsig:DigestValue>
+        <dsig:DigestValue>osxkfv9fOLKbZuFGGQYWrnd5tKg=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

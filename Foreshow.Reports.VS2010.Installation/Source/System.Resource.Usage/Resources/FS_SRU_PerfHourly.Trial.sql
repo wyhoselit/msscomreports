@@ -5,7 +5,7 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/3/4
+-- Date:		2014/9/24
 -- =============================================
 
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SRU_PerfHourly')
@@ -31,7 +31,7 @@ set nocount on
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview = 3
+  select @maxview = 12 , @hostview = 10
   
   
   

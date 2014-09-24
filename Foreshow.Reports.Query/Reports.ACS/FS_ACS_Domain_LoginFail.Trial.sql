@@ -51,7 +51,7 @@ set nocount on
   DECLARE @maxview int
   DECLARE @hostview int
   
-  select @maxview = 5 , @hostview =3
+  select @maxview = 12 , @hostview =10
   
   
  SET @Error = @@ERROR
