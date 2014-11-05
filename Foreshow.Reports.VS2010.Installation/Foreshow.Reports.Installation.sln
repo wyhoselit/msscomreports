@@ -23,6 +23,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ACS.File.Install", "Source\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QueryEvents", "Sample\QueryEvents\QueryEvents.csproj", "{735C9D56-524B-418A-85E8-B8E2A5199068}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ACS.ISMS.Install", "Source\ACS.ISMS.Install\ACS.ISMS.Install.csproj", "{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -239,15 +241,35 @@ Global
 		{735C9D56-524B-418A-85E8-B8E2A5199068}.Release|Mixed Platforms.Build.0 = Release|x86
 		{735C9D56-524B-418A-85E8-B8E2A5199068}.Release|x86.ActiveCfg = Release|x86
 		{735C9D56-524B-418A-85E8-B8E2A5199068}.Release|x86.Build.0 = Release|x86
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Debug|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Debug|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.DebugLocal|Any CPU.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.DebugLocal|Any CPU.Build.0 = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.DebugLocal|Mixed Platforms.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.DebugLocal|Mixed Platforms.Build.0 = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.DebugLocal|x86.ActiveCfg = Debug|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Production|Any CPU.ActiveCfg = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Production|Any CPU.Build.0 = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Production|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Production|Mixed Platforms.Build.0 = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Production|x86.ActiveCfg = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Release|Mixed Platforms.ActiveCfg = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Release|Mixed Platforms.Build.0 = Release|Any CPU
+		{2B24B671-58A2-4ABF-ADE8-FEBCC897FFFC}.Release|x86.ActiveCfg = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		BuildVersion_UseGlobalSettings = True
-		BuildVersion_StartDate = 2011/11/23
-		BuildVersion_BuildVersioningStyle = None.None.None.None
-		BuildVersion_UpdateFileVersion = True
 		BuildVersion_UpdateAssemblyVersion = True
+		BuildVersion_UpdateFileVersion = True
+		BuildVersion_BuildVersioningStyle = None.None.None.None
+		BuildVersion_StartDate = 2011/11/23
+		BuildVersion_UseGlobalSettings = True
 	EndGlobalSection
 EndGlobal
