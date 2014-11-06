@@ -132,6 +132,7 @@ namespace Foreshow.Reports.Install
 
         private void ShowSample()
         {
+            if (samples.Count == 0) return;
             while (!_stopThread)
             {
                 string nextimg = samples.ToArray()[_currentSample];
@@ -205,14 +206,7 @@ namespace Foreshow.Reports.Install
                 #region InstallDB
 
                 DBSetting DB = GetDBsetting();
-                InstallStoreProcedure(DB);
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    Uninstall();
-                    return;
-                }
-
+                
                 #endregion InstallDB
 
                 #region Install RS Resource

@@ -118,7 +118,7 @@
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <None Include="Resources\Foreshow.Reports.ACS.ISMS.mp" />
+    <EmbeddedResource Include="Resources\Foreshow.Reports.ACS.ISMS.mp" />
     <None Include="starfssign.pfx" />
   </ItemGroup>
   <ItemGroup>
@@ -140,6 +140,8 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <None Include="Resources\img\Foreshow 客制化報表 - ISMS 稽核報表List.png" />
+    <None Include="Resources\img\Foreshow 客制化報表 - ISMS 稽核報表.png" />
     <None Include="Resources\Audit.smdl" />
     <None Include="Resources\Audit5.smdl" />
   </ItemGroup>
@@ -149,9 +151,7 @@
       <Name>Foreshow.Reports.Helper</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Resources\img\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <ProjectExtensions>
     <VisualStudio>

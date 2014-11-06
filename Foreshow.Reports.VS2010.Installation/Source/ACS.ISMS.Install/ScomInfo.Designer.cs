@@ -399,7 +399,7 @@ namespace Foreshow.Reports.Install
             this.txtLog.Location = new System.Drawing.Point(2, 2);
             this.txtLog.Name = "txtLog";
             this.txtLog.ReadOnly = true;
-            this.txtLog.Size = new System.Drawing.Size(365, 214);
+            this.txtLog.Size = new System.Drawing.Size(462, 306);
             this.txtLog.TabIndex = 20;
             this.txtLog.Text = "";
             this.txtLog.WordWrap = false;

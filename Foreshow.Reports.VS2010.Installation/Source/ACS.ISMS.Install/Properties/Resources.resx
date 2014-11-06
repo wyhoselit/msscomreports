@@ -124,7 +124,10 @@
   <data name="Audit5" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\audit5.smdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="Foreshow_Reports_ACS_ISMS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Foreshow.Reports.ACS.ISMS.mp;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  <data name="Foreshow_客制化報表___ISMS_稽核報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\Foreshow 客制化報表 - ISMS 稽核報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Foreshow_客制化報表___ISMS_稽核報表List" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\Foreshow 客制化報表 - ISMS 稽核報表List.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

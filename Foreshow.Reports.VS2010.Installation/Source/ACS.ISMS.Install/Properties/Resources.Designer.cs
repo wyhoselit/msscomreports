@@ -81,12 +81,22 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static byte[] Foreshow_Reports_ACS_ISMS {
+        internal static System.Drawing.Bitmap Foreshow_客制化報表___ISMS_稽核報表 {
             get {
-                object obj = ResourceManager.GetObject("Foreshow_Reports_ACS_ISMS", resourceCulture);
-                return ((byte[])(obj));
+                object obj = ResourceManager.GetObject("Foreshow_客制化報表___ISMS_稽核報表", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Foreshow_客制化報表___ISMS_稽核報表List {
+            get {
+                object obj = ResourceManager.GetObject("Foreshow_客制化報表___ISMS_稽核報表List", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
     }
