@@ -652,39 +652,6 @@ namespace Foreshow.Reports.Install
                 _myLogger.Add("Create Datasource - Done");
                 _myLogger.AddLine();
 
-                _myLogger.Add("Start Create Report Audit Model.");
-                var report = new Reportmodel();
-                report.Folder = "/";
-                report.Hidden = false;
-                report.ItemType = ItemTypeEnum.Model;
-                report.ReportDefinition = Resources.Audit;
-                report.ReportName = "FSAudit";
-                report.Reference = acsDBdataSource.Parent + acsDBdataSource.Name;
-                _installationStatus = reportingServiceHelper.DeployReport(report);
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    return;
-                }
-                _myLogger.Add("Create Report Audit Model- Done");
-                _myLogger.AddLine();
-
-                _myLogger.Add("Start Create Report Audit5 Model.");
-                report = new Reportmodel();
-                report.Folder = "/";
-                report.Hidden = false;
-                report.ItemType = ItemTypeEnum.Model;
-                report.ReportDefinition = Resources.Audit5;
-                report.ReportName = "FSAudit5";
-                report.Reference = acsDBdataSource.Parent + acsDBdataSource.Name;
-                _installationStatus = reportingServiceHelper.DeployReport(report);
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    return;
-                }
-                _myLogger.Add("Create Report Audit5 Model - Done");
-                _myLogger.AddLine();
             }
         }
 
@@ -781,73 +748,7 @@ namespace Foreshow.Reports.Install
             IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(GetRSsetting());
             var report = new Reportmodel();
             report.Folder = "/";
-            /*
-
-            #region Todo delete
-
-            report.ReportName = "FSAudit";
-            report.ItemType = ItemTypeEnum.Model;
-            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
-            if (!_unstallationStatus.Status)
-            {
-                _myLogger.Add("Uninstall Resource FSAudit Error: {0}".FormatString(_unstallationStatus.Message));
-                if (_unstallationStatus.ExceptionMessage.IsNotNull())
-                {
-                    _myLogger.Add(
-                        "Uninstall Resource FSAudit Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
-                }
-            }
-            else
-            {
-                _myLogger.Add(_unstallationStatus.Message.IsNull()
-                                  ? " Resource FSAudit Remove Sucessfully."
-                                  : _unstallationStatus.Message);
-            }
-            _myLogger.Add(_installationStatus.Message);
-
-            report.ReportName = "FSAudit5";
-            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
-            if (!_unstallationStatus.Status)
-            {
-                _myLogger.Add("Uninstall Resource FSAudit5 Error: {0}".FormatString(_unstallationStatus.Message));
-                if (_unstallationStatus.ExceptionMessage.IsNotNull())
-                {
-                    _myLogger.Add(
-                        "Uninstall Resource FSAudit5 Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
-                }
-            }
-            else
-            {
-                _myLogger.Add(_unstallationStatus.Message.IsNull()
-                                  ? " Resource FSAudit5 Remove Sucessfully."
-                                  : _unstallationStatus.Message);
-            }
-            _myLogger.Add(_unstallationStatus.Message);
-
-            report.ReportName = "FSACSDB";
-
-            report.ItemType = ItemTypeEnum.DataSource;
-            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
-            if (!_unstallationStatus.Status)
-            {
-                _myLogger.Add("Uninstall Resource FSACSDB Error: {0}".FormatString(_unstallationStatus.Message));
-                if (_unstallationStatus.ExceptionMessage.IsNotNull())
-                {
-                    _myLogger.Add(
-                        "Uninstall Resource FSACSDB Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
-                }
-            }
-            else
-            {
-                _myLogger.Add(_unstallationStatus.Message.IsNull()
-                                  ? " FSACSDB Remove Sucessfully."
-                                  : _unstallationStatus.Message);
-            }
-            _myLogger.Add(_unstallationStatus.Message);
-
-            #endregion Todo delete
-
-            */
+            
             report.ReportName = MPName;
 
             report.ItemType = ItemTypeEnum.Folder;

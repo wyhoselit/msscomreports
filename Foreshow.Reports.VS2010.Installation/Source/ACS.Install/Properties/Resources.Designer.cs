@@ -71,26 +71,6 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] Audit {
-            get {
-                object obj = ResourceManager.GetObject("Audit", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Byte[].
-        /// </summary>
-        internal static byte[] Audit5 {
-            get {
-                object obj = ResourceManager.GetObject("Audit5", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
         ///   Looks up a localized string similar to  IF OBJECT_ID(&apos;dbo.FS_ACS_DelimitedSplit8K&apos;) IS NOT NULL 
         ///	DROP FUNCTION dbo.FS_ACS_DelimitedSplit8K
         /// GO
@@ -151,7 +131,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/4/17
+        ///-- Date:		2014/9/24
         ///-- 560,565,567-572,4656
         ////*
         ///
@@ -307,7 +287,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/5/17
+        ///-- Date:		2014/9/24
         ////*
         ///
         ///EXEC	 [dbo].[FS_ACS_Domain_LoginLogout]
@@ -366,7 +346,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/4/11
+        ///-- Date:		2014/9/24
         ///-- =============================================
         ///--IF OBJECT_ID ( &apos;dbo.FS_ACS_Domain_Tracking&apos;, &apos;P&apos; ) IS NOT NULL 
         ///--    DROP PROCEDURE dbo.FS_ACS_Domain_Tracking;
@@ -438,14 +418,12 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///-- Date:		2014/4/14
         ////*
-        ///
+        ///select top 100 * from AdtServer.dvAll5 with ( NOLOCK ) where eventid in (528, 540 ,4624)
         ///EXEC	 [dbo].[FS_ACS_Login]
         ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
         ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
         ///		,@EventMachine = NULL
-        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
-        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
-        ///		,@UserAccount  [rest of string was truncated]&quot;;.
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_ACS_Login {
             get {
@@ -463,16 +441,15 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/4/14
+        ///-- Date:		2014/9/24
         ////*
         ///
+        ///select top 100 * from AdtServer.dvAll5 with ( NOLOCK ) where eventid in (528, 540 ,4624)
         ///EXEC	 [dbo].[FS_ACS_Login]
         ///		@StartDate =  &apos;2012/10/5&apos; --dateadd(dd,-2,getdate())
         ///		,@EndDate =  &apos;2012/10/6&apos; --dateadd(dd,0,getdate())
         ///		,@EventMachine = NULL
-        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- N&apos;%18&apos; &apos;%500&apos;
-        ///		,@UserDomain =  NULL -- &apos;NT%&apos; -- NULL --&apos;NT AUTHORITY&apos;
-        ///		,@UserAccount  [rest of string was truncated]&quot;;.
+        ///		,@User_SID =   NULL -- &apos;&apos; --  &apos;[N/A]&apos; --&apos;%18&apos;--&apos;&lt;ALL&gt;&apos; -- [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_ACS_Login_Trail {
             get {
@@ -513,7 +490,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///GO
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
-        ///-- Date:		2014/4/15
+        ///-- Date:		2014/9/24
         ////*
         ///
         ///EXEC	 [dbo].[FS_ACS_LoginFail]

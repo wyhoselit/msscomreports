@@ -147,8 +147,6 @@
     <Content Include="Resources\img\Windows 網域授權變更追蹤紀錄.png" />
     <Content Include="Resources\img\Windows 網域特殊權限帳號使用之登入登出紀錄.png" />
     <Content Include="Resources\img\Windows 網域軌跡%28追蹤%29紀錄.png" />
-    <None Include="Resources\Audit.smdl" />
-    <None Include="Resources\Audit5.smdl" />
     <None Include="Resources\FS_ACS_LoginFail.Trial.sql" />
     <None Include="Resources\FS_ACS_LoginFail.sql" />
     <None Include="Resources\FS_ACS_Login.Trail.sql" />
