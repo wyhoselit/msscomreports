@@ -4,7 +4,7 @@
   <description asmv2:iconFile="Report.ico" asmv2:publisher="Foreshow" asmv2:product="Foreshow ACS Files Audit" xmlns="urn:schemas-microsoft-com:asm.v1" />
   <application />
   <entryPoint>
-    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.32467" language="neutral" processorArchitecture="msil" />
+    <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.30839" language="neutral" processorArchitecture="msil" />
     <commandLine file="Reports.Perf.TrendComparation.exe" parameters="" />
   </entryPoint>
   <co.v1:useManifestForTrust xmlns="urn:schemas-microsoft-com:asm.v1" />
@@ -105,13 +105,13 @@
   </dependency>
   <dependency>
     <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="Reports.Perf.TrendComparation.exe" size="1891840">
-      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.32467" language="neutral" processorArchitecture="msil" />
+      <assemblyIdentity name="Reports.Perf.TrendComparation" version="7.1.1405.30839" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-        <dsig:DigestValue>Aombz6+WOeitn/17VQbne21LCuU=</dsig:DigestValue>
+        <dsig:DigestValue>6aPh1PjX3j8ddmgrke2TZW7ttPY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -223,13 +223,13 @@
       <dsig:DigestValue>X4gvxKVh5tlv8usligsCgOCLQOw=</dsig:DigestValue>
     </hash>
   </file>
-  <file name="Resources\FS_SPTC_PerfDaily.sql" size="3795">
+  <file name="Resources\FS_SPTC_PerfDaily.sql" size="3639">
     <hash>
       <dsig:Transforms>
         <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
       </dsig:Transforms>
       <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha1" />
-      <dsig:DigestValue>VYp44KNSDV6J3YK4BF+uQL0UowI=</dsig:DigestValue>
+      <dsig:DigestValue>5J1RkQ0HFClRFIdj2HVgoIpX28s=</dsig:DigestValue>
     </hash>
   </file>
   <file name="Resources\FS_SPTC_PerfDaily_Trial.sql" size="4657">

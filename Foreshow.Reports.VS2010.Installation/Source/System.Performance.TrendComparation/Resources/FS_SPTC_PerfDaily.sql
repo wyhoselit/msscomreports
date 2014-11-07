@@ -3,6 +3,8 @@ SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
+
+/*
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
 -- Date:		2014/3/17
@@ -13,11 +15,7 @@ Exec FS_SPTC_PerfDaily
 		@Path ='[ALL]',
 		@ObjectName =NULL ,
 		@countername =NULL;
-
--- =============================================
---IF OBJECT_ID ( 'dbo.FS_SPTC_PerfDaily', 'P' ) IS NOT NULL 
---    DROP PROCEDURE dbo.FS_SPTC_PerfDaily;
--- GO
+*/
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SPTC_PerfDaily')
 	BEGIN
 		EXECUTE ('CREATE PROCEDURE dbo.[FS_SPTC_PerfDaily] AS RETURN 1')
