@@ -54,16 +54,22 @@ namespace Foreshow.Reports.Helper.Licence
         {
             if (licence.IsNull()) return null;
             string mps = null;
-            if (!licence.MPFileNames.IsNull())
+            if (licence.MPFileNames.IsNotNull())
             {
                 mps = licence.MPFileNames.Aggregate<string, string>(null, (current, name) => current + (name.ToUpper() + ":"));
             }
             if (!mps.IsNull())
                 mps += ":" + mps;
+            if (licence.ManagementGroup.IsNotNull())
+            {
+                mps += "!{0}".FormatString(licence.ManagementGroup.ToUpper());
+            }
+            else
+            {
+                mps += "!{0}".FormatString(licence.DBServer.ToUpper());
+            }
             var licenceString = licence.MPFileName.ToUpper()
                                     + mps
-                                    + "!"
-                                    + licence.ManagementGroup.ToUpper()
                                     + "@"
                                     + licence.Domain.ToUpper()
                                     + "@Reports";
@@ -83,19 +89,25 @@ namespace Foreshow.Reports.Helper.Licence
             {
                 optStatus.Message = "Serialno Wrong, Please Contact Foreshow with these info: \n"
                                                 + "=====================================\n";
-
-                optStatus.Message += ("Management Server: {0}\n"
-                                     + "DB Server: {1}\n"
-                                     + "Management Group: {2}\n"
-                                     + "Domain: {3}\n"
-                                     + "ManagementPack: {4}\n"
-                                     + "Serial: {5}\n").FormatString(
-                                         checkLicence.ManagementServer.Server
-                                         , checkLicence.DBServer
-                                         , checkLicence.ManagementGroup
-                                         , checkLicence.Domain
-                                         , checkLicence.MPFileName
-                                         , checkLicence.LicenceKey);
+                if (checkLicence.ManagementGroup.IsNotNull())
+                {
+                    optStatus.Message += "Management Server: {0}\nDB Server: {1}\nManagement Group: {2}\nDomain: {3}\nManagementPack: {4}\nSerial: {5}\n".FormatString(
+                           checkLicence.ManagementServer.Server
+                           , checkLicence.DBServer
+                           , checkLicence.ManagementGroup
+                           , checkLicence.Domain
+                           , checkLicence.MPFileName
+                           , checkLicence.LicenceKey);  
+                }
+                else
+                {
+                    optStatus.Message += 
+                        "DB Server: {0}\nDomain: {1}\nFile Name: {2}\nSerial: {3}\n".FormatString(
+                            checkLicence.DBServer
+                           , checkLicence.Domain
+                           , checkLicence.MPFileName
+                           , checkLicence.LicenceKey); 
+                }
 
                 optStatus.Message += ("=====================================\n");
             }

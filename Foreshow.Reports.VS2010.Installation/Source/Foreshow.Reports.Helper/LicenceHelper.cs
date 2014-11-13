@@ -9,16 +9,21 @@ namespace Foreshow.Reports.Helper
         {
             var optStatus = new OperationStatus() { Status = false };
             checklicence.Domain = System.Net.NetworkInformation.IPGlobalProperties.GetIPGlobalProperties().DomainName;
-            IMPHelper mpHelper = new MpHelper(checklicence.ManagementServer);
-            var getMpName = mpHelper.GetManagementGroupname();
-            if (getMpName.Status)
+            if (checklicence.ManagementServer.IsNotNull())
             {
-                checklicence.ManagementGroup = (string)getMpName.OperationID;
+                IMPHelper mpHelper = new MpHelper(checklicence.ManagementServer);
+                var getMpName = mpHelper.GetManagementGroupname();
+                if (getMpName.Status)
+                {
+                    checklicence.ManagementGroup = (string)getMpName.OperationID;
+                }
+                else
+                {
+                    return getMpName;
+                }
+
             }
-            else
-            {
-                return getMpName;
-            }
+
             ILicence reportLicence = new ReportLicence();
             var isLicencePassed = reportLicence.CheckLicenseKey(checklicence);
             return isLicencePassed;

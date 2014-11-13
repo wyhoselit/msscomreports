@@ -43,20 +43,25 @@ namespace FSSCOMReportKeyGen
         {
             if (licence.IsNull()) return null;
             string mps = null;
-            if (!licence.MPFileNames.IsNull())
+            if (licence.MPFileNames.IsNotNull())
             {
-                mps = licence.MPFileNames.Aggregate<string, string>(null,
-                                                                    (current, name) => current + (name.ToUpper() + ":"));
+                mps = licence.MPFileNames.Aggregate<string, string>(null, (current, name) => current + (name.ToUpper() + ":"));
             }
             if (!mps.IsNull())
                 mps += ":" + mps;
+            if (licence.ManagementGroup.IsNotNull())
+            {
+                mps += "!{0}".FormatString(licence.ManagementGroup.ToUpper());
+            }
+            else
+            {
+                mps += "!{0}".FormatString(licence.DBServer.ToUpper());
+            }
             var licenceString = licence.MPFileName.ToUpper()
-                                + mps
-                                + "!"
-                                + licence.ManagementGroup.ToUpper()
-                                + "@"
-                                + licence.Domain.ToUpper()
-                                + "@Reports";
+                                    + mps
+                                    + "@"
+                                    + licence.Domain.ToUpper()
+                                    + "@Reports";
             return CalculateMD5Hash(licenceString, "-");
         }
 
@@ -132,9 +137,16 @@ namespace FSSCOMReportKeyGen
             } while (!licence.IsPassed && licence.TryAgain);
         }
 
+        private bool checkDataInput()
+        {
+            if (MSGroup.Text.IsEmpty()  || mpname.Text.IsEmpty()) return false;
+            else
+                return true ;
+        }
+
         private void MSGroup_KeyDown(object sender, KeyEventArgs e)
         {
-            if (MSGroup.Text.Length > 0 && txt_domain.Text.Length > 0 && mpname.Text.Length > 0)
+            if (checkDataInput())
             {
                 btn_Generate.Enabled = true;
 
@@ -149,7 +161,7 @@ namespace FSSCOMReportKeyGen
 
         private void MSGroup_KeyDown(object sender, EventArgs e)
         {
-            if (MSGroup.Text.Length > 0 && txt_domain.Text.Length > 0 && mpname.Text.Length > 0)
+            if (checkDataInput())
             {
                 btn_Generate.Enabled = true;
             }

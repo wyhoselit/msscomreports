@@ -64,6 +64,8 @@ namespace Foreshow.Reports.Helper
                 var properties = new Property[1];
                 var property = new Property { Name = "Hidden", Value = "true" };
                 properties[0] = property;
+                optStatus =  CreateFolder(dataSourceSetting.Parent);
+                if (!optStatus.Status) return optStatus;
 
                 _reportingService.CreateDataSource(dataSourceSetting.Name, dataSourceSetting.Parent, true,
                                                    dataSourceDefinition, properties);
@@ -90,8 +92,11 @@ namespace Foreshow.Reports.Helper
                 setProperty.Name = "Hidden";
                 setProperty.Value = (report.Hidden) ? "true" : "false";
                 properties[0] = setProperty;
-
-
+                optStatus =  CreateFolder(report.Folder);
+                if (!optStatus.Status)
+                {
+                    return optStatus;
+                }
                 var warnings = new Warning[] { };
                 switch (report.ItemType)
                 {
@@ -143,6 +148,43 @@ namespace Foreshow.Reports.Helper
             _reportingService.SetItemDataSources(report.Path, dsarray);
         }
 
+        public OperationStatus CreateFolder(string folderPath)
+        {
+            if (folderPath.StartsWith("/"))
+            {
+                folderPath = folderPath.Substring(1);
+            }
+            string parentDirectoryName = System.IO.Path.GetDirectoryName(folderPath).Replace(@"\", @"/");
+            string directoryName = System.IO.Path.GetFileName(folderPath);
+            if (parentDirectoryName.IsNotNull())
+            {
+                CreateFolder(parentDirectoryName);
+            }
+
+            var optStatus = new OperationStatus() { Status = true };
+            try
+            {
+                if (_reportingService.GetItemType(@"/" + folderPath) == ItemTypeEnum.Folder)
+                {
+                    optStatus.Message = "Folder {0} already exist.";
+                }
+                else
+                {
+                    _reportingService.CreateFolder(directoryName,"/"+parentDirectoryName,null);
+
+                    optStatus.Message = "Create Folder {0} in {1}".FormatString(directoryName, parentDirectoryName);
+                }
+                return optStatus;
+            }
+            catch (SoapException soapException)
+            {
+                return OperationStatus.CreateFromException("Create Folder {0} Error \n\n".FormatString(folderPath), soapException);
+            }
+            catch (Exception exception)
+            {
+                return OperationStatus.CreateFromException("Exception in Delete Reports", exception);
+            }
+        }
         public OperationStatus DeleteRsResource(Reportmodel report)
         {
             var optStatus = new OperationStatus() { Status = true };

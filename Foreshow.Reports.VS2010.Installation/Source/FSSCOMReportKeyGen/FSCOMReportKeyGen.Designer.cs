@@ -73,9 +73,9 @@
             "Foreshow.Reports.System.Event.mp",
             "Foreshow.Reports.SQL.Resource.mp",
             "Foreshow.Reports.Unix.Resource.Usage.mp"});
-            this.mpname.Location = new System.Drawing.Point(73, 82);
+            this.mpname.Location = new System.Drawing.Point(123, 82);
             this.mpname.Name = "mpname";
-            this.mpname.Size = new System.Drawing.Size(431, 21);
+            this.mpname.Size = new System.Drawing.Size(381, 21);
             this.mpname.TabIndex = 3;
             this.mpname.SelectedIndexChanged += new System.EventHandler(this.MSGroup_KeyDown);
             this.mpname.SelectionChangeCommitted += new System.EventHandler(this.MSGroup_KeyDown);
@@ -121,9 +121,9 @@
             // txt_domain
             // 
             this.txt_domain.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.txt_domain.Location = new System.Drawing.Point(73, 50);
+            this.txt_domain.Location = new System.Drawing.Point(123, 50);
             this.txt_domain.Name = "txt_domain";
-            this.txt_domain.Size = new System.Drawing.Size(431, 20);
+            this.txt_domain.Size = new System.Drawing.Size(381, 20);
             this.txt_domain.TabIndex = 2;
             this.txt_domain.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MSGroup_KeyDown);
             this.txt_domain.KeyUp += new System.Windows.Forms.KeyEventHandler(this.MSGroup_KeyDown);
@@ -131,9 +131,9 @@
             // MSGroup
             // 
             this.MSGroup.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Left | System.Windows.Forms.AnchorStyles.Right)));
-            this.MSGroup.Location = new System.Drawing.Point(73, 21);
+            this.MSGroup.Location = new System.Drawing.Point(123, 21);
             this.MSGroup.Name = "MSGroup";
-            this.MSGroup.Size = new System.Drawing.Size(431, 20);
+            this.MSGroup.Size = new System.Drawing.Size(381, 20);
             this.MSGroup.TabIndex = 1;
             this.MSGroup.KeyDown += new System.Windows.Forms.KeyEventHandler(this.MSGroup_KeyDown);
             this.MSGroup.KeyUp += new System.Windows.Forms.KeyEventHandler(this.MSGroup_KeyDown);
@@ -143,9 +143,9 @@
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(6, 85);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(29, 13);
+            this.label3.Size = new System.Drawing.Size(78, 13);
             this.label3.TabIndex = 0;
-            this.label3.Text = "MP: ";
+            this.label3.Text = "MP/FileName: ";
             // 
             // label2
             // 
@@ -161,9 +161,9 @@
             this.label1.AutoSize = true;
             this.label1.Location = new System.Drawing.Point(7, 24);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(61, 13);
+            this.label1.Size = new System.Drawing.Size(113, 13);
             this.label1.TabIndex = 0;
-            this.label1.Text = "MS Group: ";
+            this.label1.Text = "MS Group/DB server: ";
             // 
             // FSCOMReportKeyGen
             // 
