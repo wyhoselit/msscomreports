@@ -2526,7 +2526,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(主機統計)"</Value>
+                  <Value>="Windows 網域帳號登入違例紀錄"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

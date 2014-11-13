@@ -1,4 +1,4 @@
-<project outputDir="P:\Projects\SCOMReports\Foreshow.Reports.Package\ACS.Install" snKey="" xmlns="http://confuser.codeplex.com">
+<project outputDir="P:\Projects\msscomreports.MOJ\Foreshow.Reports.Package\ACS.Install" snKey="" xmlns="http://confuser.codeplex.com">
   <rule pattern=".*">
     <confusion id="anti dump" />
     <confusion id="anti ildasm" />
@@ -7,5 +7,5 @@
     <confusion id="mtd proxy" />
     <confusion id="rename" />
   </rule>
-  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\ACS.Install\bin\Release\ACSInstall.exe" isMain="true" />
+  <assembly path="P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\ACS.Install\bin\Release\ACSInstall.exe" />
 </project>

@@ -7,5 +7,5 @@
     <confusion id="mtd proxy" />
     <confusion id="rename" />
   </rule>
-  <assembly path="P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\ACS.File.Install\bin\Release\ACSFileInstall.exe" />
+  <assembly path="P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\ACS.File.Install\bin\Release\ACSFileInstall.exe" isMain="true" />
 </project>

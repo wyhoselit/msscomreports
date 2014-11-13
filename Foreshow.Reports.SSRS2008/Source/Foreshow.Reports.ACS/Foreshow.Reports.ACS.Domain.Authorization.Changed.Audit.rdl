@@ -3115,7 +3115,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>= UCase(First(Fields!Domain.Value, "DomainList") )&amp;  " 網域內 主機授權變更追蹤紀錄"</Value>
+                  <Value>=" Windows 網域授權變更追蹤紀錄"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

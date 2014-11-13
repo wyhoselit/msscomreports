@@ -28,3 +28,14 @@ P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Rep
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.pdb
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.XmlSerializers.dll
 P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.csprojResolveAssemblyReference.cache
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.dll.config
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.XmlSerializers.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Foreshow.Reports.Helper.pdb
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Microsoft.EnterpriseManagement.Core.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Microsoft.EnterpriseManagement.OperationsManager.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\bin\Release\Microsoft.EnterpriseManagement.Runtime.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.csprojResolveAssemblyReference.cache
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.dll
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.pdb
+P:\Projects\msscomreports.MOJ\Foreshow.Reports.VS2010.Installation\Source\Foreshow.Reports.Helper\obj\Release\Foreshow.Reports.Helper.XmlSerializers.dll

@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.ACS</ID>
-      <Version>7.1.0.329</Version>
+      <Version>7.1.0.332</Version>
     </Identity>
     <Name>Foreshow.Reports.ACS</Name>
     <References>
@@ -2728,7 +2728,7 @@ iif(RowNumber(nothing) &gt; Parameters!Default_NumList.Value,true,False)
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -3213,7 +3213,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內主機 存取違例紀錄"</Value>
+                            <Value>="Windows 網域存取違例紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -6184,7 +6184,7 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -6922,7 +6922,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>= UCase(First(Fields!Domain.Value, "DomainList") )&amp;  " 網域內 主機授權變更追蹤紀錄"</Value>
+                            <Value>=" Windows 網域授權變更追蹤紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -9566,7 +9566,7 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -10020,7 +10020,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(主機統計)"</Value>
+                            <Value>="Windows 網域帳號登入違例紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -13034,7 +13034,7 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -13534,7 +13534,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; "網域內主機軌跡紀錄"</Value>
+                            <Value>="Windows 網域軌跡紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -16252,7 +16252,7 @@ iif(RowNumber("LoginAuditList_EventMachine") &gt; Parameters!Default_NumList.Val
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -16728,7 +16728,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; " 網域內Win主機 特殊權限帳號使用之登入登出紀錄"</Value>
+                            <Value>=" Windows 網域特殊權限帳號使用之登入登出紀錄"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -17320,7 +17320,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
               <DataSource Name="FSACSDB">
                 <ConnectionProperties>
                   <DataProvider>SQL</DataProvider>
-                  <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";Integrated Security=SSPI;"</ConnectString>
+                  <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";"</ConnectString>
                 </ConnectionProperties>
                 <rd:DataSourceID>a001ffbf-9d42-4d45-a29d-8dbfcea44bca</rd:DataSourceID>
                 <rd:SecurityType>DataBase</rd:SecurityType>
@@ -20061,7 +20061,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>=UCase(First(Fields!Domain.Value, "DomainList") )&amp; "網域內帳號登入稽核紀錄"</Value>
+                            <Value>= "Windows 使用者登入報表"</Value>
                             <Style>
                               <FontFamily>DFKai-SB</FontFamily>
                               <FontSize>24pt</FontSize>
@@ -23004,7 +23004,7 @@ Code.GetReportEndDate()
                 <DataType>DateTime</DataType>
                 <DefaultValue>
                   <Values>
-                    <Value>01/01/2011 11:59:59</Value>
+                    <Value>01/01/2014 23:59:59</Value>
                   </Values>
                 </DefaultValue>
                 <Prompt>[To]</Prompt>
@@ -23481,7 +23481,7 @@ End Function
                           <Paragraph>
                             <TextRuns>
                               <TextRun>
-                                <Value>=UCase(First(Fields!Domain.Value, "DomainList") ) &amp; "網域內登入失敗稽核紀錄(使用者帳號統計)"</Value>
+                                <Value>="WIndows 使用者登入失敗報表"</Value>
                                 <Style>
                                   <FontFamily>DFKai-SB</FontFamily>
                                   <FontSize>24pt</FontSize>
@@ -23973,7 +23973,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Description>ACS稽核報表</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Access.Fail.Audit">
-          <Name>Windows 網域存取違例(失敗)紀錄</Name>
+          <Name>Windows 網域存取違例紀錄</Name>
           <Description>Windows 網域存取違例(失敗)紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Authorization.Changed.Audit">
@@ -23981,11 +23981,11 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Description>Windows 網域授權變更追蹤紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Login.Fail.Audit">
-          <Name>Windows 網域內登入失敗稽核紀錄(主機統計)</Name>
+          <Name>Windows 網域帳號登入違例紀錄</Name>
           <Description>Windows 網域內登入失敗稽核紀錄(主機統計)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.Tracking.Audit">
-          <Name>Windows 網域軌跡(追蹤)紀錄</Name>
+          <Name>Windows 網域軌跡紀錄</Name>
           <Description>Windows 網域軌跡(追蹤)紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Domain.User.LoginLogout.Audit">
@@ -23993,11 +23993,11 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Description>Windows 網域特殊權限帳號使用之登入登出紀錄</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Login.Audit">
-          <Name>Windows 網域內帳號登入稽核(成功)紀錄</Name>
+          <Name>Windows 使用者登入報表</Name>
           <Description>Windows 網域內帳號登入稽核(成功)紀錄(Windows 使用者登入報表)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.ACS.Login.Fail.Audit">
-          <Name>Windows 網域內登入失敗稽核紀錄(使用者帳號統計)</Name>
+          <Name>Windows 使用者登入失敗報表</Name>
           <Description>網域內登入失敗稽核紀錄(使用者帳號統計)</Description>
         </DisplayString>
         <DisplayString ElementID="logo.png">
