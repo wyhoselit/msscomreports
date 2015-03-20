@@ -152,9 +152,13 @@ END
  
   Insert into @TempDisk
 
+
 		select TopLevelHostManagedEntityRowId
 		,InstanceName
-		, UsageMB = (100-  MIN(case when CounterName = '% Free Space'	THEN MinValue END) )* MIN(case when CounterName = 'Free Megabytes' THEN MinValue END) / MIN(case when CounterName = '% Free Space'	THEN MinValue END) 
+		, UsageMB =
+						(100-  MIN(case when CounterName = '% Free Space'	THEN MinValue END) ) 
+						* MIN(case when CounterName = 'Free Megabytes' THEN MinValue END) 
+						/ nullif( MIN(case when CounterName = '% Free Space'	THEN MinValue END) ,0)
 				, FreePerAll = MIN(case when CounterName = '% Free Space'	THEN MinValue END)
 				,FreeMBAll = MIN(case when CounterName = 'Free Megabytes' THEN MinValue END)
 		

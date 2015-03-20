@@ -50,9 +50,10 @@ namespace Foreshow.Reports.Helper
                         break;
 
                     case LoginType.WindowsUser:
-                    //    dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
-                    //    dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Integrated;
-                    //    break;
+                        dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
+                        dataSourceDefinition.CredentialRetrieval = CredentialRetrievalEnum.Integrated;
+                        break;
+
                     case LoginType.None:
                     default:
                         dataSourceDefinition.ConnectString += "Integrated Security=SSPI;";
@@ -64,7 +65,7 @@ namespace Foreshow.Reports.Helper
                 var properties = new Property[1];
                 var property = new Property { Name = "Hidden", Value = "true" };
                 properties[0] = property;
-                optStatus =  CreateFolder(dataSourceSetting.Parent);
+                optStatus = CreateFolder(dataSourceSetting.Parent);
                 if (!optStatus.Status) return optStatus;
 
                 _reportingService.CreateDataSource(dataSourceSetting.Name, dataSourceSetting.Parent, true,
@@ -92,11 +93,17 @@ namespace Foreshow.Reports.Helper
                 setProperty.Name = "Hidden";
                 setProperty.Value = (report.Hidden) ? "true" : "false";
                 properties[0] = setProperty;
-                optStatus =  CreateFolder(report.Folder);
+                if (!report.Folder.StartsWith("/"))
+                {
+                    report.Folder = @"/" + report.Folder;
+                }
+
+                optStatus = CreateFolder(report.Folder);
                 if (!optStatus.Status)
                 {
                     return optStatus;
                 }
+
                 var warnings = new Warning[] { };
                 switch (report.ItemType)
                 {
@@ -141,36 +148,55 @@ namespace Foreshow.Reports.Helper
             var reference = new DataSourceReference();
             DataSource ds;
             reference.Reference = report.Reference;
+            var reportPath = report.Path.Replace(@"\", @"/");
 
-            var dsarray = _reportingService.GetItemDataSources(report.Path);
+            var dsarray = _reportingService.GetItemDataSources(reportPath);
             ds = dsarray[0];
             ds.Item = (DataSourceReference)reference;
-            _reportingService.SetItemDataSources(report.Path, dsarray);
+            _reportingService.SetItemDataSources(reportPath, dsarray);
         }
 
-        public OperationStatus CreateFolder(string folderPath)
+        public OperationStatus CreateFolder(string path)
         {
-            if (folderPath.StartsWith("/"))
+            var optStatus = new OperationStatus() { Status = true };
+            if (path == "/") return optStatus;
+
+            if (CheckFolderExist(path)) return optStatus;
+
+            if (path.StartsWith("/"))
             {
-                folderPath = folderPath.Substring(1);
+                path = path.Substring(1);
             }
+            return CreateReportFolder(path);
+        }
+
+        public OperationStatus CreateReportFolder(string folderPath)
+        {
+            //https://github.com/PaulStovell/reporting-services-automation/blob/master/CreateFolder.rss
+            var optStatus = new OperationStatus() { Status = true };
+
             string parentDirectoryName = System.IO.Path.GetDirectoryName(folderPath).Replace(@"\", @"/");
             string directoryName = System.IO.Path.GetFileName(folderPath);
-            if (parentDirectoryName.IsNotNull())
+            if (!parentDirectoryName.IsEmpty())
             {
-                CreateFolder(parentDirectoryName);
+                CreateReportFolder(parentDirectoryName);
             }
 
-            var optStatus = new OperationStatus() { Status = true };
+
+            bool exists = CheckFolderExist(folderPath);
+
             try
             {
-                if (_reportingService.GetItemType(@"/" + folderPath) == ItemTypeEnum.Folder)
+                if (directoryName.IsEmpty())
                 {
-                    optStatus.Message = "Folder {0} already exist.";
+                    optStatus.Message = "directory Empty: {0}\n Parent Directory: {1}"
+                        .FormatString(directoryName,
+                        parentDirectoryName);
+                    return optStatus;
                 }
-                else
+                if (exists == false)
                 {
-                    _reportingService.CreateFolder(directoryName,"/"+parentDirectoryName,null);
+                    _reportingService.CreateFolder(directoryName, "/" + parentDirectoryName, null);
 
                     optStatus.Message = "Create Folder {0} in {1}".FormatString(directoryName, parentDirectoryName);
                 }
@@ -182,9 +208,10 @@ namespace Foreshow.Reports.Helper
             }
             catch (Exception exception)
             {
-                return OperationStatus.CreateFromException("Exception in Delete Reports", exception);
+                return OperationStatus.CreateFromException("Exception in Create Folder:  {0}".FormatString(folderPath), exception);
             }
         }
+
         public OperationStatus DeleteRsResource(Reportmodel report)
         {
             var optStatus = new OperationStatus() { Status = true };
@@ -192,7 +219,8 @@ namespace Foreshow.Reports.Helper
             {
                 if (CheckExist(report))
                 {
-                    _reportingService.DeleteItem(report.Path);
+                    var path = report.Path.Replace(@"\", @"/");
+                    _reportingService.DeleteItem(path);
                 }
                 else
                 {
@@ -208,6 +236,25 @@ namespace Foreshow.Reports.Helper
             {
                 return OperationStatus.CreateFromException("Exception in Delete Reports", exception);
             }
+        }
+
+        private bool CheckFolderExist(string path)
+        {
+            bool exists = false;
+
+            if (!path.StartsWith("/")) path = "/" + path;
+
+            try
+            {
+                if (_reportingService.GetItemType(path) == ItemTypeEnum.Folder)
+                {
+                    exists = true;
+                }
+            }
+            catch (Exception)
+            {
+            }
+            return exists;
         }
 
         /// <summary>
@@ -238,8 +285,8 @@ namespace Foreshow.Reports.Helper
 
             var returnedItems = _reportingService.FindItems(report.Folder, BooleanOperatorEnum.Or,
                                                                        conditions);
-
-            return returnedItems.Where(item => item.Type == report.ItemType).Any(item => item.Path == report.Path);
+            var path = report.Path.Replace(@"\", @"/");
+            return returnedItems.Where(item => item.Type == report.ItemType).Any(item => item.Path == path);
         }
 
         //public bool FindItems()

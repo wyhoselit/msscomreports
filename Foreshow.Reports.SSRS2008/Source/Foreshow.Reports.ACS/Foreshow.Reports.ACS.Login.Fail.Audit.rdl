@@ -122,6 +122,10 @@ Code.GetReportEndDate()
           <QueryParameter Name="@EventMachine">
             <Value>=iif(instr(Parameters!MachineFilter.Value,"[ALL]")&gt;0 , "[ALL]",Parameters!MachineFilter.Value )</Value>
           </QueryParameter>
+          <QueryParameter Name="@EventMachineExclude">
+            <Value>=Parameters!MachineExclude.Value</Value>
+            <rd:UserDefined>true</rd:UserDefined>
+          </QueryParameter>
           <QueryParameter Name="@user_SID">
             <Value>=iif(instr(Join(Parameters!User_SID.Value,"@"),"[ALL]")&gt;0 ,"[ALL]"
 , iif(instr(Join(Parameters!User_SID.Value,"@"),"[N/A]")&gt;0,"",Join(Parameters!User_SID.Value,",") ) )</Value>
@@ -2422,6 +2426,11 @@ Code.GetReportEndDate()
       </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>主機名稱(多筆使用 ',')</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="MachineExclude">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>排除主機名稱(多筆使用 ',')</Prompt>
     </ReportParameter>
     <ReportParameter Name="LoginType">
       <DataType>String</DataType>

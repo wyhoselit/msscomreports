@@ -25,9 +25,18 @@ namespace FSSCOMReportKeyGen
 
         private void btn_Generate_Click(object sender, EventArgs e)
         {
-            licence.Domain = txt_domain.Text;
-            licence.MPFileName = mpname.Text;
-            licence.ManagementGroup = MSGroup.Text;
+            if (report_type.SelectedIndex == 0)
+            {
+                licence.Domain = scom_domain.Text;
+                licence.MPFileName = mpname.Text;
+                licence.ManagementGroup = MSGroup.Text;
+            }
+            else
+            {
+                licence.Domain = sccm_domain.Text;
+                licence.MPFileName = sccm_report.Text;
+                licence.ManagementGroup = sccm_dbserver.Text;
+            }
 
             FSKeyGen.Text = MD5HashKey(licence);
 
@@ -139,12 +148,17 @@ namespace FSSCOMReportKeyGen
 
         private bool checkDataInput()
         {
-            if (MSGroup.Text.IsEmpty()  || mpname.Text.IsEmpty()) return false;
-            else
-                return true ;
+            switch (report_type.SelectedIndex)
+            {
+                case 0:
+                    return !MSGroup.Text.IsEmpty() && !mpname.Text.IsEmpty();
+                case 1:
+                    return !sccm_dbserver.Text.IsEmpty() && !sccm_report.Text.IsEmpty();
+            }
+            return false;
         }
 
-        private void MSGroup_KeyDown(object sender, KeyEventArgs e)
+        private void InputData_KeyDown(object sender, KeyEventArgs e)
         {
             if (checkDataInput())
             {
@@ -159,16 +173,15 @@ namespace FSSCOMReportKeyGen
                 btn_Generate.Enabled = false;
         }
 
-        private void MSGroup_KeyDown(object sender, EventArgs e)
+        private void InputData_TextChanged(object sender, EventArgs e)
         {
-            if (checkDataInput())
-            {
-                btn_Generate.Enabled = true;
-            }
-            else
-            {
-                btn_Generate.Enabled = false;
-            }
+            btn_Generate.Enabled = checkDataInput();
         }
+
+
+        //private void MSGroup_KeyDown(object sender, EventArgs e)
+        //{
+        //    btn_Generate.Enabled = checkDataInput();
+        //}
     }
 }
