@@ -1,5 +1,0 @@
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Sample\QueryEvents\bin\Release\QueryEvents.exe
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Sample\QueryEvents\bin\Release\QueryEvents.pdb
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Sample\QueryEvents\obj\x86\Release\QueryEvents.exe
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Sample\QueryEvents\obj\x86\Release\QueryEvents.pdb
-P:\Projects\SCOMReports\Foreshow.Reports.VS2010.Installation\Sample\QueryEvents\obj\x86\Release\QueryEvents.csprojResolveAssemblyReference.cache
