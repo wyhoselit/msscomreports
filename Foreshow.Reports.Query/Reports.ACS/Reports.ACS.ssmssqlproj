@@ -27,6 +27,18 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.5.15:slowhand">
+          <Created>2014-12-26T15:47:02.8645078+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.5.15</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
       </Items>
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
@@ -80,8 +92,8 @@
           <FullPath>FS_ACS_Domain_Tracking.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Login.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_ACS_Login.sql</FullPath>
         </FileNode>
@@ -138,6 +150,12 @@
           <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>DBInfoDefault.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_ServerLogin.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_ACS_ServerLogin.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>

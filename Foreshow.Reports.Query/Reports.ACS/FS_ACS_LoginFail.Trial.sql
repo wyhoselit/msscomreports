@@ -12,6 +12,7 @@ EXEC	 [dbo].[FS_ACS_LoginFail]
 		@StartDate =  '2012/10/5' --dateadd(dd,-2,getdate()),
 		,@EndDate =  '2012/10/6' --dateadd(dd,0,getdate()),
 		,@EventMachine = NULL -- 'SCOM%' -- NULL
+		,@EventMachineExclude = NULL
 		,@user_SID = NULL --N'S-_-0-0' -- N'%18' --'[N/A]' --N'<ALL>'
 		,@UserDomain = NULL --'slowhand' -- 'Foreshow%'-- 'FORE%,slow%' --NULL --NULL
 		,@UserAccount = NULL  -- 'slow%'-- 'Admin%' 'Admin%,slow%' 'slow%,Admin%,<ALL>'  --NULL
@@ -29,6 +30,7 @@ ALTER
 	@StartDate datetime,
 	@EndDate datetime = NULL,
 	@EventMachine nvarchar(max) = Null,
+	@EventMachineExclude nvarchar(max) = Null,
 	@user_SID nvarchar(max) = Null,
 	@UserDomain nvarchar(max) = Null,
 	@UserAccount nvarchar(max) = NULL,
@@ -106,6 +108,13 @@ WITH ACSData AS
 				or @EventMachine = ''
 				or CHARINDEX('<ALL>', @EventMachine ) > 0
 				or EventMachine like MachineFilter.Item
+		)
+		AND
+		(
+			@EventMachineExclude = ''
+		or @EventMachineExclude is null
+		or 
+			EventMachine NOT IN  (select txt_value from dbo.FS_ACS_ParseText2Table(@EventMachineExclude,',') )  
 		)
 		AND 
 			(
