@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Usage.SKM</ID>
-      <Version>7.1.0.284</Version>
+      <Version>7.1.0.290</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Usage.SKM</Name>
     <References>
@@ -8331,7 +8331,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.SKM">
           <Name>Foreshow 客制化報表 - Windows 系統資源使用(SKM)</Name>
-          <Description>Windows系統資源使用客制化報表</Description>
+          <Description>Windows系統資源使用客制化報表(SKM)</Description>
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.SKM.Dashboard.Disk">
           <Name>Windows 伺服器磁碟空間使用資源統計表</Name>

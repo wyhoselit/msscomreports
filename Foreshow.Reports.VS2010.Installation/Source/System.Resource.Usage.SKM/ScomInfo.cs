@@ -23,7 +23,7 @@ namespace Foreshow.Reports.Install
         private static readonly string LogName = Process.GetCurrentProcess().ProcessName;
         private readonly LogString _myLogger = LogString.GetLogString(LogName);
         private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
-
+        private const string _mp = "Foreshow.Reports.System.Resource.Usage.SKM";
         /// <summary>
         ///     Variable to hold the ConnectionString for each report.
         /// </summary>
@@ -181,7 +181,7 @@ namespace Foreshow.Reports.Install
 
             if (ComfrimFormError(header, message)) return;
 
-            CheckLicence(GetManagementServer(), "Foreshow.Reports.System.Resource.Usage.SKM.mp");
+            CheckLicence(GetManagementServer(), _mp + ".mp");
             if (!_installationStatus.Status)
             {
                 return;
@@ -669,7 +669,7 @@ namespace Foreshow.Reports.Install
             _myLogger.Add("Remove MPs");
             ManagementServer managementServer = GetManagementServer();
             IMPHelper mpHelper = new MpHelper(managementServer);
-            _unstallationStatus = mpHelper.UninstallMP("Foreshow.Reports.System.Resource.Usage");
+            _unstallationStatus = mpHelper.UninstallMP(_mp);
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add("Uninstall MP Error: {0}".FormatString(_unstallationStatus.Message));
