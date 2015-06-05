@@ -1,0 +1,124 @@
+<?xml version="1.0"?>
+<SqlWorkbenchSqlProject xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Name="System.Nix.Performance.TrendComparation">
+  <Items>
+    <LogicalFolder Name="Connections" Type="2" Sorted="true">
+      <Items>
+        <ConnectionNode Name="(local)\sqlexpress:SCOMDEV\slowhand_huang">
+          <Created>2015-06-04T10:20:02.4322422+08:00</Created>
+          <Type>SQL</Type>
+          <Server>(local)\sqlexpress</Server>
+          <UserName />
+          <Authentication>Windows Authentication</Authentication>
+          <InitialDB>OperationsManagerDW</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+        <ConnectionNode Name="10.2.1.15:slowhand">
+          <Created>2015-06-04T10:21:13.6470859+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.1.15</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Queries" Type="0" Sorted="true">
+      <Items>
+        <FileNode Name="FS_SNPTC_CPUReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_CPUReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_DISKReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_DISKReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GETDATE.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_GETDATE.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GetCPUInfo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_SNPTC_GetCPUInfo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GetComputerList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_GetComputerList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GetGroupList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_GetGroupList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GetLDInfo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_GetLDInfo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_GetMEMInfo.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_SNPTC_GetMEMInfo.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_MEMReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_MEMReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_ParseText2Table.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_PerfDaily.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FS_SNPTC_PerfDaily.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SNPTC_PerfDaily_Trial.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
+          <AssociatedConnUserName />
+          <FullPath>FS_SNPTC_PerfDaily_Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FindInvertory.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FindInvertory.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FindPerfList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <FullPath>FindPerfList.sql</FullPath>
+        </FileNode>
+      </Items>
+    </LogicalFolder>
+    <LogicalFolder Name="Miscellaneous" Type="3" Sorted="true">
+      <Items />
+    </LogicalFolder>
+  </Items>
+</SqlWorkbenchSqlProject>
