@@ -630,7 +630,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>1.23492cm</Height>
+              <Height>1cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -667,7 +667,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>14.17948cm</Height>
+              <Height>13.96781cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -991,7 +991,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             </Style>
                           </ChartNoDataMessage>
                           <DataSetName>PerformanceData</DataSetName>
-                          <Top>0.3175cm</Top>
+                          <Top>0cm</Top>
                           <Left>0cm</Left>
                           <Height>8.7cm</Height>
                           <Width>28cm</Width>
@@ -2029,7 +2029,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             </Tablix>
                           </ReportItems>
                           <KeepTogether>true</KeepTogether>
-                          <Top>9.16023cm</Top>
+                          <Top>8.84273cm</Top>
                           <Left>0.0205cm</Left>
                           <Height>4.87544cm</Height>
                           <Width>27.9795cm</Width>
@@ -2082,12 +2082,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </TablixRowHierarchy>
         <RepeatRowHeaders>true</RepeatRowHeaders>
         <DataSetName>PerformanceData</DataSetName>
-        <PageBreak>
-          <BreakLocation>End</BreakLocation>
-        </PageBreak>
         <Top>4.20682cm</Top>
         <Left>0cm</Left>
-        <Height>15.4144cm</Height>
+        <Height>14.96781cm</Height>
         <Width>28.18447cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
@@ -2147,7 +2144,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Textbox>
     </ReportItems>
-    <Height>19.93873cm</Height>
+    <Height>19.40956cm</Height>
     <Style />
   </Body>
   <ReportParameters>

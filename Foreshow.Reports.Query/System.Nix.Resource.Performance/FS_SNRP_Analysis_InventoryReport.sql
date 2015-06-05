@@ -9,15 +9,13 @@ GO
 EXEC FS_SNRP_GetGroupList
 
 EXEC [dbo].[FS_SNRP_Analysis_InventoryReport]
-		@StartDate = '2013/5/20'
-		,@EndDate = '2013/5/27'
+		@StartDate = '2015/5/29'
+		,@EndDate = '2015/12/27'
 		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
---		,@UserGroup= '137'
-		,@UserGroup= '4887'
---		,@UserGroup= '313,1144'
+  		,@UserGroup= '187'
 		,@Servers = '[ALL]'
 		,@FilterDisk = 'ALL'
-		,@MemObject ='Memory,Paging File'
+		,@MemObject ='Memory'
 		,@MemCounter = '% Committed Bytes In Use,PercentMemoryUsed'
 		,@Aggregation = 'Hourly'
 		
@@ -69,7 +67,7 @@ else
 select @ThisMemCounter = @MemCounter
 if @ThisMemCounter is null or @ThisMemCounter  =''
 Begin
-	select @ThisMemCounter = 'Available MBytes'
+	select @ThisMemCounter = 'Available MBytes Memory,Used Memory MBytes'
 End
 
 
@@ -104,20 +102,14 @@ Declare @TempPerf Table
 Declare @TempDisk Table
 (
 TopLevelHostManagedEntityRowId int
+,[DiskUsageMB] float
+,HDDFreeMB float
 ,LastMinValue float
-)
-Declare  @Inventory TABLE 
-  ( 
-	TopLevelHostManagedEntityRowId int
-    ,PhysicalMemory float 
-    ,LogicalDisk  nvarchar(max) 
-    ,HDDSize float 
-  )	 
-  
+)  
 declare @ObjectFilter nchar(200);
 declare @CounterFilter nchar(200);
-select @ObjectFilter = N'Processor Information,Processor,LogicalDisk'  +','+ @ThisMemObject;
-select @CounterFilter = N'% Processor Time,% Free space' +',' + @ThisMemCounter;
+select @ObjectFilter = N'Processor,Logical Disk'  +','+ @ThisMemObject;
+select @CounterFilter = N'% Processor Time,% Free space,Used Megabytes,Free Megabytes' +',' + @ThisMemCounter;
 
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
@@ -154,69 +146,27 @@ END
   Insert into @TempDisk
 
 		select TopLevelHostManagedEntityRowId
-				, Min(MinValue) 
+				,[DiskUsageMB] = SUM( Case when Disk.CounterName = 'Used Megabytes' then Disk.AverageValue end )
+				,HDDFreeMB = SUM(Case when Disk.CounterName = 'Free Megabytes' then Disk.AverageValue end)
+				,LastMinValue = Min(case when Disk.CounterName='% Free space' then Disk.MinValue end)
 		from
 		 (
 		select ROW_NUMBER() over 
 			(
-				PARTITION BY TopLevelHostManagedEntityRowId,InstanceName 
+				PARTITION BY TopLevelHostManagedEntityRowId,CounterName,InstanceName 
 				ORDER BY Datetime DESC
 			) as ROW
-			, TopLevelHostManagedEntityRowId,InstanceName,Datetime
-			,AverageValue,MinValue,MaxValue
+			, TopLevelHostManagedEntityRowId,CounterName, InstanceName,Datetime
+			,AverageValue, MinValue
 		from @TempPerf where ObjectName = 'Logical Disk'
 		) Disk
 		where Disk.ROW =1
 		Group by TopLevelHostManagedEntityRowId
 
+
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
   
-  /*
-  select * FROM         vManagedEntity e2 
-	 left join vManagedEntityProperty p2 on p2.managedentityrowid = e2.ManagedEntityRowId  
-	 WHERE  todatetime is null 
-	 and toplevelHostmanagedEntityRowId = 3424
-  */
-	insert into @Inventory
-	 select  TopLevelHostManagedEntityRowId
-	 ,PhysicalMemory = max(Convert(float,PhysicalMemory)) 
-	 ,LogicalDisk = 
-	STUFF( ( 
-	 SELECT      
-			   ','+ e2.DisplayName+ CAST(CAST( T2.PropertyXML.value('.','decimal')/1024/1024/1024 AS DECIMAL(38,0)) AS VARCHAR(10) )   + ' G' 
-	 FROM         vManagedEntity e2 
-	 left join vManagedEntityProperty p2 on p2.managedentityrowid = e2.ManagedEntityRowId  
-	 CROSS APPLY p2.PropertyXml.nodes('/Root/Property') AS T2(PropertyXML) 
-	 WHERE  todatetime is null and e2.TopLevelHostManagedEntityRowId = temp2.TopLevelHostManagedEntityRowId and   (Fullname LIKE '%LogicalDisk%') 
-	 and T2.PropertyXML.value('@Guid','uniqueidentifier')IN ('60C0B971-D523-6564-0BE5-E8649E194A25') 
-	 and T2.PropertyXML.value('.','nvarchar(256)') is not null
-	 and  e2.DisplayName LIKE '[A-Z]%'
-	 order by e2.DisplayName
-	 FOR XML PATH('')  
-	 ) ,1,1,'')
-	   ,HDSize = sum(Convert(float,LogicalDisk)) 
-	  FROM 
-	 ( 
-	 SELECT      
-	    TopLevelHostManagedEntityRowId
-	 ,          [PhysicalMemory] = CASE 
-			   WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = 'D2012547-6EEF-FFCF-EF83-316AEFF4F079') THEN 
-			   T.PropertyXML.value('.','nvarchar(256)') END 
-	 ,          [LogicalDisk] = CASE 
-			   WHEN (T.PropertyXML.value('@Guid','uniqueidentifier') = '60C0B971-D523-6564-0BE5-E8649E194A25') THEN 
-			   T.PropertyXML.value('.','nvarchar(256)') END 
-	 FROM         vManagedEntity e 
-	 left join vManagedEntityProperty p on p.managedentityrowid = e.ManagedEntityRowId  
-	 CROSS APPLY p.PropertyXml.nodes('/Root/Property') AS T(PropertyXML) 
-	 WHERE  todatetime is null and   (FullName LIKE 'Microsoft.Windows.OperatingSystem:%' or FullName LIKE 'microsoft.windows.%logicaldisk%' ) 
-	 and T.PropertyXML.value('@Guid','uniqueidentifier')IN (
-	 'D2012547-6EEF-FFCF-EF83-316AEFF4F079' 
-	 ,'60C0B971-D523-6564-0BE5-E8649E194A25') 
-	 ) temp2  where 1 =1 
-
-	 group by TopLevelHostManagedEntityRowId ;
-
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError
 
@@ -226,17 +176,24 @@ select
 	,[CPU_MIN] = avg(case when ObjectName like 'Processor%' THEN MinValue END)   
 	,[CPU_MAX] = avg(case when ObjectName like 'Processor%' THEN MaxValue END)   
 	,[CPU_AVG] = AVG(case when ObjectName like 'Processor%' THEN AverageValue END)   
-	,[PhysicalMem] = max(Inventory.PhysicalMemory)  
+	,[PhysicalMem] =Max( MemInfo.MUsed) + Max(MemInfo.MAvail)
 	,[MEM_MIN] = avg(case when ObjectName = 'Memory' THEN MinValue END)   
 	,[MEM_MAX] = avg(case when ObjectName = 'Memory'  THEN MaxValue END)   
 	,[MEM_AVG] = AVG(case when ObjectName = 'Memory' THEN AverageValue END)   
-	,[HDDInfo] = MAX(Inventory.LogicalDisk)
-	,[HDDSize] = max(Inventory.HDDSize)  
+	,[HDDSize] = Max(Disk.[DiskUsageMB]) +Max(Disk.HDDFreeMB)  
 	,[DISK_MIN] = max(Disk.LastMinValue)  
 from 
 @TempPerf h
 left join @TempDisk Disk on Disk.TopLevelHostManagedEntityRowId = h.TopLevelHostManagedEntityRowId
-left join @Inventory Inventory on Inventory.TopLevelHostManagedEntityRowId = h.TopLevelHostManagedEntityRowId
+left join
+	(select TopLevelHostManagedEntityRowId,  [MUsed] = 
+			AVG( case  when CounterName= 'Used Memory MBytes'  then AverageValue end),
+			[MAvail] =  AVG(  case  when CounterName = 'Available MBytes Memory'  then AverageValue end)
+			from @TempPerf
+			where CounterName= 'Used Memory MBytes' or CounterName= 'Available MBytes Memory' 
+			 GROUP By TopLevelHostManagedEntityRowId) MemInfo
+		on MemInfo.TopLevelHostManagedEntityRowId = h.TopLevelHostManagedEntityRowId
+		
 Group by h.TopHost
 ;
 

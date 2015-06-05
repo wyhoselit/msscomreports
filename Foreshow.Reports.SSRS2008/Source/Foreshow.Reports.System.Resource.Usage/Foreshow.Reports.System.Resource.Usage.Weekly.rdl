@@ -746,7 +746,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>0.99946cm</Height>
+              <Height>1.11557cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -784,7 +784,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>14.17593cm</Height>
+              <Height>14.29204cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -2068,6 +2068,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <GroupExpressions>
                   <GroupExpression>=Fields!ObjectName.Value</GroupExpression>
                 </GroupExpressions>
+                <PageBreak>
+                  <BreakLocation>End</BreakLocation>
+                </PageBreak>
               </Group>
               <TablixMembers>
                 <TablixMember />
@@ -2078,12 +2081,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </TablixRowHierarchy>
         <RepeatRowHeaders>true</RepeatRowHeaders>
         <DataSetName>PerformanceData</DataSetName>
-        <PageBreak>
-          <BreakLocation>End</BreakLocation>
-        </PageBreak>
         <Top>4.70063cm</Top>
         <Left>0cm</Left>
-        <Height>15.17539cm</Height>
+        <Height>15.40761cm</Height>
         <Width>28.08599cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
@@ -2143,7 +2143,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Textbox>
     </ReportItems>
-    <Height>19.98477cm</Height>
+    <Height>20.24935cm</Height>
     <Style />
   </Body>
   <ReportParameters>

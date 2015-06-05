@@ -751,7 +751,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           </TablixColumns>
           <TablixRows>
             <TablixRow>
-              <Height>0.99946cm</Height>
+              <Height>1cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -784,13 +784,12 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>14.17593cm</Height>
+              <Height>14.2303cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -2089,7 +2088,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         <DataSetName>PerformanceData</DataSetName>
         <Top>4.70063cm</Top>
         <Left>0cm</Left>
-        <Height>15.17539cm</Height>
+        <Height>15.23031cm</Height>
         <Width>28.08599cm</Width>
         <ZIndex>1</ZIndex>
         <Style>
