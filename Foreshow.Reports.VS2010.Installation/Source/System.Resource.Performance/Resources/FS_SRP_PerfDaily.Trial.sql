@@ -134,7 +134,7 @@ select
 					   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
 		 INNER JOIN  
 					   vManagedEntity vME ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
-		and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SRU_ParseText2Table(@Path,',')) ))
+		and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SRP_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SRP_ParseText2Table(@Path,',')) ))
 		and (@UserGroup is NULL OR
 			 @UserGroup = '-1' OR
 			(
@@ -147,8 +147,8 @@ select
 					   vRule ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
 		 INNER JOIN  
 					   vPerformanceRule ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
-		and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SRU_ParseText2Table(@CounterName,',')))
-		and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SRU_ParseText2Table(@ObjectName,',')) ) )
+		and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SRP_ParseText2Table(@CounterName,',')))
+		and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SRP_ParseText2Table(@ObjectName,',')) ) )
 		where 
 		(DATEADD(dd, 0, DATEDIFF(dd, 0,  Dateadd(minute,@localZoneOffset ,vPerf.Datetime)  )) between @StartDate and @EndDate) 
 

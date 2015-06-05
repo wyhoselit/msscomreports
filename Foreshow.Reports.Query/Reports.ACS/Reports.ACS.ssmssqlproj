@@ -3,18 +3,6 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.1.111:slowhand">
-          <Created>2014-04-09T16:01:00.9636094+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.1.111</Server>
-          <UserName>slowhand</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName />
-        </ConnectionNode>
         <ConnectionNode Name="10.2.1.15:slowhand">
           <Created>2014-07-28T13:56:47.5871406+08:00</Created>
           <Type>SQL</Type>
@@ -44,51 +32,51 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="FS_ACS_Domain_Access_Fail.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_Domain_Access_Fail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_ParseText2Table.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_DelimitedSplit8K.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_DelimitedSplit8K.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_EVENTDESCRIPTION.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_EVENTDESCRIPTION.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Domain_Authorization_Changed.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_Domain_Authorization_Changed.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Domain_LoginFail.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_Domain_LoginFail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Domain_LoginLogout.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_Domain_LoginLogout.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Domain_Tracking.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_Domain_Tracking.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Login.sql">
@@ -98,9 +86,9 @@
           <FullPath>FS_ACS_Login.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_LoginFail.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_ACS_LoginFail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_Domain_Access_Fail.Trial.sql">
@@ -146,9 +134,9 @@
           <FullPath>FS_ACS_LoginFail.Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="DBInfoDefault.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.111:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.111</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>DBInfoDefault.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_ServerLogin.sql">
