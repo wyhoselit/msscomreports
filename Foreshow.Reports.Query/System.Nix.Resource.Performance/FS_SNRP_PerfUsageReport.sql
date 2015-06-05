@@ -1,0 +1,228 @@
+
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+-- =============================================
+-- Author:		<Foreshow,Slowhand>
+/*
+EXEC [dbo].[FS_SNRP_PerfUsageReport]
+		@startDate = '2015/1/1'
+		,@UserGroup = '187'
+		,@EndDate = '2015/12/30'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@Servers = '[ALL]'
+		,@FilterDisk = 'ALL'
+		,@MemObject ='Memory'
+		,@MemCounter = '% Used Memory'
+		,@Aggregation = 'Daily'
+		
+*/		
+
+-- Date:		2015/6/10
+-- =============================================
+
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SNRP_PerfUsageReport')
+	BEGIN
+		EXECUTE ('CREATE PROCEDURE dbo.[FS_SNRP_PerfUsageReport] AS RETURN 1')
+	END
+GO
+
+ALTER
+ PROCEDURE dbo.FS_SNRP_PerfUsageReport
+	@StartDate datetime,
+	@EndDate datetime = NULL,
+	@UserGroup nvarchar(max) = Null,
+	@Servers nvarchar(max) = NULL,
+	@PerfHours nchar(100) = NULL,
+	@FilterDisk nvarchar(200) = NULL,
+	@MemObject nvarchar(100) = NULL,
+	@MemCounter nvarchar(100) = NULL,
+	@Aggregation nvarchar(10) = Daily
+WITH ENCRYPTION 
+AS
+BEGIN
+set nocount on
+  DECLARE @Error int
+  DECLARE @ExecError int
+
+	Declare @ThisMemObject nchar(100);
+	Declare @ThisMemCounter nchar(100);
+	Declare @ThisAggregation nchar(10);
+	select @ThisAggregation = @Aggregation;
+if @ThisAggregation is null or @ThisAggregation = ''
+Begin 
+	select @ThisAggregation = 'Daily'
+End
+
+select @ThisMemObject = @MemObject
+if @ThisMemObject is null or @ThisMemObject  =''
+Begin
+	select @ThisMemObject = 'Memory'
+End
+else
+
+select @ThisMemCounter = @MemCounter
+if @ThisMemCounter is null or @ThisMemCounter  =''
+Begin
+	select @ThisMemCounter = '% Used Memory'
+End
+
+
+Declare @TempPerf Table
+(
+   TopHost nvarchar(max)
+,ManagedEntityRowId int
+,ManagedEntityTypeRowId int
+,TopLevelHostManagedEntityRowId int
+,FullName nvarchar(max)
+,Path nvarchar(max)
+,Name  nvarchar(max)
+,DisplayName nvarchar(max)
+,ManagedEntityDefaultName nvarchar(max)
+,RuleRowId int
+,RuleSystemName nvarchar(256)
+,RuleDefaultName nvarchar(256)
+,RuleDefaultDescription nvarchar(max)
+,ObjectName nvarchar(256)
+,CounterName nvarchar(256)
+,MultiInstanceInd bit
+,LastReceivedDateTime Datetime
+,InstanceName nvarchar(256)
+,Datetime DateTime
+,SampleCount int
+,AverageValue float
+,MinValue float
+,MaxValue float
+,StandardDeviation float
+)
+
+Declare @TempDisk Table
+(
+TopLevelHostManagedEntityRowId int
+,InstanceName nvarchar(256)
+,UsageMB Float
+,FreePerAll float 
+,FreeMBAll  float
+)
+
+declare @ObjectFilter nchar(200);
+declare @CounterFilter nchar(200);
+select @ObjectFilter = N'Processor,Logical Disk,Network Adapter, Network Interface'  +','+ @ThisMemObject;
+select @CounterFilter = N'% Processor Time,% Used Space,% Free space,Used Megabytes,Free Megabytes,Bytes Sent/sec,Bytes Received/sec' +',' + @ThisMemCounter;
+
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+if @ThisAggregation = 'Hourly'
+Begin 
+	insert into @TempPerf 
+	exec   FS_SNRP_PerfHourly  @StartDate, @EndDate,@UserGroup,@Servers ,@ObjectFilter ,@CounterFilter;
+
+	if not (@PerfHours is null or @PerfHours = '')  
+	BEGIN
+	 delete from @TempPerf where datepart(hh,datetime) not in (select int_value from dbo.FS_SNRP_ParseText2Table(@PerfHours,',') )
+	END
+End
+Else
+Begin
+ 	insert into @TempPerf 
+		exec   FS_SNRP_PerfDaily  @StartDate, @EndDate,@UserGroup,@Servers ,@ObjectFilter ,@CounterFilter;
+End
+
+delete from @TempPerf where (FullName like '%Windows%' ) ;
+
+
+if not (@FilterDisk is null or @FilterDisk = '' or @FilterDisk = 'ALL')  
+BEGIN
+delete from @TempPerf where ObjectName='Logical Disk'  
+							and  InstanceName not in (select txt_value  from dbo.FS_SNRP_ParseText2Table(@FilterDisk,',')) 
+END
+
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+
+-- DEV
+
+	
+	
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+ 
+  Insert into @TempDisk
+
+		select TopLevelHostManagedEntityRowId
+		,InstanceName
+		, UsageMB =MIN(case when CounterName = 'Used Megabytes'	THEN MinValue END)
+		, FreePerAll = MIN(case when CounterName = '% Free Space'	THEN MinValue END)
+		,FreeMBAll = MIN(case when CounterName = 'Free Megabytes' THEN MinValue END)
+		
+		from
+		 (
+		select ROW_NUMBER() over 
+			(
+				PARTITION BY TopLevelHostManagedEntityRowId, CounterName,InstanceName 
+				ORDER BY Datetime DESC
+			) as ROW
+			, TopLevelHostManagedEntityRowId,InstanceName,Datetime
+			,CounterName
+			,AverageValue,MinValue,MaxValue
+		from @TempPerf where ObjectName = 'Logical Disk'
+		) Disk
+		where Disk.ROW =1
+		Group by TopLevelHostManagedEntityRowId,InstanceName
+	
+	
+	
+		
+ SET @Error = @@ERROR
+  IF @Error <> 0 GOTO QuitError
+
+select Report.*
+
+	,[DISK_USAGEMB] = Disk.TUsageMB  
+	,[DISK_FREEMB] = Disk.TFreeMB 
+	,[DISK_SIZEMB] = Disk.TUsageMB  + Disk.TFreeMB 
+	FROM
+(
+select 
+	h.TopHost
+	,h.TopLevelHostManagedEntityRowId
+	,[CPU_MIN] = avg(case when ObjectName like 'Processor%' THEN MinValue END)   
+	,[CPU_MAX] = avg(case when ObjectName like 'Processor%' THEN MaxValue END)   
+	,[CPU_AVG] = AVG(case when ObjectName like 'Processor%' THEN AverageValue END)   
+	,[MEM_MIN] = avg(case when ObjectName = 'Memory' THEN MinValue END)   
+	,[MEM_MAX] = avg(case when ObjectName = 'Memory'  THEN MaxValue END)   
+	,[MEM_AVG] = AVG(case when ObjectName = 'Memory' THEN AverageValue END)   
+	
+	,[ByteSent_MIN] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec' THEN MinValue END)   
+	,[ByteSent_MAX] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN MaxValue END)   
+	,[ByteSent_AVG] = AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN AverageValue END)  
+	
+	
+	,[ByteReceived_MIN] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'  THEN MinValue END)   
+	,[ByteReceived_MAX] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'    THEN MaxValue END)   
+	,[ByteReceived_AVG] = AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'   THEN AverageValue END)  
+	from 
+@TempPerf h
+Group by h.TopHost, h.TopLevelHostManagedEntityRowId
+) Report
+left join 
+	(select TopLevelHostManagedEntityRowId
+			, TUsageMB = SUM(UsageMB)
+			, TFreeMB = SUM(FreeMBAll) From @TempDisk Group by TopLevelHostManagedEntityRowId)
+				 Disk on Disk.TopLevelHostManagedEntityRowId = Report.TopLevelHostManagedEntityRowId
+
+;
+
+  
+QuitError:
+  RETURN @Error  
+
+END
+GO
+
+GRANT EXECUTE ON dbo.[FS_SNRP_PerfUsageReport] TO OpsMgrReader
+GO
+
