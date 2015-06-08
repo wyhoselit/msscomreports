@@ -15,7 +15,7 @@ EXEC 	[dbo].[FS_SNPTC_MEMReport]
 		,@UserGroup='187'
 		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
 		,@Servers = '[ALL]' --'ACS' , --
-		-- @MemObject = 'Memory,Paging File',
+		-- @MemObject = 'Memory',
 		-- @MemCounter = '% Used Memory',
 		,@Aggregation = 'Daily'
 */

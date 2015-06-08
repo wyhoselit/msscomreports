@@ -110,7 +110,7 @@ TopLevelHostManagedEntityRowId int
 declare @ObjectFilter nchar(200);
 declare @CounterFilter nchar(200);
 select @ObjectFilter = N'Processor Information,Processor,Logical Disk,Network Adapter, Network Interface'  +','+ @ThisMemObject;
-select @CounterFilter = N'% Processor Time,Used Megabytes,Free Megabytes ,Bytes Sent/sec,Bytes Received/sec' +',' + @ThisMemCounter;
+select @CounterFilter = N'% Processor Time,Used Megabytes,Free Megabytes,Bytes Sent/sec,Bytes Received/sec' +',' + @ThisMemCounter;
 
  SET @Error = @@ERROR
   IF @Error <> 0 GOTO QuitError

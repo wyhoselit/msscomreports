@@ -29,6 +29,8 @@ Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "System.Nix.Resource.Usage",
 EndProject
 Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "System.Nix.Resource.Performance", "Source\System.Nix.Resource.Performance\System.Nix.Resource.Performance.rptproj", "{7A6F7D14-3F87-4490-9CA7-79DFAE7D941F}"
 EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "System.Nix.Performance.TrendComparation", "Source\System.Nix.Performance.TrendComparation\System.Nix.Performance.TrendComparation.rptproj", "{0595D835-E0F3-4D6F-9031-864FB49A4BFA}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Default = Debug|Default
@@ -195,6 +197,16 @@ Global
 		{7A6F7D14-3F87-4490-9CA7-79DFAE7D941F}.Release|Default.ActiveCfg = Release
 		{7A6F7D14-3F87-4490-9CA7-79DFAE7D941F}.Release|Default.Build.0 = Release
 		{7A6F7D14-3F87-4490-9CA7-79DFAE7D941F}.Release|Default.Deploy.0 = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Debug|Default.ActiveCfg = DebugLocal
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Debug|Default.Build.0 = DebugLocal
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.DebugLocal|Default.Build.0 = DebugLocal
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Production|Default.ActiveCfg = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Production|Default.Build.0 = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Production|Default.Deploy.0 = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Release|Default.ActiveCfg = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Release|Default.Build.0 = Release
+		{0595D835-E0F3-4D6F-9031-864FB49A4BFA}.Release|Default.Deploy.0 = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

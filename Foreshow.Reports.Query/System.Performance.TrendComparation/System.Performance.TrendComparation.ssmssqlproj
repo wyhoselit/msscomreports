@@ -44,9 +44,9 @@
           <FullPath>FS_SPTC_GetCPUInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetGroupList.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SPTC_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetLDInfo.sql">

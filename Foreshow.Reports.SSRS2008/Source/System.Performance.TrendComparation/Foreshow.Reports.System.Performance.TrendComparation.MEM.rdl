@@ -130,10 +130,8 @@ ManagedEntityTypeRowID int,
 FullName nvarchar(max),
 DisplayName nvarchar(max)
 )
-
 insert into @GroupList
-exec FS_SRU_getGrouplist
-
+exec FS_SPTC_getGrouplist
 
 select  ManagedEntityRowID,DisplayName from @GroupList
 where FullName like '%.Windows.%' 

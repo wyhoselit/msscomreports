@@ -113,14 +113,6 @@ Join(Parameters!Servers.Value,",") )</Value>
             <Value>=Parameters!Aggregation.Value</Value>
             <rd:UserDefined>true</rd:UserDefined>
           </QueryParameter>
-          <QueryParameter Name="@MemObject">
-            <Value>=Parameters!MemObject.Value</Value>
-            <rd:UserDefined>true</rd:UserDefined>
-          </QueryParameter>
-          <QueryParameter Name="@MemCounter">
-            <Value>=Join(Parameters!MemCounter.Value,",")</Value>
-            <rd:UserDefined>true</rd:UserDefined>
-          </QueryParameter>
           <QueryParameter Name="@FilterDisk">
             <Value>=Parameters!FilterDisk.Value</Value>
             <rd:UserDefined>true</rd:UserDefined>
@@ -3053,7 +3045,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140711-001</Value>
+                  <Value>版本: 20150610-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>
