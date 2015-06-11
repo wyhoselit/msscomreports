@@ -93,7 +93,8 @@
             "Foreshow.Reports.System.Performance.TrendComparation.mp",
             "Foreshow.Reports.System.Event.mp",
             "Foreshow.Reports.SQL.Resource.mp",
-            "Foreshow.Reports.Unix.Resource.Usage.mp"});
+            "Foreshow.Reports.Unix.Resource.Usage.mp",
+            "Foreshow.Reports.System.Nix.Resource.Usage.mp"});
             this.mpname.Location = new System.Drawing.Point(123, 88);
             this.mpname.Name = "mpname";
             this.mpname.Size = new System.Drawing.Size(433, 21);
