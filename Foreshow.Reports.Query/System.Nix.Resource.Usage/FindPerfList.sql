@@ -29,10 +29,10 @@ Declare @TempPerf Table
 
 )
 insert into @TempPerf 
-	exec   FS_SNRU_PerfDaily 
-		@startDate = '2015/1/1'
+	exec   FS_SNRU_PerfHourly
+		@startDate = '2012/1/1'
 		,@UserGroup = '187'
-		
+		--,@UserGroup='251'
 		
 				select  ObjectName,CounterName from @TempPerf
 		Group By ObjectName,CounterName
@@ -40,3 +40,5 @@ insert into @TempPerf
 		
 		select  ObjectName,CounterName,InstanceName from @TempPerf
 		Group By ObjectName,CounterName,InstanceName
+		
+		select * from @TempPerf where FullName like '%v89%'
