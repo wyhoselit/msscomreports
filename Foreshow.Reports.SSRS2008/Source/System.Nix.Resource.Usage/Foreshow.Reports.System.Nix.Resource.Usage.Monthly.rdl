@@ -792,7 +792,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Actions>
                                                 <Action>
                                                   <Drillthrough>
-                                                    <ReportName>Foreshow.Reports.System.Resource.Usage.Daily</ReportName>
+                                                    <ReportName>Foreshow.Reports.System.Nix.Resource.Usage.Daily</ReportName>
                                                     <Parameters>
                                                       <Parameter Name="StartDate_BaseType">
                                                         <Value>Fixed</Value>
