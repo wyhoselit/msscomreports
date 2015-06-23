@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Nix.Resource.Usage</ID>
-      <Version>7.1.0.107</Version>
+      <Version>7.1.0.110</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Nix.Resource.Usage</Name>
     <References>
@@ -199,7 +199,7 @@
         </Dependencies>
         <ParameterBlock columns="4" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
           <Controls>
-            <Control rowSpan="3" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+            <Control rowSpan="4" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
               <ReportParameters>
                 <ReportParameter name="TimeZone" binding="TimeZone">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
@@ -251,13 +251,6 @@
               <ReportParameters>
                 <ReportParameter name="DISKSLA">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.DISKSLA</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -3268,7 +3261,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="1" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="Servers">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
@@ -3279,13 +3272,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
               <ReportParameters>
                 <ReportParameter name="PerfHours">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.PerfHours</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -9514,17 +9500,10 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="2" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="2" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="Servers">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -22138,7 +22117,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="1" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="Servers">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
@@ -22149,13 +22128,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
               <ReportParameters>
                 <ReportParameter name="PerfHours">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.PerfHours</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -25752,17 +25724,10 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
                 </ReportParameter>
               </ReportParameters>
             </Control>
-            <Control rowSpan="2" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+            <Control rowSpan="2" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
               <ReportParameters>
                 <ReportParameter name="Servers">
                   <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
-                </ReportParameter>
-              </ReportParameters>
-            </Control>
-            <Control rowSpan="1" columnSpan="1" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
-              <ReportParameters>
-                <ReportParameter name="MemCounter">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.MemCounter</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>

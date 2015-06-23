@@ -156,16 +156,13 @@
     <Content Include="Resources\FS_SNRU_TracePerf.sql" />
     <Content Include="Resources\FS_SNRU_WeeklyReport.sql" />
     <Content Include="Resources\FS_SNRU_YearlyReport.sql" />
-    <Content Include="Resources\img\Windows  效能數據檢驗維護報表.png" />
-    <Content Include="Resources\img\Windows  效能數據檢驗維護報表DBStatus.png" />
-    <Content Include="Resources\img\Windows  效能數據檢驗維護報表Detail.png" />
-    <Content Include="Resources\img\Windows 作業系統效能使用率統計表.png" />
-    <None Include="Resources\img\主機及伺服器資源統計表.png" />
-    <None Include="Resources\img\主機及伺服器資源使用週報表.png" />
-    <None Include="Resources\img\主機及伺服器資源使用月報表.png" />
-    <None Include="Resources\img\主機及伺服器資源使用日報表.png" />
-    <None Include="Resources\img\主機及伺服器資源使用年報表.png" />
-    <None Include="Resources\img\伺服器磁碟空間使用資源統計表.png" />
+    <Content Include="Resources\img\UNIX主機及伺服器資源使用年報表.png" />
+    <Content Include="Resources\img\UNIX主機及伺服器資源使用日報表.png" />
+    <Content Include="Resources\img\UNIX主機及伺服器資源使用月報表.png" />
+    <Content Include="Resources\img\UNIX主機及伺服器資源使用週報表.png" />
+    <Content Include="Resources\img\UNIX主機及伺服器資源統計表.png" />
+    <Content Include="Resources\img\UNIX作業系統效能使用率統計表.png" />
+    <Content Include="Resources\img\UNIX系統資源使用.png" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj">
@@ -173,6 +170,7 @@
       <Name>Foreshow.Reports.Helper</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
   <ProjectExtensions>
     <VisualStudio>

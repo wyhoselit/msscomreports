@@ -163,37 +163,25 @@
   <data name="FS_SNRU_YearlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_snru_yearlyreport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="Windows__效能數據檢驗維護報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows  效能數據檢驗維護報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX主機及伺服器資源使用年報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix主機及伺服器資源使用年報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows__效能數據檢驗維護報表DBStatus" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows  效能數據檢驗維護報表dbstatus.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX主機及伺服器資源使用日報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix主機及伺服器資源使用日報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows__效能數據檢驗維護報表Detail" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows  效能數據檢驗維護報表detail.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX主機及伺服器資源使用月報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix主機及伺服器資源使用月報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_作業系統效能使用率統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 作業系統效能使用率統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX主機及伺服器資源使用週報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix主機及伺服器資源使用週報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Windows_作業系統效能使用率統計表1" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 作業系統效能使用率統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX主機及伺服器資源統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix主機及伺服器資源統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="主機及伺服器資源使用年報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\主機及伺服器資源使用年報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX作業系統效能使用率統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix作業系統效能使用率統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="主機及伺服器資源使用日報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\主機及伺服器資源使用日報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="主機及伺服器資源使用月報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\主機及伺服器資源使用月報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="主機及伺服器資源使用週報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\主機及伺服器資源使用週報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="主機及伺服器資源統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\主機及伺服器資源統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="伺服器磁碟空間使用資源統計表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\img\伺服器磁碟空間使用資源統計表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  <data name="UNIX系統資源使用" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\unix系統資源使用.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

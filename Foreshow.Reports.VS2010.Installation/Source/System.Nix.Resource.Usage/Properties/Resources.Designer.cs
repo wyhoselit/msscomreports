@@ -521,9 +521,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表 {
+        internal static System.Drawing.Bitmap UNIX主機及伺服器資源使用年報表 {
             get {
-                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX主機及伺服器資源使用年報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -531,9 +531,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表DBStatus {
+        internal static System.Drawing.Bitmap UNIX主機及伺服器資源使用日報表 {
             get {
-                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表DBStatus", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX主機及伺服器資源使用日報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -541,9 +541,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows__效能數據檢驗維護報表Detail {
+        internal static System.Drawing.Bitmap UNIX主機及伺服器資源使用月報表 {
             get {
-                object obj = ResourceManager.GetObject("Windows__效能數據檢驗維護報表Detail", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX主機及伺服器資源使用月報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -551,9 +551,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_作業系統效能使用率統計表 {
+        internal static System.Drawing.Bitmap UNIX主機及伺服器資源使用週報表 {
             get {
-                object obj = ResourceManager.GetObject("Windows_作業系統效能使用率統計表", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX主機及伺服器資源使用週報表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -561,9 +561,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap Windows_作業系統效能使用率統計表1 {
+        internal static System.Drawing.Bitmap UNIX主機及伺服器資源統計表 {
             get {
-                object obj = ResourceManager.GetObject("Windows_作業系統效能使用率統計表1", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX主機及伺服器資源統計表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -571,9 +571,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap 主機及伺服器資源使用年報表 {
+        internal static System.Drawing.Bitmap UNIX作業系統效能使用率統計表 {
             get {
-                object obj = ResourceManager.GetObject("主機及伺服器資源使用年報表", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX作業系統效能使用率統計表", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -581,49 +581,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap 主機及伺服器資源使用日報表 {
+        internal static System.Drawing.Bitmap UNIX系統資源使用 {
             get {
-                object obj = ResourceManager.GetObject("主機及伺服器資源使用日報表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 主機及伺服器資源使用月報表 {
-            get {
-                object obj = ResourceManager.GetObject("主機及伺服器資源使用月報表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 主機及伺服器資源使用週報表 {
-            get {
-                object obj = ResourceManager.GetObject("主機及伺服器資源使用週報表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 主機及伺服器資源統計表 {
-            get {
-                object obj = ResourceManager.GetObject("主機及伺服器資源統計表", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap 伺服器磁碟空間使用資源統計表 {
-            get {
-                object obj = ResourceManager.GetObject("伺服器磁碟空間使用資源統計表", resourceCulture);
+                object obj = ResourceManager.GetObject("UNIX系統資源使用", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
