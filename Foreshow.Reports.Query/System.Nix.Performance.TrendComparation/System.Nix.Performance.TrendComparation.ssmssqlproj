@@ -49,12 +49,6 @@
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SNPTC_GETDATE.sql</FullPath>
         </FileNode>
-        <FileNode Name="FS_SNPTC_GetCPUInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>FS_SNPTC_GetCPUInfo.sql</FullPath>
-        </FileNode>
         <FileNode Name="FS_SNPTC_GetComputerList.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
@@ -66,18 +60,6 @@
           <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SNPTC_GetGroupList.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SNPTC_GetLDInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SNPTC_GetLDInfo.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SNPTC_GetMEMInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:(local)\sqlexpress:True</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>(local)\sqlexpress</AssociatedConnSrvName>
-          <AssociatedConnUserName />
-          <FullPath>FS_SNPTC_GetMEMInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SNPTC_MEMReport.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>

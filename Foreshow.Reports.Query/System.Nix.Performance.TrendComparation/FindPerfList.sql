@@ -29,7 +29,7 @@ Declare @TempPerf Table
 
 )
 insert into @TempPerf 
-	exec   FS_SNRP_PerfDaily 
+	exec   FS_SNPTC_PerfDaily 
 		@startDate = '2015/1/1'
 		,@UserGroup = '187'
 		
