@@ -1,4 +1,15 @@
-
+select FullName, *   FROM     Perf.vPerfHourly as vPerf    WITH(NOLOCK)
+		INNER JOIN  
+					   vPerformanceRuleInstance WITH(NOLOCK)  ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
+		 INNER JOIN  
+					   vManagedEntity vME WITH(NOLOCK)  ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
+		where FullName not like '%SystemCenter%'
+		and FullName not like '%.Windows%'
+		and FullName not like '%.SQLSer%'
+		and FullName not like '%.NetworkManagement%'
+		and FullName not like '%.Exchange%'
+		and FullName not like '%veeam%'
+		
 
 Declare @TempPerf Table
 (
@@ -40,3 +51,5 @@ insert into @TempPerf
 		
 		select  ObjectName,CounterName,InstanceName from @TempPerf
 		Group By ObjectName,CounterName,InstanceName
+		
+		select FullName from @TempPerf  Group By FullName

@@ -129,11 +129,11 @@ select
 		,vPerf.MinValue
 		,vPerf.MaxValue
 		,vPerf.StandardDeviation
-		 FROM     Perf.vPerfDaily as vPerf  
+		 FROM     Perf.vPerfDaily as vPerf    WITH(NOLOCK)
 		INNER JOIN  
-					   vPerformanceRuleInstance ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
+					   vPerformanceRuleInstance WITH(NOLOCK)  ON vPerformanceRuleInstance.PerformanceRuleInstanceRowId =  vPerf.PerformanceRuleInstanceRowId   
 		 INNER JOIN  
-					   vManagedEntity vME ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
+					   vManagedEntity vME WITH(NOLOCK)  ON vPerf.ManagedEntityRowId = vME.ManagedEntityRowId  
 		and ( @Path = '[ALL]' OR @Path is NULL OR ( Path in (select txt_value from dbo.FS_SNRP_ParseText2Table(@Path,',')) OR Name in (select txt_value from dbo.FS_SNRP_ParseText2Table(@Path,',')) ))
 		and (@UserGroup is NULL OR
 			 @UserGroup = '-1' OR
@@ -144,9 +144,9 @@ select
 
 		)
 		INNER JOIN  
-					   vRule ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+					   vRule WITH(NOLOCK)  ON vRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
 		 INNER JOIN  
-					   vPerformanceRule ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
+					   vPerformanceRule WITH(NOLOCK) ON vPerformanceRule.RuleRowId = vPerformanceRuleInstance.RuleRowId 
 		and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_SNRP_ParseText2Table(@CounterName,',')))
 		and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_SNRP_ParseText2Table(@ObjectName,',')) ) )
 		where 
