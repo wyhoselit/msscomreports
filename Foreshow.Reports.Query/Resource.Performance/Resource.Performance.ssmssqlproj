@@ -3,6 +3,18 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.0.18:netiq">
+          <Created>2015-09-15T10:29:30.2049688+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.0.18</Server>
+          <UserName>netiq</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.1.15:slowhand">
           <Created>2014-07-29T13:51:42.2710625+08:00</Created>
           <Type>SQL</Type>
@@ -26,9 +38,9 @@
           <FullPath>FS_SRP_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_PerfHourly.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.18:False:netiq</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.0.18</AssociatedConnSrvName>
+          <AssociatedConnUserName>netiq</AssociatedConnUserName>
           <FullPath>FS_SRP_PerfHourly.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_ParseText2Table.sql">

@@ -85,6 +85,7 @@ TopLevelHostManagedEntityRowId int,
  Server nvarchar(max),
  [Disk Drive] nvarchar(max),
 [Disk Capacity MB] float,
+[Disk Capacity B] float,
 [Disk TypeNumber] int,
 [Disk Type] nvarchar(max),
 [File System] nvarchar(10)  ,
@@ -121,7 +122,7 @@ AS
 
 (select r.TopHost
 ,DisplayName
-,[DiskCapacityMB] = (select Top 1 [Disk Capacity MB] from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.DisplayName) 
+,[DiskCapacityMB] = (select Top 1 [Disk Capacity B]/1024/1024 from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.DisplayName) 
 ,HDDFreeMB= (select top 1 minvalue from @TempPerf where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and DisplayName = r.DisplayName and CounterName ='Free Megabytes' order by Datetime desc) 
 from @TempPerf r
 where datepart(hh,datetime) in (select int_value from dbo.FS_SRU_ParseText2Table(@PerfHours,',') )

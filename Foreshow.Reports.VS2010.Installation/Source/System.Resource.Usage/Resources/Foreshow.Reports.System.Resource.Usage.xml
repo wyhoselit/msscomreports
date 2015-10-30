@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Resource.Usage</ID>
-      <Version>7.1.0.282</Version>
+      <Version>7.1.0.285</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Resource.Usage</Name>
     <References>
@@ -67,7 +67,7 @@
           <Cell Row="1" Column="2" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.LogicalDisk.FreeMB" />
         </PanelConfiguration>
       </View>
-      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="true">
+      <View ID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage" Accessibility="Internal" Enabled="true" Target="System!System.Entity" TypeID="SC!Microsoft.SystemCenter.DashboardViewType" Visible="false">
         <Category>MyDefaultCategory</Category>
         <PanelConfiguration Columns="2" Rows="1">
           <Cell Row="1" Column="1" ViewID="Foreshow.Reports.System.Resource.Usage.Perf.NetworkBytesReceivedsec" />
@@ -29166,6 +29166,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.NetworkUsage">
           <Name>Network Usage</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Dashboard.PerfUsage">
           <Name>Windows 作業系統效能使用率統計表</Name>
