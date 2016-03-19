@@ -27,7 +27,8 @@ ALTER
 	@EndDate datetime = NULL,
 	@UserGroup nvarchar(max) = Null,
 	@Path nvarchar(max) = NULL,
-	@EventIds nvarchar(max) = NULL
+	@EventIds nvarchar(max) = NULL,
+	@EventLevels nvarchar(max) = NULL
 WITH ENCRYPTION 
 AS
 BEGIN
@@ -63,6 +64,16 @@ BEGIN
 	Event.vEvent ve
 		 where 
 	(datetime >= @StartDate and datetime <= @EndDate) 
+	and 
+	 (@EventLevels is NULL OR
+		 @EventLevels = '-1' OR
+		 @EventLevels = 'ALL' OR
+		 @EventLevels = '' OR
+		(
+		EventLevelID IN  ( 
+		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventLevels,',')  )    
+		)
+		)
 	 and 
 	 (@EventIds is NULL OR
 		 @EventIds = '-1' OR

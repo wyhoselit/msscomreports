@@ -8,9 +8,9 @@ GO
 /*
 
 EXEC 	[dbo].[FS_SRP_TracePerf]
-		@StartDate = '2014/7/20',
-		@EndDate = '2014/8/19',
-		@UserGroup='137', 
+		@StartDate = '2015/12/1',
+		@EndDate = '2015/12/30',
+		@UserGroup='142', 
 		@Servers = '[ALL]',
 		@Aggregation = 'Daily'
 		

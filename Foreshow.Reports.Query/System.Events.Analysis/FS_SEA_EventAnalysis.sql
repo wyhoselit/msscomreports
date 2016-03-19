@@ -11,8 +11,8 @@ EXEC 	[dbo].[FS_SEA_EventAnalysis]
 		,@EndDate = '2013/5/27'
 		,@UserGroup='137'
 		,@Servers = '[ALL]'
-		 ,@EventIds = '6008, 6005'
-		 
+		-- ,@EventIds = '6008, 6005'
+		 ,@EventLevels = '1'
 */
 -- =============================================
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SEA_EventAnalysis')
@@ -27,7 +27,8 @@ ALTER
 	@EndDate datetime = NULL,
 	@UserGroup nvarchar(max) = Null,
 	@Servers nvarchar(max) = NULL,
-	@EventIds nchar(1000) =NULL
+	@EventIds nchar(1000) =NULL,
+	@EventLevels nvarchar(max) = NULL
 WITH ENCRYPTION 
 AS
 BEGIN
@@ -45,7 +46,7 @@ EventDescription nvarchar(max)
 )
 
 insert into @TempEvent
-exec dbo.FS_SEA_EVENTS @StartDate, @Enddate, @UserGroup, @Servers, @EventIds
+exec dbo.FS_SEA_EVENTS @StartDate, @Enddate, @UserGroup, @Servers, @EventIds, @EventLevels
 
 
 select * from @TempEvent
