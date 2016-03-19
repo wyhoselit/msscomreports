@@ -8,9 +8,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTitle("Install Foreshow Reports")]
 [assembly: AssemblyDescription("")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("Foreshow  © 2014")]
+[assembly: AssemblyCompany("Foreshow  © 2016")]
 [assembly: AssemblyProduct("Install Foreshow Reports")]
-[assembly: AssemblyCopyright("Copyright © Foreshow 2014")]
+[assembly: AssemblyCopyright("Copyright © Foreshow 2016")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -29,7 +29,7 @@ using System.Runtime.InteropServices;
 //      Build Number yearmonth
 //      Revision *
 
-[assembly: AssemblyVersion("7.1.1405.*")]
+[assembly: AssemblyVersion("7.1.1603.*")]
 //[assembly: AssemblyFileVersion("1.0.1203.*")]
 [assembly: NeutralResourcesLanguageAttribute("zh-TW")]
-[assembly: AssemblyFileVersionAttribute("7.1.1405.2018")]
+[assembly: AssemblyFileVersionAttribute("7.1.1603.2018")]

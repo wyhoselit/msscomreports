@@ -448,9 +448,11 @@ namespace Foreshow.Reports.Install
             spName.Add("FS_SRP_GetGroupList");
             spName.Add("FS_SRP_PerfDaily");
             spName.Add("FS_SRP_PerfHourly");
-
             spName.Add("FS_SRP_AnalysisReport");
             spName.Add("FS_SRP_Analysis_InventoryReport");
+            spName.Add("FS_SRP_SystemAnalysisReport");
+
+            spName.Add("FS_SRP_TracePerf");
             return spName;
         }
 
@@ -637,6 +639,8 @@ namespace Foreshow.Reports.Install
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRP_AnalysisReport);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRP_Analysis_InventoryReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRP_SystemAnalysisReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRP_TracePerf);
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
                 if (!_installationStatus.Status)
