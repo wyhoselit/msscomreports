@@ -12,6 +12,10 @@
       <Name>Foreshow.Reports.System.Event.Analysis.rdl</Name>
       <FullPath>Foreshow.Reports.System.Event.Analysis.rdl</FullPath>
     </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Event.Analysis.Detail.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Event.Analysis.Detail.rdl</FullPath>
+    </ProjectItem>
     <ResourceProjectItem>
       <Name>logo.png</Name>
       <FullPath>logo.png</FullPath>

@@ -1,0 +1,15 @@
+* Version 12.2 [2015-09-25] *
+
+ADDED: Context menu button support on menu app list using keyboard mode
+ADDED: Errors moved to end of updater/app store to avoid interruptions of long sets of apps
+UPDATED: Bulgarian, Chinese-Simplified, Dutch, French, German, Hungarian, Korean, Polish, Romanian locales
+FIXED: Wallpaper switcher produces blank color background on Windows 8/10 with external drives
+
+* Version 12.1 [2015-09-10] *
+
+ADDED: What's New tab to About window
+UPDATED: Chinese-Simplified, Croatian, French, Galician, Italian, Korean, Spanish locales
+FIXED: Automatic language switching with Italian locale and some apps
+FIXED: Losing focus while browsing for an installer file can make it difficult to switch back
+FIXED: Run As Admin plus Collapse Categories on Minimize can cause an Access violation error
+FIXED: Windows 10 version information shows properly in About window

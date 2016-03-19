@@ -30,6 +30,10 @@
       <FullPath>logo.png</FullPath>
       <MimeType>image/x-png</MimeType>
     </ResourceProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Resource.Performance.System.Analysis.Detail.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Resource.Performance.System.Analysis.Detail.rdl</FullPath>
+    </ProjectItem>
   </Reports>
   <Configurations>
     <Configuration>
