@@ -3,6 +3,7 @@
 └─Windows 事件
     │  Windows 主機事件統計報表.pdf
     │  Windows 主機事件統計報表.png
+    │  Windows 主機事件統計報表明細.pdf
     │  Windows 主機關機統計報表.pdf
     │  Windows 主機關機統計報表.png
     │  
