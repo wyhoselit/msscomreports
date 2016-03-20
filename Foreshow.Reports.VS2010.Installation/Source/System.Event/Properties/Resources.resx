@@ -133,13 +133,22 @@
   <data name="FS_SEA_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\FS_SEA_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
-  <data name="Windows_主機事件統計報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\windows 主機事件統計報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="Windows_主機關機統計報表" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\windows 主機關機統計報表.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="FS_SEA_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_sea_getcomputerlist.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="WindowEventFilters" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\WindowEventFilters.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="WindowEventLevelFilter" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\WindowEventLevelFilter.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="WindowsEventLevelSample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\WindowsEventLevelSample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="WindowsEventReports" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\img\WindowsEventReports.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

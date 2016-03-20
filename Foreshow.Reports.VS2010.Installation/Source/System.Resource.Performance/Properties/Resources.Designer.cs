@@ -391,6 +391,26 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap WindowsPerfromanceReport {
+            get {
+                object obj = ResourceManager.GetObject("WindowsPerfromanceReport", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap 作業系統效能使用率分析表明細 {
+            get {
+                object obj = ResourceManager.GetObject("作業系統效能使用率分析表明細", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap 作業系統效能分析表 {
             get {
                 object obj = ResourceManager.GetObject("作業系統效能分析表", resourceCulture);

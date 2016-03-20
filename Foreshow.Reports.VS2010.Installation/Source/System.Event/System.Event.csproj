@@ -115,13 +115,11 @@
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
     <EmbeddedResource Include="Resources\Foreshow.Reports.System.Event.mp" />
-    <None Include="starfs.pfx" />
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
-    <None Include="starfssign.pfx" />
   </ItemGroup>
   <ItemGroup>
     <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
@@ -143,8 +141,11 @@
   <ItemGroup>
     <Content Include="Report.ico" />
     <Content Include="Resources\FS_SEA_GetComputerList.sql" />
-    <Content Include="Resources\img\Windows 主機事件統計報表.png" />
+    <None Include="Resources\img\WindowEventLevelFilter.png" />
+    <None Include="Resources\img\WindowEventFilters.png" />
     <Content Include="Resources\img\Windows 主機關機統計報表.png" />
+    <None Include="Resources\img\WindowsEventReports.png" />
+    <None Include="Resources\img\WindowsEventLevelSample.png" />
     <None Include="Resources\FS_SEA_GetGroupList.sql" />
     <None Include="Resources\FS_SEA_EventAnalysis.sql" />
     <None Include="Resources\FS_SEA_EVENTS_Trial.sql" />

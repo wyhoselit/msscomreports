@@ -142,6 +142,8 @@
   <ItemGroup>
     <Content Include="Report.ico" />
     <Content Include="Resources\FS_SRP_GetComputerList.sql" />
+    <None Include="Resources\img\作業系統效能使用率分析表明細.png" />
+    <None Include="Resources\img\WindowsPerfromanceReport.png" />
     <None Include="Resources\FS_SRP_SystemAnalysisReport.sql" />
     <None Include="Resources\FS_SRP_TracePerf.sql" />
     <None Include="Resources\FS_SRP_AnalysisReport.sql" />
