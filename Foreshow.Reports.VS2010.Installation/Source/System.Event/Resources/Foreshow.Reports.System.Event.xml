@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.76</Version>
+      <Version>7.1.0.79</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -790,6 +790,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <Top>0.01389in</Top>
                   <Height>3.80952cm</Height>
                   <Width>19.5cm</Width>
+                  <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Tablix>
                 <Tablix Name="table1">
@@ -995,7 +996,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             <CellContents>
                               <Rectangle Name="rectangle1">
                                 <ReportItems>
-                                  <Textbox Name="textbox5">
+                                  <Textbox Name="Total">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
@@ -1297,6 +1298,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                         <Value>__Upgraded2005__</Value>
                                       </CustomProperty>
                                     </CustomProperties>
+                                    <DataElementOutput>NoOutput</DataElementOutput>
                                     <Style>
                                       <Border>
                                         <Color>Silver</Color>
@@ -1304,7 +1306,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundColor>White</BackgroundColor>
                                     </Style>
                                   </Chart>
-                                  <Textbox Name="PathTB">
+                                  <Textbox Name="Server">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
@@ -1358,7 +1360,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="Textbox2">
+                              <Textbox Name="Row">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -1372,7 +1374,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>Textbox2</rd:DefaultName>
+                                <DataElementOutput>NoOutput</DataElementOutput>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -1389,7 +1391,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="EventDisplayNumber">
+                              <Textbox Name="EventID">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -1407,7 +1409,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </Style>
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>EventDisplayNumber</rd:DefaultName>
                                 <ZIndex>3</ZIndex>
                                 <DataElementOutput>Output</DataElementOutput>
                                 <Style>
@@ -1427,7 +1428,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="RenderedDescription">
+                              <Textbox Name="Description">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -1445,7 +1446,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>RenderedDescription</rd:DefaultName>
                                 <ZIndex>2</ZIndex>
                                 <DataElementOutput>Output</DataElementOutput>
                                 <Style>
@@ -1523,6 +1523,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   </Paragraph>
                                 </Paragraphs>
                                 <ZIndex>5</ZIndex>
+                                <DataElementOutput>NoOutput</DataElementOutput>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -1589,7 +1590,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <TablixMember>
                                 <Visibility>
                                   <Hidden>true</Hidden>
-                                  <ToggleItem>PathTB</ToggleItem>
+                                  <ToggleItem>Server</ToggleItem>
                                 </Visibility>
                               </TablixMember>
                             </TablixMembers>
@@ -1614,7 +1615,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <Visibility>
                     <Hidden>=iif(CountRows("EventList")&gt;0,false,true)</Hidden>
                   </Visibility>
-                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <DataElementOutput>Output</DataElementOutput>
                   <Style />
                 </Tablix>
                 <Textbox Name="textbox1">
@@ -2094,7 +2095,7 @@ End Function
                         <Style />
                       </Image>
                     </ReportItems>
-                    <DataElementOutput>ContentsOnly</DataElementOutput>
+                    <DataElementOutput>NoOutput</DataElementOutput>
                     <Height>2.08995cm</Height>
                     <Width>19.5cm</Width>
                     <ZIndex>1</ZIndex>
@@ -3372,6 +3373,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <Top>0.01389in</Top>
                   <Height>4.40952cm</Height>
                   <Width>19.5cm</Width>
+                  <DataElementOutput>NoOutput</DataElementOutput>
                   <Style />
                 </Tablix>
                 <Tablix Name="table1">
@@ -3617,9 +3619,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
-                              <Rectangle Name="rectangle1">
+                              <Rectangle Name="ServerInfo">
                                 <ReportItems>
-                                  <Textbox Name="textbox5">
+                                  <Textbox Name="Total">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
@@ -3921,6 +3923,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                         <Value>__Upgraded2005__</Value>
                                       </CustomProperty>
                                     </CustomProperties>
+                                    <DataElementOutput>NoOutput</DataElementOutput>
                                     <Style>
                                       <Border>
                                         <Color>Silver</Color>
@@ -3928,7 +3931,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundColor>White</BackgroundColor>
                                     </Style>
                                   </Chart>
-                                  <Textbox Name="PathTB">
+                                  <Textbox Name="Server">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
@@ -3983,7 +3986,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="Textbox2">
+                              <Textbox Name="RowNumber">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -3997,7 +4000,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>Textbox2</rd:DefaultName>
+                                <DataElementOutput>NoOutput</DataElementOutput>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -4014,7 +4017,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="EventDisplayNumber">
+                              <Textbox Name="EventID">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -4032,7 +4035,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </Style>
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>EventDisplayNumber</rd:DefaultName>
                                 <ZIndex>3</ZIndex>
                                 <DataElementOutput>Output</DataElementOutput>
                                 <Style>
@@ -4052,7 +4054,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="EventLevelId">
+                              <Textbox Name="EventLevel">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -4070,7 +4072,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>EventLevelId</rd:DefaultName>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -4088,7 +4089,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="RenderedDescription">
+                              <Textbox Name="Description">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -4106,7 +4107,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>RenderedDescription</rd:DefaultName>
                                 <ZIndex>2</ZIndex>
                                 <DataElementOutput>Output</DataElementOutput>
                                 <Style>
@@ -4184,6 +4184,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   </Paragraph>
                                 </Paragraphs>
                                 <ZIndex>5</ZIndex>
+                                <DataElementOutput>NoOutput</DataElementOutput>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -4252,7 +4253,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <TablixMember>
                                 <Visibility>
                                   <Hidden>true</Hidden>
-                                  <ToggleItem>PathTB</ToggleItem>
+                                  <ToggleItem>Server</ToggleItem>
                                 </Visibility>
                               </TablixMember>
                             </TablixMembers>
@@ -4277,7 +4278,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <Visibility>
                     <Hidden>=iif(CountRows("EventList")&gt;0,false,true)</Hidden>
                   </Visibility>
-                  <DataElementOutput>NoOutput</DataElementOutput>
+                  <DataElementOutput>Output</DataElementOutput>
                   <Style />
                 </Tablix>
                 <Textbox Name="textbox1">
@@ -4820,7 +4821,7 @@ End Function
                         <Style />
                       </Image>
                     </ReportItems>
-                    <DataElementOutput>ContentsOnly</DataElementOutput>
+                    <DataElementOutput>NoOutput</DataElementOutput>
                     <Height>2.08995cm</Height>
                     <Width>19.5cm</Width>
                     <ZIndex>1</ZIndex>
