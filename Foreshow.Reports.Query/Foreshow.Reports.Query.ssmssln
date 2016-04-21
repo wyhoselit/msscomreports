@@ -24,6 +24,8 @@ Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Nix.Resource.Perform
 EndProject
 Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "System.Nix.Performance.TrendComparation", "System.Nix.Performance.TrendComparation\System.Nix.Performance.TrendComparation.ssmssqlproj", "{43736767-8288-40F3-8989-83FB9C1BEC7C}"
 EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Veeam.Resource.Usage", "Veeam.Resource.Usage\Veeam.Resource.Usage.ssmssqlproj", "{FC1A1EF5-5E8C-4F69-B321-7A1567031A83}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Default|Default = Default|Default
@@ -38,10 +40,11 @@ Global
 		{BFB61D4F-5F42-4A8B-8073-0655479E0F5D}.Default|Default.ActiveCfg = Default
 		{16952A6E-856D-4558-9A15-E4759D8E2A0C}.Default|Default.ActiveCfg = Default
 		{D3A4A97E-CF9F-44A7-A4C3-19B71B0829DA}.Default|Default.ActiveCfg = Default
-		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
 		{9FAEA63A-F11F-4B48-8233-24CB3CE46126}.Default|Default.ActiveCfg = Default
 		{A17545D8-3320-467B-BDAF-7159611D39AC}.Default|Default.ActiveCfg = Default
 		{43736767-8288-40F3-8989-83FB9C1BEC7C}.Default|Default.ActiveCfg = Default
+		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
+		{FC1A1EF5-5E8C-4F69-B321-7A1567031A83}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
