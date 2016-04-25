@@ -1,0 +1,14 @@
+﻿Server,Object,Name,Value
+SCOMPOC-VM,CPU,使用率%,37.11
+SCOMPOC-VM,記憶體,使用率%,55.25
+SCOMPOC-VM,Storage,使用GB,36.48
+SCOMPOC-VM,磁碟 C,可用MB,"103,498.99"
+SCOMPOC-VM,磁碟 D,可用MB,"97,715.07"
+SCOMPOC-VM,網卡 ,每秒使用KB,0.00
+VCW8,CPU,使用率%,0.98
+VCW8,記憶體,使用率%,46.89
+VCW8,Storage,使用GB,46.34
+VCW8,磁碟 C,可用MB,"118,558.35"
+VCW8,磁碟 D,可用MB,NA
+VCW8,網卡 ,每秒使用KB,0.24
+
