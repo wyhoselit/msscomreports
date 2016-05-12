@@ -38,15 +38,15 @@
           <FullPath>FS_ACS_Domain_Access_Fail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_ParseText2Table.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_ACS_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_DelimitedSplit8K.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_ACS_DelimitedSplit8K.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_ACS_EVENTDESCRIPTION.sql">
