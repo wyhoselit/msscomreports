@@ -5,15 +5,17 @@ GO
 /*
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/07/7
+-- Date:		2016/5/25
 -- =============================================
+select EventChannelRowId as Id, EventChannelTitle as Title from EventChannel
 
 exec dbo.FS_SEA_EVENTS 
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/27',
-		@UserGroup='137', 
-		@Path = '[ALL]',
-		@EventIds = '' ;
+		@StartDate = '2016/5/10'
+		--,@EndDate = '2013/5/27'
+		--,@UserGroup='137'
+		--,@Path = '[ALL]'
+		--,@EventIds = ''
+		,@EventChannel = '3,4' ;
 */
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SEA_EVENTS')
 	BEGIN
@@ -28,7 +30,8 @@ ALTER
 	@UserGroup nvarchar(max) = Null,
 	@Path nvarchar(max) = NULL,
 	@EventIds nvarchar(max) = NULL,
-	@EventLevels nvarchar(max) = NULL
+	@EventLevels nvarchar(max) = NULL,
+	@EventChannels nvarchar(max) = NULL
 WITH ENCRYPTION 
 AS
 BEGIN
@@ -52,13 +55,14 @@ BEGIN
 		TopHost = (select ''+Name from vmanagedEntity TLH where TLH.managedEntityRowID = vME.TopLevelHostManagedEntityRowID  FOR XML PATH('')  )  
 		,EventDisplayNumber
 		,EventLevelId 
+		,EventChannelTitle
 		,Datetime = Dateadd(minute,@localZoneOffset ,Datetime)  
 		,ved.RenderedDescription as [EventDescription]
 	FROM
 	(
 	select 
 	*
-	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelID, LoggingComputerRowID, DateTime Order by DateTime )
+	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelID, EventChannelRowId, LoggingComputerRowID, DateTime Order by DateTime )
 	
 	FROM
 	Event.vEvent ve
@@ -72,6 +76,15 @@ BEGIN
 		(
 		EventLevelID IN  ( 
 		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventLevels,',')  )    
+		)
+		)
+	and 
+	 (@EventChannels is NULL OR
+		 @EventChannels = '-1' OR
+		 @EventChannels = '' OR
+		(
+		EventChannelRowId IN  ( 
+		select int_value FROM   dbo.FS_SEA_ParseText2Table(@EventChannels,',')  )    
 		)
 		)
 	 and 
@@ -107,6 +120,8 @@ BEGIN
 				)
 			) 
 	 INNER JOIN vEventPublisher vep ON vep.EventPublisherRowId = ve.EventPublisherRowId  
+	 INNER JOIN vEventChannel vec ON vec.EventChannelRowId = ve.EventChannelRowId
+	
 	 where ve.RN = 1
 	 --group by TopLevelHostManagedEntityRowID,Path,Name, EventDisplayNumber,EventLevelId, DateTime,vEventDetail.RenderedDescription
 order by TopHost,DateTime

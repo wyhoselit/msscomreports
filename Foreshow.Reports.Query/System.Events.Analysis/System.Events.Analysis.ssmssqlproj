@@ -50,8 +50,8 @@
           <FullPath>FS_SEA_EVENTS.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EVENTS_Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SEA_EVENTS_Trial.sql</FullPath>
         </FileNode>
@@ -62,8 +62,8 @@
           <FullPath>FS_SEA_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EventAnalysis.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SEA_EventAnalysis.sql</FullPath>
         </FileNode>
