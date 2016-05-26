@@ -4,10 +4,10 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
--- Date:		2014/3/6
+-- Date:		2015/5/26
 /*
 EXEC 	[dbo].[FS_SEA_EventAnalysis]
-		@StartDate = '2013/5/20'
+		@StartDate = '2015/5/20'
 		,@EndDate = '2013/5/27'
 		,@UserGroup='137'
 		,@Servers = '[ALL]'
@@ -28,7 +28,8 @@ ALTER
 	@UserGroup nvarchar(max) = Null,
 	@Servers nvarchar(max) = NULL,
 	@EventIds nchar(1000) =NULL,
-	@EventLevels nvarchar(max) = NULL
+	@EventLevels nvarchar(max) = NULL,
+	@EventChannels nvarchar(max) = NULL
 WITH ENCRYPTION 
 AS
 BEGIN
@@ -41,12 +42,16 @@ Declare @TempEvent Table
 TopHost nvarchar(max),
 EventDisplayNumber nvarchar(max),
 EventLevelId int,
+EventChannelTitle nvarchar(max),
 Datetime datetime,
 EventDescription nvarchar(max)
 )
 
 insert into @TempEvent
-exec dbo.FS_SEA_EVENTS @StartDate, @Enddate, @UserGroup, @Servers, @EventIds, @EventLevels
+exec dbo.FS_SEA_EVENTS 
+		@StartDate, @Enddate, 
+		@UserGroup, @Servers, 
+		@EventIds, @EventLevels, @EventChannels
 
 
 select * from @TempEvent
