@@ -42,6 +42,13 @@
         </ReportParameter>
       </ReportParameters>
     </Control>
+    <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="EventChannels">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventChannels</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
     <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
       <ReportParameters>
         <ReportParameter name="EventID">
