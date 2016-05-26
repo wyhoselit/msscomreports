@@ -58,6 +58,10 @@ Order by Name</CommandText>
           <DataField>Datetime</DataField>
           <rd:TypeName>System.DateTime</rd:TypeName>
         </Field>
+        <Field Name="EventChannelTitle">
+          <DataField>EventChannelTitle</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
         <Field Name="EventDescription">
           <DataField>EventDescription</DataField>
           <rd:TypeName>System.String</rd:TypeName>
@@ -99,6 +103,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           <QueryParameter Name="@EventLevels">
             <Value>=Join(Parameters!EventIdLevels.Value,",")</Value>
             <rd:UserDefined>true</rd:UserDefined>
+          </QueryParameter>
+          <QueryParameter Name="@EventChannels">
+            <Value>=Join(Parameters!EventChannels.Value,",")</Value>
           </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -155,6 +162,26 @@ order by DisplayName</CommandText>
 From vManagedEntity
 Where Fullname = 'Microsoft.SystemCenter.AllComputersGroup' 
 Order By DisplayName ASC</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+    <DataSet Name="EventChannel">
+      <Fields>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Title">
+          <DataField>Title</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataWarehouseMain</DataSourceName>
+        <CommandText>select -1 as Id, '[All]' as Title
+UNION
+select EventChannelRowId as Id, EventChannelTitle as Title from EventChannel
+Order by Title</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
@@ -367,7 +394,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>#dee3e7</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -407,7 +433,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>#dee3e7</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -450,7 +475,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>White</BackgroundColor>
+                        <BackgroundColor>#efefef</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -485,7 +510,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>White</BackgroundColor>
+                        <BackgroundColor>#efefef</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -606,7 +631,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>White</BackgroundColor>
+                        <BackgroundColor>#efefef</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -639,7 +664,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Color>Silver</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>White</BackgroundColor>
+                        <BackgroundColor>#efefef</BackgroundColor>
                         <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
@@ -727,6 +752,82 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 </TablixCell>
               </TablixCells>
             </TablixRow>
+            <TablixRow>
+              <Height>0.6cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>事件來源</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Right</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox5">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Join(Parameters!EventChannels.Label,", ")</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox5</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
           </TablixRows>
         </TablixBody>
         <TablixColumnHierarchy>
@@ -752,6 +853,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <TablixMember />
                 <TablixMember />
                 <TablixMember />
+                <TablixMember />
               </TablixMembers>
               <DataElementName>Detail_Collection</DataElementName>
               <DataElementOutput>Output</DataElementOutput>
@@ -761,7 +863,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </TablixRowHierarchy>
         <DataSetName>Parameterlist</DataSetName>
         <Top>0.01389in</Top>
-        <Height>4.40952cm</Height>
+        <Height>5.00952cm</Height>
         <Width>19.5cm</Width>
         <DataElementOutput>NoOutput</DataElementOutput>
         <Style />
@@ -776,16 +878,16 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
               <Width>1.91524cm</Width>
             </TablixColumn>
             <TablixColumn>
+              <Width>2.5cm</Width>
+            </TablixColumn>
+            <TablixColumn>
               <Width>2.12958cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>7.77521cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>2.66601cm</Width>
-            </TablixColumn>
-            <TablixColumn>
-              <Width>3.68375cm</Width>
+              <Width>3.84976cm</Width>
             </TablixColumn>
           </TablixColumns>
           <TablixRows>
@@ -816,7 +918,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             </TextRun>
                           </TextRuns>
                           <Style>
-                            <TextAlign>Center</TextAlign>
+                            <TextAlign>Left</TextAlign>
                           </Style>
                         </Paragraph>
                       </Paragraphs>
@@ -834,49 +936,12 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <ColSpan>2</ColSpan>
+                    <ColSpan>4</ColSpan>
                   </CellContents>
                 </TablixCell>
                 <TablixCell />
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="Textbox6">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>事件等級</Value>
-                              <Style>
-                                <FontFamily>PMingLiU</FontFamily>
-                                <FontSize>12pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>White</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>Textbox6</rd:DefaultName>
-                      <Style>
-                        <Border>
-                          <Color>Silver</Color>
-                          <Style>Solid</Style>
-                        </Border>
-                        <BackgroundColor>DimGray</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
+                <TablixCell />
+                <TablixCell />
                 <TablixCell>
                   <CellContents>
                     <Textbox Name="textbox13">
@@ -886,7 +951,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>描述</Value>
+                              <Value />
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                                 <FontSize>12pt</FontSize>
@@ -902,46 +967,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                       </Paragraphs>
                       <rd:DefaultName>textbox13</rd:DefaultName>
                       <ZIndex>9</ZIndex>
-                      <Style>
-                        <Border>
-                          <Color>Silver</Color>
-                          <Style>Solid</Style>
-                        </Border>
-                        <BackgroundColor>DimGray</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
-                        <PaddingLeft>2pt</PaddingLeft>
-                        <PaddingRight>2pt</PaddingRight>
-                        <PaddingTop>2pt</PaddingTop>
-                        <PaddingBottom>2pt</PaddingBottom>
-                      </Style>
-                    </Textbox>
-                  </CellContents>
-                </TablixCell>
-                <TablixCell>
-                  <CellContents>
-                    <Textbox Name="textbox18">
-                      <CanGrow>true</CanGrow>
-                      <KeepTogether>true</KeepTogether>
-                      <Paragraphs>
-                        <Paragraph>
-                          <TextRuns>
-                            <TextRun>
-                              <Value>發生時間</Value>
-                              <Style>
-                                <FontFamily>PMingLiU</FontFamily>
-                                <FontSize>12pt</FontSize>
-                                <FontWeight>Bold</FontWeight>
-                                <Color>White</Color>
-                              </Style>
-                            </TextRun>
-                          </TextRuns>
-                          <Style>
-                            <TextAlign>Center</TextAlign>
-                          </Style>
-                        </Paragraph>
-                      </Paragraphs>
-                      <rd:DefaultName>textbox18</rd:DefaultName>
-                      <ZIndex>8</ZIndex>
                       <Style>
                         <Border>
                           <Color>Silver</Color>
@@ -1372,6 +1397,253 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
               </TablixCells>
             </TablixRow>
             <TablixRow>
+              <Height>0.70583cm</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox27">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox27</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                    <rd:Selected>true</rd:Selected>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox28">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>事件 ID</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox28</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox3">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>事件來源</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox2</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox29">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>事件等級</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox29</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox30">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>描述</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox30</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox31">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>發生時間</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox31</rd:DefaultName>
+                      <Visibility>
+                        <Hidden>true</Hidden>
+                        <ToggleItem>Server</ToggleItem>
+                      </Visibility>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>#efefef</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
               <Height>0.63492cm</Height>
               <TablixCells>
                 <TablixCell>
@@ -1397,6 +1669,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                        <VerticalAlign>Top</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1433,7 +1706,43 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
+                        <VerticalAlign>Top</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="EventChannelTitle">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!EventChannelTitle.Value</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontSize>9pt</FontSize>
+                                <Color>=code.getColor(Fields!EventLevelId.Value)</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>EventChannelTitle</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                        <VerticalAlign>Top</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1468,7 +1777,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
+                        <VerticalAlign>Top</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1505,7 +1814,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
-                        <VerticalAlign>Middle</VerticalAlign>
+                        <VerticalAlign>Top</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1540,16 +1849,15 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber("PathGroup") Mod 2, "#EFEFEF", "#DEE3E7")</BackgroundColor>
+                        <VerticalAlign>Top</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <ColSpan>2</ColSpan>
                   </CellContents>
                 </TablixCell>
-                <TablixCell />
               </TablixCells>
             </TablixRow>
             <TablixRow>
@@ -1636,6 +1944,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
+                  <KeepWithGroup>After</KeepWithGroup>
+                  <RepeatOnNewPage>true</RepeatOnNewPage>
+                </TablixMember>
+                <TablixMember>
                   <Group Name="Event_Group">
                     <DataElementName>Detail</DataElementName>
                   </Group>
@@ -1661,8 +1973,8 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
           </TablixMembers>
         </TablixRowHierarchy>
         <DataSetName>EventList</DataSetName>
-        <Top>4.92639cm</Top>
-        <Height>3.26984cm</Height>
+        <Top>5.56139cm</Top>
+        <Height>3.97567cm</Height>
         <Width>19.5cm</Width>
         <ZIndex>1</ZIndex>
         <Visibility>
@@ -1692,8 +2004,8 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
             </Style>
           </Paragraph>
         </Paragraphs>
-        <Top>8.445cm</Top>
-        <Left>0.26292cm</Left>
+        <Top>10.0325cm</Top>
+        <Left>0cm</Left>
         <Height>0.75cm</Height>
         <Width>18.98708cm</Width>
         <ZIndex>2</ZIndex>
@@ -1709,7 +2021,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Textbox>
     </ReportItems>
-    <Height>9.5125cm</Height>
+    <Height>10.7825cm</Height>
     <Style />
   </Body>
   <ReportParameters>
@@ -1943,6 +2255,24 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
       </ValidValues>
       <MultiValue>true</MultiValue>
     </ReportParameter>
+    <ReportParameter Name="EventChannels">
+      <DataType>Integer</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>-1</Value>
+        </Values>
+      </DefaultValue>
+      <Prompt>事件來源</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>EventChannel</DataSetName>
+          <ValueField>Id</ValueField>
+          <LabelField>Title</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+      <UsedInQuery>False</UsedInQuery>
+    </ReportParameter>
   </ReportParameters>
   <Code>Function RegReplace( str,find,replace )
   Dim regEx
@@ -2162,7 +2492,7 @@ End Function
 
 
 </Code>
-  <Width>19.59229cm</Width>
+  <Width>19.5275cm</Width>
   <Page>
     <PageHeader>
       <Height>3.5cm</Height>
@@ -2267,7 +2597,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20160318-001</Value>
+                  <Value>版本: 20160527-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>Silver</Color>
