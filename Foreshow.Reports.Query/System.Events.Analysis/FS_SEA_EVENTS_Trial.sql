@@ -68,6 +68,7 @@ select
 	
 		, ED.EventDisplayNumber
 		,ED.EventLevelId 
+		,EventChannelTitle
 		,ED.Datetime
 		,ED.[EventDescription]
 from
@@ -84,7 +85,7 @@ from
 	(
 	select 
 	*
-	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelIDEventChannelRowId, LoggingComputerRowID, DateTime Order by DateTime )
+	, RN =  ROW_NUMBER() Over (Partition by EventDisplayNumber, EventLevelID,EventChannelRowId, LoggingComputerRowID, DateTime Order by DateTime )
 	
 	FROM
 	Event.vEvent ve

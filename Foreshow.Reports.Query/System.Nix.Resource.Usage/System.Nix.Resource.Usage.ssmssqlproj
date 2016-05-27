@@ -3,6 +3,18 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
+        <ConnectionNode Name="10.2.0.15:slowhand">
+          <Created>2016-05-12T17:21:03.1995703+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.0.15</Server>
+          <UserName>slowhand</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB />
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.1.15:slowhand">
           <Created>2015-06-02T11:05:41.1335547+08:00</Created>
           <Type>SQL</Type>
@@ -62,8 +74,8 @@
           <FullPath>FS_SNRU_GetComputerList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SNRU_AnalysisReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
           <AssociatedConnUserName>slowhand</AssociatedConnUserName>
           <FullPath>FS_SNRU_AnalysisReport.sql</FullPath>
         </FileNode>

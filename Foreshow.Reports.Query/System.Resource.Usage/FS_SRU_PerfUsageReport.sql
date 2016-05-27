@@ -7,15 +7,15 @@ GO
 -- Author:		<Foreshow,Slowhand>
 /*
 EXEC [dbo].[FS_SRU_PerfUsageReport]
-		@StartDate = '2014/5/18',
-		@EndDate = '2014/5/30',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
-		@Servers = '[ALL]',
-		@FilterDisk = 'ALL',
-		@MemObject ='Memory',
-		@MemCounter = 'PercentMemoryUsed',
-		@Aggregation = 'Daily'
+		@StartDate = '2016/5/10'
+		,@EndDate = '2014/5/30'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@UserGroup='137'
+		,@Servers = '[ALL]'
+		,@FilterDisk = 'ALL',
+		,@MemObject ='Memory'
+		,@MemCounter = 'PercentMemoryUsed'
+		,@Aggregation = 'Daily'
 		
 */		
 
