@@ -6,6 +6,7 @@ GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
 /*
+exec FS_QDB_PerfUsageReport @StartDate=N'2016/05/20',@EndDate=N'2016/05/27',@MachineIds=N'-1'
 EXEC [dbo].[FS_QDB_PerfUsageReport]
 		@StartDate = '2016/5/10'
 		,@MachineIds = '2413,9476'  --'[ALL]'
@@ -95,6 +96,7 @@ insert into @TempPerf
 	and (
 	@MachineIds is null
 	OR @MachineIds = ''
+	OR @MachineIds = '-1'
 	OR @MachineIds = '[ALL]'
 	OR @MachineIds = 'ALL'
 	OR 

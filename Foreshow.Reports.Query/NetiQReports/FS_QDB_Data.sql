@@ -11,13 +11,13 @@ declare @LegendFilter nvarchar(max)
 
 set @LegendFilter = 'PROCESSOR Utilization - Overall CPU^^%,MemPhysUsage^^%,'
 
-select * from ArchiveDataHeader
+select HiddenLegend from ArchiveDataHeader
 where 
 	HiddenLegend like 'PROCESSOR Utilization - Overall%'
 	OR HiddenLegend like 'MemPhysUsage^^%'
 	OR HiddenLegend like '%bytes received/sec'
 	OR HiddenLegend like '%bytes sent/sec'
-	OR HiddenLegend like '%Used space Mbytes'
+	OR HiddenLegend like '% space Mbytes'
  group by HiddenLegend order by HiddenLegend
 
   
