@@ -1435,7 +1435,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <PaddingBottom>2pt</PaddingBottom>
                       </Style>
                     </Textbox>
-                    <rd:Selected>true</rd:Selected>
                   </CellContents>
                 </TablixCell>
                 <TablixCell>
@@ -2197,7 +2196,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
       <DataType>String</DataType>
       <DefaultValue>
         <Values>
-          <Value>Windows 主機關機統計報表</Value>
+          <Value>Windows 主機事件統計報表明細</Value>
         </Values>
       </DefaultValue>
       <Prompt>報表名稱</Prompt>
