@@ -106,10 +106,4 @@ GO
 SET ANSI_NULLS ON 
 GO
 
-/*
-
-GRANT SELECT ON dbo.[FS_QDB_ParseText2Table] TO OpsMgrReader
-GO
-
-*/
 

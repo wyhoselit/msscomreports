@@ -183,8 +183,4 @@ QuitError:
 END
 GO
 
-/*
-GRANT EXECUTE ON dbo.[FS_QDB_PerfUsageReport] TO OpsMgrReader
-GO
-*/
 
