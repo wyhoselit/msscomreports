@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<RptDataSource xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <Name>qdb</Name>
+  <ConnectionProperties>
+    <Extension>SQL</Extension>
+    <ConnectString>Data Source=10.2.5.15;Initial Catalog=qdbtp</ConnectString>
+  </ConnectionProperties>
+  <DataSourceID>d54cfbc6-1736-47da-af86-23537eb34f84</DataSourceID>
+</RptDataSource>

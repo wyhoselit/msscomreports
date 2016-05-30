@@ -49,6 +49,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Veeam", "Veeam", "{174177F8
 EndProject
 Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.Veeam.Resource.Usage", "Source\Foreshow.Reports.Veeam.Resource.Usage\Foreshow.Reports.Veeam.Resource.Usage.rptproj", "{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NetIQ", "NetIQ", "{86C68831-985C-4366-9844-FC482FC77F5B}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.NetIQ.Reports", "Source\NetIQ\Foreshow.NetIQ.Reports\Foreshow.NetIQ.Reports.rptproj", "{607649F5-6FE1-4A10-BE3C-D97399428CB6}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Default = Debug|Default
@@ -235,6 +239,16 @@ Global
 		{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688}.Release|Default.ActiveCfg = Release
 		{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688}.Release|Default.Build.0 = Release
 		{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688}.Release|Default.Deploy.0 = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Debug|Default.ActiveCfg = DebugLocal
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Debug|Default.Build.0 = DebugLocal
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.DebugLocal|Default.Build.0 = DebugLocal
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Production|Default.ActiveCfg = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Production|Default.Build.0 = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Production|Default.Deploy.0 = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.ActiveCfg = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.Build.0 = Release
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.Deploy.0 = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -257,5 +271,6 @@ Global
 		{95172126-2D41-4D65-8206-B13C4623F3BB} = {083C7A1A-D851-46AA-A0CF-EA9969F742C2}
 		{07E97CF7-3133-4053-8941-46EBB9A55B65} = {C3FCF805-ADF1-4112-8339-2F13C8E90D4D}
 		{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688} = {174177F8-E4FE-4E05-98FC-D2F14BAA49BF}
+		{607649F5-6FE1-4A10-BE3C-D97399428CB6} = {86C68831-985C-4366-9844-FC482FC77F5B}
 	EndGlobalSection
 EndGlobal
