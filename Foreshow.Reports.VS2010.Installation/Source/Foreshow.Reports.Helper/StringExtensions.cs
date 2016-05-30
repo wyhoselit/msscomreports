@@ -70,7 +70,8 @@ namespace Foreshow.Reports.Helper
 
         public static bool IsEmpty(this string s)
         {
-            return String.IsNullOrEmpty(s.Trim());
+            
+            return s.IsNull() || String.IsNullOrEmpty(s.Trim());
         }
 
         public static string ChangeNewLine(this string s)

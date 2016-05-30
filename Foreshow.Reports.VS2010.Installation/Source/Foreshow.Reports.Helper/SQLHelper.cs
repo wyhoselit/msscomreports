@@ -256,10 +256,12 @@ namespace Foreshow.Reports.Helper
                 }
                 catch (SqlException se)
                 {
+                    if (_sqlconn.State != System.Data.ConnectionState.Closed) _sqlconn.Close();
                     return OperationStatus.CreateFromException("Excute Query Error", se);
                 }
                 catch (Exception e)
                 {
+                    if (_sqlconn.State != System.Data.ConnectionState.Closed) _sqlconn.Close();
                     return OperationStatus.CreateFromException("Excute Non Query Error", e);
                 }
             }
