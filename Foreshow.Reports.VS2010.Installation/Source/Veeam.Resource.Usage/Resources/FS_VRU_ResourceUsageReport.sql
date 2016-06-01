@@ -98,7 +98,7 @@ Declare @TempPerf Table
 declare @ObjectFilter nchar(2000);
 declare @CounterFilter nchar(2000);
 select @ObjectFilter = N'VMGuest-cpu,VMGuest-disk,VMGuest-memory,VMGuest-net,VMHost-cpu,VMHost-memory,VMHost-net';
-select @CounterFilter = N'cpuUsedPct,freeMB,memoryUsedPct,usedStorageGB,usageRateKB/s'
+select @CounterFilter = N'cpuUsedPct,freeMB,memoryActivePct,usedStorageGB,usageRateKB/s'
 
 
 
