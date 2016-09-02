@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.81</Version>
+      <Version>7.1.0.105</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -106,8 +106,8 @@
             </Control>
             <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
               <ReportParameters>
-                <ReportParameter name="EventID">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventID</Prompt>
+                <ReportParameter name="EventIds">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventIds</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -2880,7 +2880,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           </Report>
         </Definition>
       </Report>
-      <Report ID="Foreshow.Reports.System.Event.Analysis.Detai" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Computer">
+      <Report ID="Foreshow.Reports.System.Event.Analysis.Detail" Accessibility="Public" Visible="true" Target="Windows!Microsoft.Windows.Computer">
         <ParameterBlock columns="6" xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
           <Controls>
             <Control rowSpan="4" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
@@ -2940,8 +2940,8 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             </Control>
             <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
               <ReportParameters>
-                <ReportParameter name="EventID">
-                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventID</Prompt>
+                <ReportParameter name="EventIds">
+                  <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventIds</Prompt>
                 </ReportParameter>
               </ReportParameters>
             </Control>
@@ -5955,7 +5955,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>Windows 主機事件統計報表</Name>
           <Description>主機事件統計報表 (例子: SQL 登入稽核，關機統計。。)</Description>
         </DisplayString>
-        <DisplayString ElementID="Foreshow.Reports.System.Event.Analysis.Detai">
+        <DisplayString ElementID="Foreshow.Reports.System.Event.Analysis.Detail">
           <Name>Windows 主機事件統計報表明細</Name>
           <Description />
         </DisplayString>
@@ -5966,6 +5966,19 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
           <Name>logoBlank.png</Name>
         </DisplayString>
       </DisplayStrings>
+      <KnowledgeArticles>
+        <KnowledgeArticle ElementID="Foreshow.Reports.System.Event" Visible="true">
+          <MamlContent>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Summary</maml:title>
+              <maml:para>Windows 主機事件統計報表</maml:para>
+              <maml:para>Windows 主機事件統計報表明細</maml:para>
+              <maml:para />
+              <maml:para />
+            </maml:section>
+          </MamlContent>
+        </KnowledgeArticle>
+      </KnowledgeArticles>
     </LanguagePack>
   </LanguagePacks>
 </ManagementPack>

@@ -51,8 +51,8 @@
     </Control>
     <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
       <ReportParameters>
-        <ReportParameter name="EventID">
-          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventID</Prompt>
+        <ReportParameter name="EventIds">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventIds</Prompt>
         </ReportParameter>
       </ReportParameters>
     </Control>
