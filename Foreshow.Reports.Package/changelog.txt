@@ -1,3 +1,4 @@
+2016-09-02T14:29:26+08:00 :: (Issue #90) :  Foreshow.Reports.Request (Issue #18) :  System.Event Bugs fixed for EventId cannot filter in scom console. + changelog.txt  
 2016-08-18T14:37:23+08:00 :: (Issue #515) :  [TWM] NetIQ for DCMS報表  
              * Bugs Fixed. 
              * Message: Deploy Report Web Exception. 
