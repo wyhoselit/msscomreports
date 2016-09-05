@@ -12,7 +12,7 @@ EXEC [dbo].[FS_QDB_PerfUsageReport]
 		,@MachineIds = '2413,9476'  --'[ALL]'
 		,@EndDate = '2014/5/30'
 */		
--- Date:		2016/5/27
+-- Date:		2016/9/5
 -- =============================================
 
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_QDB_PerfUsageReport')
@@ -87,6 +87,7 @@ insert into @TempPerf
 	join ArchiveData d  on d.DataID = dh.DataID
 	
 	where  d.BiasedTime  BETWEEN @startUnixTime AND @endUnixTime 
+	and d.Value >=0
 	and ( HiddenLegend like 'PROCESSOR Utilization - Overall%'
 	OR HiddenLegend like 'MemPhysUsage^^%'
 	OR HiddenLegend like '%bytes received/sec'
@@ -142,27 +143,27 @@ select MCMachineObjID
 
 
 select Report.*
-	,[DISK_USAGEMB] = Disk.TUsageMB  
+	,[DISK_USAGEMB] =ISNULL( Disk.TUsageMB  ,0)
 	FROM
 (
 select 
 	h.MachineName
 	,h.MCMachineObjID
-	,[CPU_MIN] = min(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END)   
-	,[CPU_MAX] = max(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END)   
-	,[CPU_AVG] = avg(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END)   
-	,[MEM_MIN] = min(case when Legend = 'MemPhysUsage^^%' THEN Value END)   
-	,[MEM_MAX] = max(case when Legend = 'MemPhysUsage^^%'  THEN Value END)   
-	,[MEM_AVG] = avg(case when Legend = 'MemPhysUsage^^%' THEN Value END)   
+	,[CPU_MIN] = ISNULL(min(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END) ,0)  
+	,[CPU_MAX] = ISNULL(max(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END),0)  
+	,[CPU_AVG] = ISNULL(avg(case when Legend like 'PROCESSOR Utilization - Overall%' THEN Value END) ,0)    
+	,[MEM_MIN] = ISNULL(min(case when Legend = 'MemPhysUsage^^%' THEN Value END)   ,0)  
+	,[MEM_MAX] =ISNULL( max(case when Legend = 'MemPhysUsage^^%'  THEN Value END) ,0)    
+	,[MEM_AVG] = ISNULL(avg(case when Legend = 'MemPhysUsage^^%' THEN Value END)   ,0)  
 	
-	,[ByteSent_MIN] = min(case when Legend like '%bytes sent/sec' THEN Value END)   
-	,[ByteSent_MAX] = max(case when Legend like '%bytes sent/sec' THEN Value END)   
-	,[ByteSent_AVG] = AVG(case when Legend like '%bytes sent/sec'   THEN Value END)  
+	,[ByteSent_MIN] = ISNULL(min(case when Legend like '%bytes sent/sec' THEN Value END) ,0)    
+	,[ByteSent_MAX] = ISNULL(max(case when Legend like '%bytes sent/sec' THEN Value END)  ,0)   
+	,[ByteSent_AVG] =ISNULL( AVG(case when Legend like '%bytes sent/sec'   THEN Value END)  ,0)  
 	
 	
-	,[ByteReceived_MIN] = min(case when Legend like '%bytes received/sec'   THEN Value END)   
-	,[ByteReceived_MAX] = max(case when Legend like '%bytes received/sec'   THEN Value END)   
-	,[ByteReceived_AVG] = AVG(case when Legend like '%bytes received/sec'  THEN Value END)  
+	,[ByteReceived_MIN] = ISNULL(min(case when Legend like '%bytes received/sec'   THEN Value END) ,0)    
+	,[ByteReceived_MAX] = ISNULL(max(case when Legend like '%bytes received/sec'   THEN Value END)  ,0)   
+	,[ByteReceived_AVG] = ISNULL(AVG(case when Legend like '%bytes received/sec'  THEN Value END)  ,0)  
 	from 
 @TempPerf h
 where h.Legend not like '%Used space Mbytes'
