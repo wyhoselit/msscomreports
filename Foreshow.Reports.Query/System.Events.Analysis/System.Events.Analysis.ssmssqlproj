@@ -27,6 +27,18 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.10.20:sa">
+          <Created>2016-09-05T16:08:18.9790079+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.20</Server>
+          <UserName>sa</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>OperationsManagerDW</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
         <ConnectionNode Name="10.2.5.15:slowhand">
           <Created>2014-07-29T16:42:47.2624766+08:00</Created>
           <Type>SQL</Type>
@@ -68,9 +80,9 @@
           <FullPath>FS_SEA_EventAnalysis.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_GetGroupList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>FS_SEA_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_GetComputerList.sql">
