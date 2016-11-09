@@ -185,29 +185,29 @@ END
 
 select Report.*
 
-	,[DISK_USAGEMB] = Disk.TUsageMB  
-	,[DISK_FREEMB] = Disk.TFreeMB 
-	,[DISK_SIZEMB] = Disk.TUsageMB  + Disk.TFreeMB 
+	,[DISK_USAGEMB] =ISNULL( Disk.TUsageMB   ,0)  
+	,[DISK_FREEMB] =ISNULL( Disk.TFreeMB  ,0)  
+	,[DISK_SIZEMB] =ISNULL( Disk.TUsageMB  + Disk.TFreeMB  ,0)  
 	FROM
 (
 select 
 	h.TopHost
 	,h.TopLevelHostManagedEntityRowId
-	,[CPU_MIN] = avg(case when ObjectName like 'Processor%' THEN MinValue END)   
-	,[CPU_MAX] = avg(case when ObjectName like 'Processor%' THEN MaxValue END)   
-	,[CPU_AVG] = AVG(case when ObjectName like 'Processor%' THEN AverageValue END)   
-	,[MEM_MIN] = avg(case when ObjectName = 'Memory' THEN MinValue END)   
-	,[MEM_MAX] = avg(case when ObjectName = 'Memory'  THEN MaxValue END)   
-	,[MEM_AVG] = AVG(case when ObjectName = 'Memory' THEN AverageValue END)   
+	,[CPU_MIN] =  ISNULL(avg(case when ObjectName like 'Processor%' THEN MinValue END)    ,0)  
+	,[CPU_MAX] =  ISNULL(avg(case when ObjectName like 'Processor%' THEN MaxValue END)   ,0)   
+	,[CPU_AVG] =  ISNULL(AVG(case when ObjectName like 'Processor%' THEN AverageValue END)  ,0)    
+	,[MEM_MIN] =  ISNULL(avg(case when ObjectName = 'Memory' THEN MinValue END)    ,0)  
+	,[MEM_MAX] =  ISNULL(avg(case when ObjectName = 'Memory'  THEN MaxValue END)    ,0)  
+	,[MEM_AVG] = ISNULL( AVG(case when ObjectName = 'Memory' THEN AverageValue END)  ,0)    
 	
-	,[ByteSent_MIN] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec' THEN MinValue END)   
-	,[ByteSent_MAX] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN MaxValue END)   
-	,[ByteSent_AVG] = AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN AverageValue END)  
+	,[ByteSent_MIN] = ISNULL( avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec' THEN MinValue END)    ,0)  
+	,[ByteSent_MAX] = ISNULL( avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN MaxValue END)   ,0)   
+	,[ByteSent_AVG] = ISNULL( AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Sent/sec'  THEN AverageValue END)   ,0)  
 	
 	
-	,[ByteReceived_MIN] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'  THEN MinValue END)   
-	,[ByteReceived_MAX] = avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'    THEN MaxValue END)   
-	,[ByteReceived_AVG] = AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'   THEN AverageValue END)  
+	,[ByteReceived_MIN] = ISNULL( avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'  THEN MinValue END)    ,0)  
+	,[ByteReceived_MAX] = ISNULL( avg(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'    THEN MaxValue END)    ,0)  
+	,[ByteReceived_AVG] = ISNULL(AVG(case when ObjectName like 'Network %'  and CounterName = 'Bytes Received/sec'   THEN AverageValue END)   ,0)  
 	from 
 @TempPerf h
 Group by h.TopHost, h.TopLevelHostManagedEntityRowId
