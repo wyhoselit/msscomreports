@@ -4,7 +4,7 @@
   <Author>Foreshow</Author>
   <DataSources>
     <DataSource Name="DataWarehouseMain">
-      <DataSourceReference>Data Warehouse Main1.15</DataSourceReference>
+      <DataSourceReference>Data Warehouse Main</DataSourceReference>
       <rd:DataSourceID>e16a7244-33fa-4343-b167-445644aca933</rd:DataSourceID>
       <rd:SecurityType>None</rd:SecurityType>
     </DataSource>
@@ -1093,7 +1093,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!CPU_MAX.Value),Format(Fields!CPU_MAX.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!CPU_MAX.Value),Format(Fields!CPU_MAX.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1127,7 +1127,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!CPU_AVG.Value),Format(Fields!CPU_AVG.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!CPU_AVG.Value),Format(Fields!CPU_AVG.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1161,7 +1161,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!CPU_MIN.Value),Format(Fields!CPU_MIN.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!CPU_MIN.Value),Format(Fields!CPU_MIN.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1195,7 +1195,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!MEM_MAX.Value),Format(Fields!MEM_MAX.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!MEM_MAX.Value),Format(Fields!MEM_MAX.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1229,7 +1229,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!MEM_AVG.Value),Format(Fields!MEM_AVG.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!MEM_AVG.Value),Format(Fields!MEM_AVG.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1263,7 +1263,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!MEM_MIN.Value),Format(Fields!MEM_MIN.Value,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!MEM_MIN.Value),Format(Fields!MEM_MIN.Value,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1297,7 +1297,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteReceived_MAX.Value),Format(Fields!ByteReceived_MAX.Value/1024 ,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteReceived_MAX.Value),Format(Fields!ByteReceived_MAX.Value/1024 ,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1331,7 +1331,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteReceived_AVG.Value),Format(Fields!ByteReceived_AVG.Value/1024,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteReceived_AVG.Value),Format(Fields!ByteReceived_AVG.Value/1024,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1365,7 +1365,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteReceived_MIN.Value),Format(Fields!ByteReceived_MIN.Value/1024,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteReceived_MIN.Value),Format(Fields!ByteReceived_MIN.Value/1024,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1399,7 +1399,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteSent_MAX.Value),Format(Fields!ByteSent_MAX.Value/1024,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteSent_MAX.Value),Format(Fields!ByteSent_MAX.Value/1024,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1433,7 +1433,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteSent_AVG.Value),Format(Fields!ByteSent_AVG.Value/1024,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteSent_AVG.Value),Format(Fields!ByteSent_AVG.Value/1024,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1467,7 +1467,7 @@ order by DisplayName</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=iif(IsNumeric(Fields!ByteSent_MIN.Value),Format(Fields!ByteSent_MIN.Value/1024,"#.##") ,"")</Value>
+                                  <Value>=iif(IsNumeric(Fields!ByteSent_MIN.Value),Format(Fields!ByteSent_MIN.Value/1024,"0.##") ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -1502,7 +1502,7 @@ order by DisplayName</CommandText>
                               <TextRuns>
                                 <TextRun>
                                   <Value>=iif(IsNumeric(Fields!DISK_USAGEMB.Value),
-Format(Fields!DISK_USAGEMB.Value/1024,"#.##") 
+Format(Fields!DISK_USAGEMB.Value/1024,"0.##") 
 ,"")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
@@ -1537,7 +1537,7 @@ Format(Fields!DISK_USAGEMB.Value/1024,"#.##")
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>= Format((Fields!DISK_SIZEMB.Value/1024),"#.##")</Value>
+                                  <Value>= Format((Fields!DISK_SIZEMB.Value/1024),"0.##")</Value>
                                   <Style>
                                     <FontFamily>Tahoma</FontFamily>
                                   </Style>
@@ -2795,7 +2795,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20150625-002</Value>
+                  <Value>版本: 20161108-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

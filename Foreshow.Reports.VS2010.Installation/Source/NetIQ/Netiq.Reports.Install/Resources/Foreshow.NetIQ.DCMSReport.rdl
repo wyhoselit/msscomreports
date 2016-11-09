@@ -93,6 +93,10 @@ Format(now(), "yyyy/MM/dd")
           <QueryParameter Name="@MachineIds">
             <Value>=Join( Parameters!MachineIds.Value,", ")</Value>
           </QueryParameter>
+          <QueryParameter Name="@ExMachineIds">
+            <Value>=Join( Parameters!ExMachineIds.Value,", ")</Value>
+            <rd:UserDefined>true</rd:UserDefined>
+          </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
@@ -131,6 +135,30 @@ Order by Name</CommandText>
       <Query>
         <DataSourceName>QDB</DataSourceName>
         <CommandText>select 1 as detail</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+    <DataSet Name="ExServerList">
+      <Fields>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>QDB</DataSourceName>
+        <CommandText>SELECT  -1 as Id, '[NA]' as Name
+UNION
+SELECT RootMachineObjID,o.Name
+  FROM [Object]  o
+--  left join [ObjectType] t on t.TypeID = o.TypeID
+  where ObjId = RootMachineObjID
+     
+Order by Name</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
@@ -1843,6 +1871,78 @@ Format(now(), "yyyy/MM/dd")
                     </TablixCell>
                   </TablixCells>
                 </TablixRow>
+                <TablixRow>
+                  <Height>0.6cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>排除伺服器</Value>
+                                  <Style>
+                                    <FontFamily>PMingLiU</FontFamily>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox4</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>Silver</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox6">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Join(Parameters!ExMachineIds.Label,", ")</Value>
+                                  <Style>
+                                    <FontFamily>PMingLiU</FontFamily>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox6</rd:DefaultName>
+                          <Style>
+                            <Border>
+                              <Color>Silver</Color>
+                              <Style>Solid</Style>
+                            </Border>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
               </TablixRows>
             </TablixBody>
             <TablixColumnHierarchy>
@@ -1865,6 +1965,7 @@ Format(now(), "yyyy/MM/dd")
                     <TablixMember />
                     <TablixMember />
                     <TablixMember />
+                    <TablixMember />
                   </TablixMembers>
                   <DataElementName>Detail_Collection</DataElementName>
                   <DataElementOutput>Output</DataElementOutput>
@@ -1875,7 +1976,7 @@ Format(now(), "yyyy/MM/dd")
             <DataSetName>PrameterList</DataSetName>
             <Top>0.10417in</Top>
             <Left>0.00857cm</Left>
-            <Height>2.53968cm</Height>
+            <Height>3.13968cm</Height>
             <Width>28cm</Width>
             <ZIndex>2</ZIndex>
             <DataElementOutput>NoOutput</DataElementOutput>
@@ -1929,6 +2030,24 @@ Format(now(), "yyyy/MM/dd")
       <ValidValues>
         <DataSetReference>
           <DataSetName>ServerList</DataSetName>
+          <ValueField>Id</ValueField>
+          <LabelField>Name</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
+    </ReportParameter>
+    <ReportParameter Name="ExMachineIds">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <Values>
+          <Value>-1</Value>
+        </Values>
+      </DefaultValue>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>排除伺服器</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>ExServerList</DataSetName>
           <ValueField>Id</ValueField>
           <LabelField>Name</LabelField>
         </DataSetReference>
@@ -2096,7 +2215,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20160630-001</Value>
+                  <Value>版本: 20161108-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

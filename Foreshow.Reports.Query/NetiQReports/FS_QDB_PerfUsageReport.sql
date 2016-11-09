@@ -25,7 +25,8 @@ ALTER
  PROCEDURE dbo.FS_QDB_PerfUsageReport
 	@StartDate datetime,
 	@EndDate datetime = NULL,
-	@MachineIds nvarchar(max) = NULL
+	@MachineIds nvarchar(max) = NULL,
+	@ExMachineIds nvarchar(max) = NULL
 WITH ENCRYPTION 
 AS
 BEGIN
@@ -94,16 +95,20 @@ insert into @TempPerf
 	OR HiddenLegend like '%bytes sent/sec'
 	OR HiddenLegend like '%Used space Mbytes'
 	)
-	and (
-	@MachineIds is null
-	OR @MachineIds = ''
-	OR @MachineIds = '-1'
-	OR @MachineIds = '[ALL]'
-	OR @MachineIds = 'ALL'
-	OR 
-	 dh.MCMachineObjID in (select Int_Value  from dbo.FS_QDB_ParseText2Table(@MachineIds,',') )
-	 )
-
+	and ( 
+		(
+		@MachineIds is null
+		OR @MachineIds = ''
+		OR @MachineIds = '-1'
+		OR @MachineIds = '[ALL]'
+		OR @MachineIds = 'ALL'
+		OR 
+		 dh.MCMachineObjID in (select Int_Value  from dbo.FS_QDB_ParseText2Table(@MachineIds,',') )
+		 )
+		and  NOT(
+			 dh.MCMachineObjID in (select Int_Value  from dbo.FS_QDB_ParseText2Table(@ExMachineIds,',') )
+		)
+	)
 
 Declare @TempDisk Table
 (
