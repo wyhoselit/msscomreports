@@ -19,12 +19,12 @@ EXEC [dbo].[FS_SRP_AnalysisReport]
 		@Aggregation = 'Daily'
 	
 	EXEC [dbo].[FS_SRP_AnalysisReport]
-		@StartDate = '2013/12/1',
-		@EndDate = '2013/12/30',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='133', 
-		@Servers = '[ALL]',
-		@Aggregation = 'Daily'
+		@StartDate = '2016/10/1'
+		,@EndDate = '2013/12/30'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@UserGroup='133' 
+		,@Servers = '[ALL]'
+		,@Aggregation = 'Daily'
 			
 */		
 

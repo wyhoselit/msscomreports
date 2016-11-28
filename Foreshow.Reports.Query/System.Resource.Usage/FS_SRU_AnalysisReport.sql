@@ -7,8 +7,8 @@ GO
 -- Date:		2014/3/6
 /*
 EXEC 	[dbo].[FS_SRU_AnalysisReport]
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/27',
+		@StartDate = '2016/5/20'
+		,@EndDate = '2013/5/27'
 		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
 		@UserGroup='137', 
 		@Servers = '[ALL]',
