@@ -53,6 +53,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "NetIQ", "NetIQ", "{86C68831
 EndProject
 Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.NetIQ.Reports", "Source\NetIQ\Foreshow.NetIQ.Reports\Foreshow.NetIQ.Reports.rptproj", "{607649F5-6FE1-4A10-BE3C-D97399428CB6}"
 EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.System.fpg", "Source\Foreshow.Reports.System.fpg\Foreshow.Reports.System.fpg.rptproj", "{1B30B293-AAE4-4D26-A12A-938EAAE284EC}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Default = Debug|Default
@@ -249,6 +251,16 @@ Global
 		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.ActiveCfg = Release
 		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.Build.0 = Release
 		{607649F5-6FE1-4A10-BE3C-D97399428CB6}.Release|Default.Deploy.0 = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Debug|Default.ActiveCfg = DebugLocal
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Debug|Default.Build.0 = DebugLocal
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.DebugLocal|Default.Build.0 = DebugLocal
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Production|Default.ActiveCfg = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Production|Default.Build.0 = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Production|Default.Deploy.0 = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.ActiveCfg = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.Build.0 = Release
+		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.Deploy.0 = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
