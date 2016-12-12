@@ -118,6 +118,7 @@ Declare @LDInfo TABLE
  Server nvarchar(max),
  [Disk Drive] nvarchar(max),
 [Disk Capacity MB] float,
+[Disk Capacity B] float,
 [Disk TypeNumber] int,
 [Disk Type] nvarchar(max),
 [File System] nvarchar(10)  ,
@@ -157,6 +158,10 @@ Begin
 		exec   FS_SPTC_PerfDaily  @PreStartDate, @PreEndDate,@UserGroup,@Servers ,@ObjectFilter ,@CounterFilter;
 End
 
+-- remove total
+delete from @TempPerf where InstanceName = '_total'
+
+
 if not (@FilterDisk is null or @FilterDisk = ''or @FilterDisk = 'ALL')  
 BEGIN
 delete from @TempPerf where ObjectName='LogicalDisk'  
@@ -176,7 +181,7 @@ AS
 
 (select r.TopHost
 ,InstanceName
-,[DiskCapacityMB] = (select Top 1 [Disk Capacity MB] from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.InstanceName) 
+,[DiskCapacityMB] = (select Top 1 [Disk Capacity B]/1024/1024 from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.InstanceName) 
 ,HDDFreeMB= (select top 1 minvalue from @TempPerf 
 							where TopHost= r.TopHost 
 									and DisplayName = r.InstanceName 

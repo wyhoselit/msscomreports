@@ -28,6 +28,8 @@ Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Veeam.Resource.Usage", "Vee
 EndProject
 Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "NetiQReports", "NetiQReports\NetiQReports.ssmssqlproj", "{B32077C8-EF28-44E9-8DAD-13A424B25980}"
 EndProject
+Project("{4F2E2C19-372F-40D8-9FA7-9D2138C6997A}") = "Reports.Fpg", "Reports.Fpg\Reports.Fpg.ssmssqlproj", "{A1263755-46D9-4A11-BA31-8CEF122A4BA1}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Default|Default = Default|Default
@@ -46,8 +48,9 @@ Global
 		{A17545D8-3320-467B-BDAF-7159611D39AC}.Default|Default.ActiveCfg = Default
 		{43736767-8288-40F3-8989-83FB9C1BEC7C}.Default|Default.ActiveCfg = Default
 		{FC1A1EF5-5E8C-4F69-B321-7A1567031A83}.Default|Default.ActiveCfg = Default
-		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
 		{B32077C8-EF28-44E9-8DAD-13A424B25980}.Default|Default.ActiveCfg = Default
+		{00000000-0000-0000-0000-000000000000}.Default|Default.ActiveCfg = Default
+		{A1263755-46D9-4A11-BA31-8CEF122A4BA1}.Default|Default.ActiveCfg = Default
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

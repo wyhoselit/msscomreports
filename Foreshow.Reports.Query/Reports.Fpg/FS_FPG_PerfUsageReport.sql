@@ -210,8 +210,8 @@ select
 	,[DiskUsage_AVG] = ISNULL( AVG(case when CounterName= '% Usage'  THEN AverageValue END)   ,0)  
 	
 	
-	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN MinValue END)    ,0)  
-	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN MaxValue END)    ,0)  
+	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN 100-MaxValue END)    ,0)  
+	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN 100-MinValue END)    ,0)  
 	,[DiskIO_AVG] = ISNULL(AVG(case when CounterName = '% Idle Time'  THEN AverageValue END)   ,0)  
 	from 
 @Result h
@@ -219,23 +219,23 @@ where  CounterName in ('% Processor Time','PercentMemoryUsed' ) or ( h.DisplayNa
 Group by h.TopHost, h.TopLevelHostManagedEntityRowId
 UNION 
 select 
-	h.TopHost
+	''
 	,h.TopLevelHostManagedEntityRowId
-	,[CPU_MIN] = 0
-	,[CPU_MAX] = 0  
-	,[CPU_AVG] =  0
-	,[MEM_MIN] = 0
-	,[MEM_MAX] = 0
-	,[MEM_AVG] =0
+	,[CPU_MIN] =null
+	,[CPU_MAX] = null  
+	,[CPU_AVG] =  null
+	,[MEM_MIN] =null
+	,[MEM_MAX] = null
+	,[MEM_AVG] =null
 	, [DiskName] = DisplayName
 	,[DiskUsage_MIN] = ISNULL( avg(case when CounterName = '% Usage' THEN MinValue END)    ,0)  
 	,[DiskUsage_MAX] = ISNULL( avg(case when CounterName= '% Usage'  THEN MaxValue END)   ,0)   
 	,[DiskUsage_AVG] = ISNULL( AVG(case when CounterName= '% Usage'  THEN AverageValue END)   ,0)  
 	
 	
-	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN MinValue END)    ,0)  
-	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN MaxValue END)    ,0)  
-	,[DiskIO_AVG] = ISNULL(AVG(case when CounterName = '% Idle Time'  THEN AverageValue END)   ,0)  
+	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN 100-MaxValue END)    ,0)  
+	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN 100-MinValue END)    ,0)  
+	,[DiskIO_AVG] = ISNULL(AVG(case when CounterName = '% Idle Time'  THEN 100-MaxValue END)   ,0)  
 	from 
 @Result h
 where h.CounterName in ('% Idle Time','% Usage') and h.DisplayName != 'C:'

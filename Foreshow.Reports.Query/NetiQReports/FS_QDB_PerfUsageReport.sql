@@ -23,7 +23,7 @@ GO
 
 ALTER
  PROCEDURE dbo.FS_QDB_PerfUsageReport
-	@StartDate datetime,
+	@StartDate datetime =NULL,
 	@EndDate datetime = NULL,
 	@MachineIds nvarchar(max) = NULL,
 	@ExMachineIds nvarchar(max) = NULL
@@ -34,7 +34,6 @@ set nocount on
   DECLARE @Error int
   DECLARE @ExecError int
 
-if @EndDate is null set @EndDate = GETDATE()
 
 declare @startUnixTime int
 declare @endUnixTime int
