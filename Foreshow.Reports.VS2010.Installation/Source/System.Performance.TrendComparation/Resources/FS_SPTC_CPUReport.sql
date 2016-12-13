@@ -8,14 +8,14 @@ GO
 /*
 
 EXEC 	[dbo].[FS_SPTC_CPUReport]
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/27',
-		@PreStartDate =  '2013/5/12',
-		@PreEndDate = '2013/5/19',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
-		@Servers = '[ALL]', --'ACS' , --
-		@Aggregation = 'Daily'
+		@StartDate = '2016/12/1'
+		,@EndDate = '2016/12/31'
+		,@PreStartDate =  '2016/11/1'
+		,@PreEndDate = '2013/5/19'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@UserGroup='137'
+		,@Servers = '[ALL]' --'ACS'  --
+		,@Aggregation = 'Daily'
 */
 -- =============================================
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SPTC_CPUReport')
@@ -172,9 +172,9 @@ select CP.TopHost
 					 GROUP By TopHost, TopLevelHostManagedEntityRowId) 
 	CP 
 	left join 
-	(select TopLevelHostManagedEntityRowId, Path, maxValue = AVG(MaxValue), AverageValue = AVG(AverageValue)
+	(select TopLevelHostManagedEntityRowId, TopHost, maxValue = AVG(MaxValue), AverageValue = AVG(AverageValue)
 		from @PreTempPerf 
-					Group by TopLevelHostManagedEntityRowId, Path) CPP
+					Group by TopLevelHostManagedEntityRowId,TopHost) CPP
 	on CPP.TopLevelHostManagedEntityRowId = CP.TopLevelHostManagedEntityRowId
 	left join 
 	(select TopLevelHostManagedEntityRowId, [Logical Processors] from @CPUInfo) cpuinfo

@@ -8,13 +8,13 @@ GO
 /*
 
 EXEC 	[dbo].[FS_SPTC_MEMReport]
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/27',
-		@PreStartDate =  '2013/5/12',
-		@PreEndDate = '2013/5/19',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
-		@Servers = '[ALL]', --'ACS' , --
+		@StartDate = '2016/12/1'
+		,@EndDate = '2016/12/31'
+		,@PreStartDate =  '2016/11/1'
+		,@PreEndDate = '2013/5/19'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@UserGroup='137'
+		,@Servers = '[ALL]' --'ACS'  --
 		-- @MemObject = 'Memory,Paging File',
 		-- @MemCounter = '% Committed Bytes In Use,PercentMemoryUsed',
 		@Aggregation = 'Daily'
@@ -189,8 +189,8 @@ End
 			from @TempPerf GROUP By TopLevelHostManagedEntityRowId, TopHost) 
 	CP 
 	left join 
-	(select TopLevelHostManagedEntityRowId, Path, maxValue = AVG(MaxValue), minValue = AVG(minValue), AverageValue = AVG(AverageValue)
-		from @PreTempPerf Group by TopLevelHostManagedEntityRowId, Path) CPP
+	(select TopLevelHostManagedEntityRowId, TopHost, maxValue = AVG(MaxValue), minValue = AVG(minValue), AverageValue = AVG(AverageValue)
+		from @PreTempPerf Group by TopLevelHostManagedEntityRowId, TopHost) CPP
 	on CPP.TopLevelHostManagedEntityRowId = CP.TopLevelHostManagedEntityRowId
 	left join
 	(select TopLevelHostManagedEntityRowId, [Physical Memory (MB)] from @MemInfo) MemInfo
