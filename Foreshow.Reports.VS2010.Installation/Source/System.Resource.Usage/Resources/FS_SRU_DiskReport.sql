@@ -7,13 +7,14 @@ GO
 -- Date:		2014/3/6
 /*
 EXEC 	[dbo].[FS_SRU_DiskReport]
-		@StartDate = '2013/5/20',
-		@EndDate = '2013/5/25',
-		@PerfHours = '8,9,10,11,12,13,14,15,16,17,18',
-		@UserGroup='137', 
-		@Servers = '[ALL]',
-		@SLAOnly ='False',
-		@Aggregation = 'Hourly'
+		@SLAOnly ='false'
+		,@StartDate = '2016/11/1'
+		,@EndDate = '2016/12/25'
+		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
+		,@UserGroup='137'
+		,@Servers = '[ALL]'
+		,@SLAOnly ='False'
+		,@Aggregation = 'Hourly'
 */
 -- =============================================
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_SRU_DiskReport')
@@ -113,9 +114,14 @@ Begin
  	insert into @TempPerf 
 		exec   FS_SRU_PerfDaily  @StartDate, @EndDate,@UserGroup,@Servers ,@ObjectFilter ,@CounterFilter;
 End
+delete @TempPerf where InstanceName = '_Total'
+
+--select * from @TempPerf
 
 insert into @LDInfo
 exec FS_SRU_GetLDInfo
+
+--select * from @LDInfo
 
 ;with Result  (Server,DisplayName, [DiskCapacityMB],HDDFreeMB)
 AS
