@@ -1754,8 +1754,11 @@ Parameters!CEndDate.Value
                                   </ChartCategoryAxes>
                                   <ChartValueAxes>
                                     <ChartAxis Name="Primary">
-                                      <Visible>False</Visible>
                                       <Style>
+                                        <Border>
+                                          <Style>None</Style>
+                                          <Width>0.25pt</Width>
+                                        </Border>
                                         <FontSize>8pt</FontSize>
                                       </Style>
                                       <ChartAxisTitle>
@@ -1765,7 +1768,7 @@ Parameters!CEndDate.Value
                                         </Style>
                                       </ChartAxisTitle>
                                       <ChartMajorGridLines>
-                                        <Enabled>False</Enabled>
+                                        <Enabled>True</Enabled>
                                         <Style>
                                           <Border>
                                             <Color>Gainsboro</Color>
@@ -1780,12 +1783,20 @@ Parameters!CEndDate.Value
                                           </Border>
                                         </Style>
                                       </ChartMinorGridLines>
+                                      <ChartMajorTickMarks>
+                                        <Style>
+                                          <Border>
+                                            <Color>DimGray</Color>
+                                          </Border>
+                                        </Style>
+                                      </ChartMajorTickMarks>
                                       <ChartMinorTickMarks>
                                         <Length>0.5</Length>
                                       </ChartMinorTickMarks>
                                       <CrossAt>NaN</CrossAt>
                                       <Minimum>0</Minimum>
                                       <Maximum>100</Maximum>
+                                      <HideLabels>true</HideLabels>
                                     </ChartAxis>
                                     <ChartAxis Name="Secondary">
                                       <Style>
@@ -2866,7 +2877,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20161214-001</Value>
+                  <Value>版本: 20161214-002</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>Silver</Color>

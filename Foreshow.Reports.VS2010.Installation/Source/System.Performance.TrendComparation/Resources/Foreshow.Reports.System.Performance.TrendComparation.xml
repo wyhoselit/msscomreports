@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Performance.TrendComparation</ID>
-      <Version>7.0.0.35</Version>
+      <Version>7.0.0.40</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Performance.TrendComparation</Name>
     <References>
@@ -1853,8 +1853,11 @@ Parameters!CEndDate.Value
                                             </ChartCategoryAxes>
                                             <ChartValueAxes>
                                               <ChartAxis Name="Primary">
-                                                <Visible>False</Visible>
                                                 <Style>
+                                                  <Border>
+                                                    <Style>None</Style>
+                                                    <Width>0.25pt</Width>
+                                                  </Border>
                                                   <FontSize>8pt</FontSize>
                                                 </Style>
                                                 <ChartAxisTitle>
@@ -1864,7 +1867,7 @@ Parameters!CEndDate.Value
                                                   </Style>
                                                 </ChartAxisTitle>
                                                 <ChartMajorGridLines>
-                                                  <Enabled>False</Enabled>
+                                                  <Enabled>True</Enabled>
                                                   <Style>
                                                     <Border>
                                                       <Color>Gainsboro</Color>
@@ -1879,12 +1882,20 @@ Parameters!CEndDate.Value
                                                     </Border>
                                                   </Style>
                                                 </ChartMinorGridLines>
+                                                <ChartMajorTickMarks>
+                                                  <Style>
+                                                    <Border>
+                                                      <Color>DimGray</Color>
+                                                    </Border>
+                                                  </Style>
+                                                </ChartMajorTickMarks>
                                                 <ChartMinorTickMarks>
                                                   <Length>0.5</Length>
                                                 </ChartMinorTickMarks>
                                                 <CrossAt>NaN</CrossAt>
                                                 <Minimum>0</Minimum>
                                                 <Maximum>100</Maximum>
+                                                <HideLabels>true</HideLabels>
                                               </ChartAxis>
                                               <ChartAxis Name="Secondary">
                                                 <Style>
@@ -2965,7 +2976,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20161214-001</Value>
+                            <Value>版本: 20161214-002</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
@@ -5111,7 +5122,7 @@ Parameters!CEndDate.Value
                                                       <Border>
                                                         <Color>Silver</Color>
                                                         <Style>None</Style>
-                                                        <Width>3pt</Width>
+                                                        <Width>0.25pt</Width>
                                                       </Border>
                                                       <FontSize>4pt</FontSize>
                                                       <Color>Gray</Color>
@@ -8438,8 +8449,11 @@ Parameters!CEndDate.Value
                                             </ChartCategoryAxes>
                                             <ChartValueAxes>
                                               <ChartAxis Name="Primary">
-                                                <Visible>False</Visible>
                                                 <Style>
+                                                  <Border>
+                                                    <Style>None</Style>
+                                                    <Width>0.25pt</Width>
+                                                  </Border>
                                                   <FontSize>8pt</FontSize>
                                                 </Style>
                                                 <ChartAxisTitle>
@@ -8449,7 +8463,7 @@ Parameters!CEndDate.Value
                                                   </Style>
                                                 </ChartAxisTitle>
                                                 <ChartMajorGridLines>
-                                                  <Enabled>False</Enabled>
+                                                  <Enabled>True</Enabled>
                                                   <Style>
                                                     <Border>
                                                       <Color>Gainsboro</Color>
@@ -8464,12 +8478,20 @@ Parameters!CEndDate.Value
                                                     </Border>
                                                   </Style>
                                                 </ChartMinorGridLines>
+                                                <ChartMajorTickMarks>
+                                                  <Style>
+                                                    <Border>
+                                                      <Color>DimGray</Color>
+                                                    </Border>
+                                                  </Style>
+                                                </ChartMajorTickMarks>
                                                 <ChartMinorTickMarks>
                                                   <Length>0.5</Length>
                                                 </ChartMinorTickMarks>
                                                 <CrossAt>NaN</CrossAt>
                                                 <Minimum>0</Minimum>
                                                 <Maximum>100</Maximum>
+                                                <HideLabels>true</HideLabels>
                                               </ChartAxis>
                                               <ChartAxis Name="Secondary">
                                                 <Style>
@@ -9595,7 +9617,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20161214-001</Value>
+                            <Value>版本: 20161214-002</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
@@ -10011,6 +10033,7 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.DISK">
           <Name>伺服器 磁碟使用率趨勢比較表</Name>
+          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.MEM">
           <Name>伺服器 記憶體效能趨勢比較表</Name>

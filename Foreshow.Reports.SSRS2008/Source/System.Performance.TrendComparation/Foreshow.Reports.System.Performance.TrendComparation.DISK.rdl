@@ -1692,7 +1692,7 @@ Parameters!CEndDate.Value
                                             <Border>
                                               <Color>Silver</Color>
                                               <Style>None</Style>
-                                              <Width>3pt</Width>
+                                              <Width>0.25pt</Width>
                                             </Border>
                                             <FontSize>4pt</FontSize>
                                             <Color>Gray</Color>
