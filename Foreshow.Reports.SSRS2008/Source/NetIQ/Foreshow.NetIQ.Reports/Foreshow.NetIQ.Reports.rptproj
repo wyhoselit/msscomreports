@@ -12,6 +12,10 @@
       <Name>Foreshow.NetIQ.DCMSReport.rdl</Name>
       <FullPath>Foreshow.NetIQ.DCMSReport.rdl</FullPath>
     </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.NetIQ.DCMSReport.Csv.rdl</Name>
+      <FullPath>Foreshow.NetIQ.DCMSReport.Csv.rdl</FullPath>
+    </ProjectItem>
   </Reports>
   <Configurations>
     <Configuration>
