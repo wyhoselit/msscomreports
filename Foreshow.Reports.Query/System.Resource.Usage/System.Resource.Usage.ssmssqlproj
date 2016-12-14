@@ -92,9 +92,9 @@
           <FullPath>FS_SRU_PerfHourly.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_GetLDInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>FS_SRU_GetLDInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfHourly.Trial.sql">
@@ -140,9 +140,9 @@
           <FullPath>FS_SRU_DailyReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_DiskReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>FS_SRU_DiskReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfUsageReport.sql">

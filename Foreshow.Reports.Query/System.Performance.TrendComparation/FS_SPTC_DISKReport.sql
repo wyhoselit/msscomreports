@@ -181,7 +181,7 @@ AS
 
 (select r.TopHost
 ,InstanceName
-,[DiskCapacityMB] = (select Top 1 [Disk Capacity B]/1024/1024 from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.InstanceName) 
+,[DiskCapacityMB] = (select Top 1 [Disk Capacity B]/1000000 from @LDInfo where TopLevelHostManagedEntityRowId = r.TopLevelHostManagedEntityRowId and  [Disk Drive] = r.InstanceName) 
 ,HDDFreeMB= (select top 1 minvalue from @TempPerf 
 							where TopHost= r.TopHost 
 									and DisplayName = r.InstanceName 

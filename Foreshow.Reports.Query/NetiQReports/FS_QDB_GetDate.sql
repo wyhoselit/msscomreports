@@ -10,6 +10,8 @@ exec FS_QDB_GETDATE
 	@StartDate = '2014/3/2 11:00'
 	,@EndDate = '2014/4/9'
 	,@Type =   'M' -- 'D'  --'M' 'D' 'W' 'Q'
+	exec FS_QDB_GETDATE @StartDate='2016-06-14 00:00:00',@EndDate=NULL,@Type=N'M'
+	
 */
 
 IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_QDB_GETDATE')
@@ -34,9 +36,9 @@ declare @diff int
 if @Type = 'M' or @Type ='Month'
 Begin	
 	If @StartDate is null
-		select @StartDate = DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()), 0)
+		select @StartDate = DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) -1, 0)
 	if @EndDate is null
-	select @EndDate =  DATEADD(MILLISECOND, -3, DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) + 1, 0))
+	select @EndDate =  DATEADD(MILLISECOND, -3, DATEADD(MONTH, DATEDIFF(MONTH, 0, GETDATE()) , 0))
 	
 	--set start date to first day and last date to last day
 	select @StartDate = DATEADD(MONTH, DATEDIFF(MONTH, 0, @StartDate), 0)
@@ -70,9 +72,9 @@ End
 if @Type = 'D' or @Type ='Day'
 Begin	
 If @StartDate is null
-	select @StartDate = DATEADD(DAY, DATEDIFF(DAY, 0, GETDATE()), 0)
+	select @StartDate = DATEADD(DAY, DATEDIFF(DAY, 0, GETDATE()) -1, 0)
 if @EndDate is null
-	select @EndDate =  DATEADD(MILLISECOND, -3, DATEADD(DAY, DATEDIFF(DAY, 0, GETDATE()) + 1, 0))
+	select @EndDate =  DATEADD(MILLISECOND, -3, DATEADD(DAY, DATEDIFF(DAY, 0, GETDATE()) , 0))
 	--set start date to first day and last date to last day
 	select @StartDate = DATEADD(DAY, DATEDIFF(DAY, 0, @StartDate), 0)
 			,@EndDate =  DATEADD(MILLISECOND, -3, DATEADD(DAY, DATEDIFF(DAY, 0, @EndDate) + 1, 0))
@@ -92,7 +94,3 @@ select StartDate =  @startdate,
 		 Typed = @Type 
 END
 GO
-
-GRANT EXECUTE ON dbo.FS_QDB_GETDATE TO OpsMgrReader
-GO
-
