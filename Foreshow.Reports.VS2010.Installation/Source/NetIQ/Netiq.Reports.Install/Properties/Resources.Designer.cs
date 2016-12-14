@@ -71,6 +71,33 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ///-- Date:		2014/3/17
+        ////*
+        ///exec FS_QDB_GETDATE
+        ///	@StartDate = &apos;2014/3/2 11:00&apos;
+        ///	,@EndDate = &apos;2014/4/9&apos;
+        ///	,@Type =   &apos;M&apos; -- &apos;D&apos;  --&apos;M&apos; &apos;D&apos; &apos;W&apos; &apos;Q&apos;
+        ///	exec FS_QDB_GETDATE @StartDate=&apos;2016-06-14 00:00:00&apos;,@EndDate=NULL,@Type=N&apos;M&apos;
+        ///	
+        ///*/
+        ///
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_QDB_GETDATE&apos;)
+        ///	BEGIN
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_QDB_GETDA [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_QDB_GetDate {
+            get {
+                return ResourceManager.GetString("FS_QDB_GetDate", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_QDB_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
         ///    DROP Function dbo.FS_QDB_ParseText2Table;
         ///GO							    
@@ -117,10 +144,10 @@ namespace Foreshow.Reports.Install.Properties {
         ///		,@MachineIds = &apos;2413,9476&apos;  --&apos;[ALL]&apos;
         ///		,@EndDate = &apos;2014/5/30&apos;
         ///*/		
-        ///-- Date:		2016/5/27
+        ///-- Date:		2016/9/5
         ///-- =============================================
         ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND na [rest of string was truncated]&quot;;.
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND nam [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string FS_QDB_PerfUsageReport {
             get {

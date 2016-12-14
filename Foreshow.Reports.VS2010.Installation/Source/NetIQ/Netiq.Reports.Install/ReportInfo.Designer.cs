@@ -70,6 +70,24 @@ namespace Foreshow.Reports.Install
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.tabControl1 = new System.Windows.Forms.TabControl();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.groupBox4 = new System.Windows.Forms.GroupBox();
+            this.groupBox5 = new System.Windows.Forms.GroupBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.DB2User = new System.Windows.Forms.TextBox();
+            this.DB2PasswordLabel = new System.Windows.Forms.Label();
+            this.DB2Password = new System.Windows.Forms.MaskedTextBox();
+            this.DB2Userlabel = new System.Windows.Forms.Label();
+            this.auth2WindowsRadio = new System.Windows.Forms.RadioButton();
+            this.auth2SQLRadio = new System.Windows.Forms.RadioButton();
+            this.DB2 = new System.Windows.Forms.TextBox();
+            this.DB2ServerPort = new System.Windows.Forms.TextBox();
+            this.DB2Server = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label9 = new System.Windows.Forms.Label();
+            this.label10 = new System.Windows.Forms.Label();
             this.DBSetting.SuspendLayout();
             this.authBox.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.slideshow)).BeginInit();
@@ -83,6 +101,11 @@ namespace Foreshow.Reports.Install
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel4.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
+            this.tabControl1.SuspendLayout();
+            this.tabPage1.SuspendLayout();
+            this.tabPage2.SuspendLayout();
+            this.groupBox4.SuspendLayout();
+            this.groupBox5.SuspendLayout();
             this.SuspendLayout();
             // 
             // DBSetting
@@ -94,9 +117,9 @@ namespace Foreshow.Reports.Install
             this.DBSetting.Controls.Add(this.label3);
             this.DBSetting.Controls.Add(this.label2);
             this.DBSetting.Controls.Add(this.label1);
-            this.DBSetting.Location = new System.Drawing.Point(3, 3);
+            this.DBSetting.Location = new System.Drawing.Point(3, 6);
             this.DBSetting.Name = "DBSetting";
-            this.DBSetting.Size = new System.Drawing.Size(286, 219);
+            this.DBSetting.Size = new System.Drawing.Size(286, 225);
             this.DBSetting.TabIndex = 50;
             this.DBSetting.TabStop = false;
             this.DBSetting.Text = "Netiq DB 資訊";
@@ -111,7 +134,7 @@ namespace Foreshow.Reports.Install
             this.authBox.Controls.Add(this.DBUserlabel);
             this.authBox.Controls.Add(this.authWindowsRadio);
             this.authBox.Controls.Add(this.authSQLRadio);
-            this.authBox.Location = new System.Drawing.Point(6, 96);
+            this.authBox.Location = new System.Drawing.Point(6, 102);
             this.authBox.Name = "authBox";
             this.authBox.Size = new System.Drawing.Size(270, 114);
             this.authBox.TabIndex = 71;
@@ -246,7 +269,7 @@ namespace Foreshow.Reports.Install
             // Exit
             // 
             this.Exit.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.Exit.Location = new System.Drawing.Point(-1, 157);
+            this.Exit.Location = new System.Drawing.Point(-1, 194);
             this.Exit.Name = "Exit";
             this.Exit.Size = new System.Drawing.Size(292, 25);
             this.Exit.TabIndex = 12;
@@ -257,7 +280,7 @@ namespace Foreshow.Reports.Install
             // InstallReport
             // 
             this.InstallReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.InstallReport.Location = new System.Drawing.Point(3, 125);
+            this.InstallReport.Location = new System.Drawing.Point(3, 162);
             this.InstallReport.Name = "InstallReport";
             this.InstallReport.Size = new System.Drawing.Size(113, 25);
             this.InstallReport.TabIndex = 10;
@@ -268,7 +291,7 @@ namespace Foreshow.Reports.Install
             // UninstallReport
             // 
             this.UninstallReport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.UninstallReport.Location = new System.Drawing.Point(158, 125);
+            this.UninstallReport.Location = new System.Drawing.Point(158, 162);
             this.UninstallReport.Name = "UninstallReport";
             this.UninstallReport.Size = new System.Drawing.Size(113, 25);
             this.UninstallReport.TabIndex = 11;
@@ -472,7 +495,7 @@ namespace Foreshow.Reports.Install
             // 
             this.groupBox3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.groupBox3.Controls.Add(this.serialno);
-            this.groupBox3.Location = new System.Drawing.Point(3, 28);
+            this.groupBox3.Location = new System.Drawing.Point(1, 3);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(292, 70);
             this.groupBox3.TabIndex = 73;
@@ -486,9 +509,9 @@ namespace Foreshow.Reports.Install
             this.panel1.Controls.Add(this.InstallReport);
             this.panel1.Controls.Add(this.Exit);
             this.panel1.Controls.Add(this.UninstallReport);
-            this.panel1.Location = new System.Drawing.Point(3, 228);
+            this.panel1.Location = new System.Drawing.Point(3, 269);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(293, 187);
+            this.panel1.Size = new System.Drawing.Size(293, 224);
             this.panel1.TabIndex = 75;
             // 
             // tableLayoutPanel2
@@ -532,15 +555,203 @@ namespace Foreshow.Reports.Install
             this.tableLayoutPanel3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom)));
             this.tableLayoutPanel3.ColumnCount = 1;
             this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel3.Controls.Add(this.tabControl1, 0, 0);
             this.tableLayoutPanel3.Controls.Add(this.panel1, 0, 1);
-            this.tableLayoutPanel3.Controls.Add(this.DBSetting, 0, 0);
             this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 3);
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 2;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 45F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 55F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 53.2F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 46.8F));
+            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel3.Size = new System.Drawing.Size(299, 500);
             this.tableLayoutPanel3.TabIndex = 0;
+            // 
+            // tabControl1
+            // 
+            this.tabControl1.Controls.Add(this.tabPage1);
+            this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Location = new System.Drawing.Point(3, 3);
+            this.tabControl1.Name = "tabControl1";
+            this.tabControl1.SelectedIndex = 0;
+            this.tabControl1.Size = new System.Drawing.Size(291, 260);
+            this.tabControl1.TabIndex = 72;
+            // 
+            // tabPage1
+            // 
+            this.tabPage1.Controls.Add(this.DBSetting);
+            this.tabPage1.Location = new System.Drawing.Point(4, 22);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(283, 234);
+            this.tabPage1.TabIndex = 0;
+            this.tabPage1.Text = "NetIQDB 1";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // tabPage2
+            // 
+            this.tabPage2.Controls.Add(this.groupBox4);
+            this.tabPage2.Location = new System.Drawing.Point(4, 22);
+            this.tabPage2.Name = "tabPage2";
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(283, 234);
+            this.tabPage2.TabIndex = 1;
+            this.tabPage2.Text = "NetIQDB 2";
+            this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // groupBox4
+            // 
+            this.groupBox4.Controls.Add(this.groupBox5);
+            this.groupBox4.Controls.Add(this.DB2);
+            this.groupBox4.Controls.Add(this.DB2ServerPort);
+            this.groupBox4.Controls.Add(this.DB2Server);
+            this.groupBox4.Controls.Add(this.label8);
+            this.groupBox4.Controls.Add(this.label9);
+            this.groupBox4.Controls.Add(this.label10);
+            this.groupBox4.Location = new System.Drawing.Point(2, 6);
+            this.groupBox4.Name = "groupBox4";
+            this.groupBox4.Size = new System.Drawing.Size(286, 225);
+            this.groupBox4.TabIndex = 51;
+            this.groupBox4.TabStop = false;
+            this.groupBox4.Text = "Netiq DB 資訊";
+            // 
+            // groupBox5
+            // 
+            this.groupBox5.Anchor = System.Windows.Forms.AnchorStyles.Bottom;
+            this.groupBox5.Controls.Add(this.label4);
+            this.groupBox5.Controls.Add(this.DB2User);
+            this.groupBox5.Controls.Add(this.DB2PasswordLabel);
+            this.groupBox5.Controls.Add(this.DB2Password);
+            this.groupBox5.Controls.Add(this.DB2Userlabel);
+            this.groupBox5.Controls.Add(this.auth2WindowsRadio);
+            this.groupBox5.Controls.Add(this.auth2SQLRadio);
+            this.groupBox5.Location = new System.Drawing.Point(6, 102);
+            this.groupBox5.Name = "groupBox5";
+            this.groupBox5.Size = new System.Drawing.Size(270, 114);
+            this.groupBox5.TabIndex = 71;
+            this.groupBox5.TabStop = false;
+            this.groupBox5.Text = "驗證方式";
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.ForeColor = System.Drawing.SystemColors.GrayText;
+            this.label4.Location = new System.Drawing.Point(7, 98);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(230, 13);
+            this.label4.TabIndex = 9;
+            this.label4.Text = "* 使用者帳號必須要有建立預存程序的權限";
+            // 
+            // DB2User
+            // 
+            this.DB2User.Enabled = false;
+            this.DB2User.Location = new System.Drawing.Point(86, 36);
+            this.DB2User.Name = "DB2User";
+            this.DB2User.Size = new System.Drawing.Size(160, 20);
+            this.DB2User.TabIndex = 10;
+            // 
+            // DB2PasswordLabel
+            // 
+            this.DB2PasswordLabel.AutoSize = true;
+            this.DB2PasswordLabel.Enabled = false;
+            this.DB2PasswordLabel.Location = new System.Drawing.Point(43, 69);
+            this.DB2PasswordLabel.Name = "DB2PasswordLabel";
+            this.DB2PasswordLabel.Size = new System.Drawing.Size(43, 13);
+            this.DB2PasswordLabel.TabIndex = 8;
+            this.DB2PasswordLabel.Text = "密碼：";
+            // 
+            // DB2Password
+            // 
+            this.DB2Password.Enabled = false;
+            this.DB2Password.Location = new System.Drawing.Point(86, 66);
+            this.DB2Password.Name = "DB2Password";
+            this.DB2Password.PasswordChar = '*';
+            this.DB2Password.Size = new System.Drawing.Size(160, 20);
+            this.DB2Password.TabIndex = 11;
+            // 
+            // DB2Userlabel
+            // 
+            this.DB2Userlabel.AutoSize = true;
+            this.DB2Userlabel.Enabled = false;
+            this.DB2Userlabel.Location = new System.Drawing.Point(7, 39);
+            this.DB2Userlabel.Name = "DB2Userlabel";
+            this.DB2Userlabel.Size = new System.Drawing.Size(79, 13);
+            this.DB2Userlabel.TabIndex = 7;
+            this.DB2Userlabel.Text = "使用者名稱：";
+            // 
+            // auth2WindowsRadio
+            // 
+            this.auth2WindowsRadio.AutoSize = true;
+            this.auth2WindowsRadio.Checked = true;
+            this.auth2WindowsRadio.Location = new System.Drawing.Point(67, 17);
+            this.auth2WindowsRadio.Name = "auth2WindowsRadio";
+            this.auth2WindowsRadio.Size = new System.Drawing.Size(69, 17);
+            this.auth2WindowsRadio.TabIndex = 6;
+            this.auth2WindowsRadio.TabStop = true;
+            this.auth2WindowsRadio.Text = "Windows";
+            this.auth2WindowsRadio.UseVisualStyleBackColor = true;
+            this.auth2WindowsRadio.CheckedChanged += new System.EventHandler(this.auth2Buttons_CheckedChanged);
+            // 
+            // auth2SQLRadio
+            // 
+            this.auth2SQLRadio.AutoSize = true;
+            this.auth2SQLRadio.Location = new System.Drawing.Point(158, 17);
+            this.auth2SQLRadio.Name = "auth2SQLRadio";
+            this.auth2SQLRadio.Size = new System.Drawing.Size(46, 17);
+            this.auth2SQLRadio.TabIndex = 6;
+            this.auth2SQLRadio.Text = "SQL";
+            this.auth2SQLRadio.UseVisualStyleBackColor = true;
+            this.auth2SQLRadio.CheckedChanged += new System.EventHandler(this.auth2Buttons_CheckedChanged);
+            // 
+            // DB2
+            // 
+            this.DB2.Location = new System.Drawing.Point(86, 77);
+            this.DB2.Name = "DB2";
+            this.DB2.Size = new System.Drawing.Size(160, 20);
+            this.DB2.TabIndex = 2;
+            this.DB2.Text = "QDB";
+            // 
+            // DB2ServerPort
+            // 
+            this.DB2ServerPort.Location = new System.Drawing.Point(86, 49);
+            this.DB2ServerPort.Name = "DB2ServerPort";
+            this.DB2ServerPort.Size = new System.Drawing.Size(51, 20);
+            this.DB2ServerPort.TabIndex = 1;
+            this.DB2ServerPort.Text = "1433";
+            // 
+            // DB2Server
+            // 
+            this.DB2Server.Location = new System.Drawing.Point(86, 21);
+            this.DB2Server.Name = "DB2Server";
+            this.DB2Server.Size = new System.Drawing.Size(160, 20);
+            this.DB2Server.TabIndex = 0;
+            this.DB2Server.Text = "localhost";
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(9, 80);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(78, 13);
+            this.label8.TabIndex = 0;
+            this.label8.Text = "QDB資料庫：";
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Location = new System.Drawing.Point(48, 52);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(38, 13);
+            this.label9.TabIndex = 0;
+            this.label9.Text = "Port：";
+            // 
+            // label10
+            // 
+            this.label10.AutoSize = true;
+            this.label10.Location = new System.Drawing.Point(7, 24);
+            this.label10.Name = "label10";
+            this.label10.Size = new System.Drawing.Size(79, 13);
+            this.label10.TabIndex = 0;
+            this.label10.Text = "伺服器名稱：";
             // 
             // ReportInfo
             // 
@@ -572,6 +783,13 @@ namespace Foreshow.Reports.Install
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel4.ResumeLayout(false);
             this.tableLayoutPanel3.ResumeLayout(false);
+            this.tabControl1.ResumeLayout(false);
+            this.tabPage1.ResumeLayout(false);
+            this.tabPage2.ResumeLayout(false);
+            this.groupBox4.ResumeLayout(false);
+            this.groupBox4.PerformLayout();
+            this.groupBox5.ResumeLayout(false);
+            this.groupBox5.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -620,6 +838,24 @@ namespace Foreshow.Reports.Install
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
+        private System.Windows.Forms.TabControl tabControl1;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.GroupBox groupBox4;
+        private System.Windows.Forms.GroupBox groupBox5;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.TextBox DB2User;
+        private System.Windows.Forms.Label DB2PasswordLabel;
+        private System.Windows.Forms.MaskedTextBox DB2Password;
+        private System.Windows.Forms.Label DB2Userlabel;
+        private System.Windows.Forms.RadioButton auth2WindowsRadio;
+        private System.Windows.Forms.RadioButton auth2SQLRadio;
+        private System.Windows.Forms.TextBox DB2;
+        private System.Windows.Forms.TextBox DB2ServerPort;
+        private System.Windows.Forms.TextBox DB2Server;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.Label label10;
     }
 }
 

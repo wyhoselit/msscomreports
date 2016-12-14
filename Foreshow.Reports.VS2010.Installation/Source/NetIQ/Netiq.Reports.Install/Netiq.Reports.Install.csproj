@@ -132,6 +132,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <Content Include="Resources\FS_QDB_GetDate.sql" />
     <Content Include="Resources\FS_QDB_ParseText2Table.sql" />
     <Content Include="Resources\FS_QDB_PerfUsageReport.sql" />
     <None Include="Resources\img\NetiqDcms-Report.png" />

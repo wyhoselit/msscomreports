@@ -24,7 +24,8 @@ namespace Foreshow.Reports.Install
 
         private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
         private static readonly string LogName = Process.GetCurrentProcess().ProcessName;
-        private static readonly string ReportFolder = "Foreshow.Reports.Netiq";
+        private static readonly string ReportFolder = "Foreshow.Reports.Netiq.DCMS1";
+        private static readonly string ReportFolder2 = "Foreshow.Reports.Netiq.DCMS2";
         private readonly LogString _myLogger = LogString.GetLogString(LogName);
 
         /// <summary>
@@ -36,6 +37,7 @@ namespace Foreshow.Reports.Install
         private int _currentSample;
 
         private LoginType _dbLoginType = LoginType.WindowsUser;
+        private LoginType _db2LoginType = LoginType.WindowsUser;
 
         private OperationStatus _installationStatus;
         private LoginType _rsLoginType = LoginType.WindowsUser;
@@ -62,6 +64,8 @@ namespace Foreshow.Reports.Install
                 {
                     {authWindowsRadio, LoginType.WindowsUser},
                     {authSQLRadio, LoginType.SqlLogin},
+                    {auth2WindowsRadio, LoginType.WindowsUser},
+                    {auth2SQLRadio, LoginType.SqlLogin},
                     {authRSWindowsRadio, LoginType.WindowsUser},
                     {authRSWebRadio, LoginType.WebForm}
                 };
@@ -193,9 +197,11 @@ namespace Foreshow.Reports.Install
             ProcessRunning();
 
             string header = "安裝 Foreshow 客制報表？";
-            string message = "DB:\t\t\t" + DBServer.Text;
-            message += "\nReporting Service:\t" + RSServer.Text;
-            message += "\nDatabase:\t" + DB.Text;
+            string message = "DB:\t\t" + DBServer.Text
+                                + "\nDatabase:\t" + DB.Text
+                                + "\n\nDB2:\t\t" + DB2Server.Text
+                                + "\nDatabase2:\t" + DB2.Text
+                                + "\nReporting Service:\t" + RSServer.Text;
             //message += "\nSerial no: \t" + serialno.Text;
 
             if (ComfrimFormError(header, message)) return;
@@ -210,6 +216,7 @@ namespace Foreshow.Reports.Install
                 #region InstallDB
 
                 InstallStoreProcedure();
+                InstallStoreProcedure2();
 
                 //DBSetting DB = GetDBsetting();
 
@@ -218,6 +225,7 @@ namespace Foreshow.Reports.Install
                 #region Install RS Resource
 
                 InstallRSResource();
+                InstallRS2Resource();
                 if (!_installationStatus.Status)
                 {
                     ErrorOperation(_installationStatus);
@@ -293,6 +301,7 @@ namespace Foreshow.Reports.Install
         {
             ProcessRunning();
             string msg = "Db Server:\t\t\t {0}".FormatString(DBServer.Text);
+            msg += "\n Db2 Server: \t\t\t {0}".FormatString(DB2ServerPort.Text);
             msg += "\n RS Server: \t\t\t {0}".FormatString(RSServer.Text);
 
             DialogResult dlgResult = MessageBox.Show(msg, "解除安裝 "+ReportFolder+" 報表？", MessageBoxButtons.YesNo,
@@ -416,6 +425,32 @@ namespace Foreshow.Reports.Install
             }
             return dbSetting;
         }
+        private DBSetting GetDB2Setting()
+        {
+            var dbSetting = new DBSetting
+            {
+                DataSource = DB2Server.Text + ((DB2ServerPort.Text.IsEmpty()) ? "" : "," + DB2ServerPort.Text),
+                Database = DB2.Text
+            };
+
+            if (_db2LoginType == LoginType.SqlLogin)
+            {
+                dbSetting.Auth = LoginType.SqlLogin;
+                dbSetting.UserName = DBUser.Text;
+                dbSetting.Password = DBPassword.Text;
+                if (dbSetting.UserName.IsEmpty() || dbSetting.Password.IsEmpty())
+                {
+                    //must have value
+                    _installationStatus.Status = false;
+                    _installationStatus.Message += "\nSQL 認證方式必須要填入 SQL 使用者名稱及密碼";
+                }
+            }
+            else
+            {
+                dbSetting.Auth = LoginType.WindowsUser;
+            }
+            return dbSetting;
+        }
 
         private ReportingServiceSetting GetRSsetting()
         {
@@ -447,6 +482,7 @@ namespace Foreshow.Reports.Install
         {
             var spName = new List<string>();
             spName.Add("FS_QDB_PerfUsageReport");
+            spName.Add("FS_QDB_GetDate");
             return spName;
         }
 
@@ -571,10 +607,12 @@ namespace Foreshow.Reports.Install
 
         private bool ComfrimFormError()
         {
-            string msg = "DB:\t\t\t" + DBServer.Text;
+            string msg = "DB:\t\t" + DBServer.Text;
             
             msg += "\n QDB: \t" + DB.Text;
+            msg += "\n\nDB2:\t\t" + DB2Server.Text;
 
+            msg += "\n QDB2: \t" + DB2.Text;
             msg += "\n\n Reporting Server: \t" + RSServer.Text;
 
             string msgTitle = "安裝 Foreshow 客制報表？";
@@ -665,6 +703,51 @@ namespace Foreshow.Reports.Install
 
             }
         }
+        private void InstallRS2Resource()
+        {
+            if (_installationStatus.Status)
+            {
+                _myLogger.AddLine();
+
+                DBSetting qdb = GetDB2Setting();
+                _myLogger.Add("Start Install for Reporting Service for DB2.");
+                ReportingServiceSetting RSSetting = GetRSsetting();
+                IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(RSSetting);
+                //Create Datasource.
+
+                _myLogger.Add("Start Create Datasource for DB2.");
+                var qDbdataSource = new DataSourceSetting { DbSetting = qdb };
+                qDbdataSource.Name = "FSQDB2";
+                qDbdataSource.Parent = "/";
+                _installationStatus = reportingServiceHelper.CreateDataSource(qDbdataSource);
+
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.Add("Create Datasource for DB2 - Done");
+                _myLogger.AddLine();
+
+                _myLogger.Add("Start install Report for DB2.");
+                var rm = new Reportmodel();
+                rm.Folder = qDbdataSource.Parent + ReportFolder2;
+                rm.Hidden = false;
+                rm.ItemType = Foreshow.Reports.Helper.ReportingService.ItemTypeEnum.Report;
+                rm.ReportDefinition = Resources.Foreshow_NetIQ_DCMSReport;
+                rm.ReportName = "TWM DCMS Report";
+                rm.Reference = qDbdataSource.Parent + qDbdataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(rm);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.Add("Start install Report for DB2 - Done");
+                _myLogger.AddLine();
+
+            }
+        }
 
         private void InstallStoreProcedure()
         {
@@ -693,6 +776,7 @@ namespace Foreshow.Reports.Install
                 
                 List<string> spNames = GetSPNames();
 
+                sqlHelper.CreateStoreProcedure(Resources.FS_QDB_GetDate);
                 sqlHelper.CreateStoreProcedure(Resources.FS_QDB_PerfUsageReport);
 
                 //// If Trial
@@ -718,6 +802,75 @@ namespace Foreshow.Reports.Install
                 _myLogger.Add("預存程序建立完成 @ " + databaseSetting.DataSource);
                 _myLogger.AddLine();
             }
+        }
+
+        private void InstallStoreProcedure2()
+        {
+            var databaseSetting = GetDB2Setting();
+
+            if (SameDB())
+            {
+                _myLogger.AddLine();
+                _myLogger.Add("\tSame DB：{0} not need to create.".FormatString(databaseSetting.DataSource));
+                return;
+            }
+
+            if (_installationStatus.Status)
+            {
+                _myLogger.AddLine();
+                _myLogger.Add("\t伺服器：{0} ".FormatString(databaseSetting.DataSource));
+                _myLogger.Add("\t資料庫:{0} ".FormatString(databaseSetting.Database));
+                if (databaseSetting.Auth == LoginType.SqlLogin)
+                    _myLogger.Add("\t使用者名稱：{0}".FormatString(databaseSetting.UserName));
+                else
+                {
+                    _myLogger.Add("\t使用 Windows 認證.");
+                }
+                statusmsg.Text = "Installing {0}".FormatString(databaseSetting.DataSource);
+                _myLogger.Add("開始建立預存程序");
+                _myLogger.Persist();
+
+                _myLogger.AddLine();
+                ISQLHelper sqlHelper = new SqlHelper(databaseSetting);
+                List<string> functionNames = GetFunctionNames();
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_QDB_ParseText2Table);
+
+                List<string> spNames = GetSPNames();
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_QDB_GetDate);
+                sqlHelper.CreateStoreProcedure(Resources.FS_QDB_PerfUsageReport);
+
+                //// If Trial
+                //if (!(_trialVersion.Status || serialno.Text.Equals(Trialsn)))
+                //{
+                //}
+                //else
+                //{
+                //    }
+
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.Add("預存程序建立完成 @ " + databaseSetting.DataSource);
+                _myLogger.AddLine();
+            }
+        }
+
+        private bool SameDB()
+        {
+            return GetDBsetting().DataSource == GetDB2Setting().DataSource &&
+                   GetDBsetting().Database == GetDB2Setting().Database;
+
         }
 
         private void Uninstall()
@@ -752,6 +905,31 @@ namespace Foreshow.Reports.Install
                                   : _unstallationStatus.Message);
             }
 
+
+            //Delete Resource 2 
+            report.ReportName = "FSQDB2";
+
+            report.ItemType = Foreshow.Reports.Helper.ReportingService.ItemTypeEnum.DataSource;
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add(
+                    "Uninstall Resource " + ReportFolder + "FSQDB2" + " Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource " + ReportFolder + "FSQDB2" + " Exception:\n {0}".FormatString(
+                            _unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? ReportFolder + "FSQDB2 Resource Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+
+            //remove ReportFolder.
             report.ReportName = ReportFolder;
 
             report.ItemType = Foreshow.Reports.Helper.ReportingService.ItemTypeEnum.Folder;
@@ -773,6 +951,30 @@ namespace Foreshow.Reports.Install
                                   ? ReportFolder + " File Remove Sucessfully."
                                   : _unstallationStatus.Message);
             }
+
+
+            report.ReportName = ReportFolder2;
+
+            report.ItemType = Foreshow.Reports.Helper.ReportingService.ItemTypeEnum.Folder;
+            _unstallationStatus = reportingServiceHelper.DeleteRsResource(report);
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add(
+                    "Uninstall Resource " + ReportFolder2 + " Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add(
+                        "Uninstall Resource " + ReportFolder2 + " Exception:\n {0}".FormatString(
+                            _unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? ReportFolder2 + " File Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+
 
             
             _myLogger.Add(_unstallationStatus.Message);
@@ -807,7 +1009,7 @@ namespace Foreshow.Reports.Install
                 _myLogger.Add("Uninstall Function Error: {0}".FormatString(_unstallationStatus.Message));
                 if (_unstallationStatus.ExceptionMessage.IsNotNull())
                 {
-                    _myLogger.Add("Uninstall MP Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                    _myLogger.Add("Uninstall DB Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
                 }
             }
             else
@@ -816,6 +1018,49 @@ namespace Foreshow.Reports.Install
                                   ? "Functions Remove Sucessfully."
                                   : _unstallationStatus.Message);
             }
+
+            if (!SameDB())
+            {
+                //uninstall storeprocedure
+                _myLogger.AddLine();
+                _myLogger.Add("Remove StoreProcedure For DB 2....");
+                sqlHelper = new SqlHelper(GetDB2Setting());
+                _unstallationStatus = sqlHelper.DropStoreProcedure(GetSPNames());
+                if (!_unstallationStatus.Status)
+                {
+                    _myLogger.Add("Uninstall StoreProcedure For DB 2 Error: {0}".FormatString(_unstallationStatus.Message));
+                    if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                    {
+                        _myLogger.Add("Uninstall DB 2 Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                    }
+                }
+                else
+                {
+                    _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                      ? "StoreProcedure For DB 2 Remove Sucessfully."
+                                      : _unstallationStatus.Message);
+                }
+
+                _myLogger.AddLine();
+                _myLogger.Add("Remove Functions For DB 2....");
+                _unstallationStatus = sqlHelper.DropFunctions(GetFunctionNames());
+                if (!_unstallationStatus.Status)
+                {
+                    _myLogger.Add("Uninstall Function For DB 2 Error: {0}".FormatString(_unstallationStatus.Message));
+                    if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                    {
+                        _myLogger.Add("Uninstall DB 2 Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                    }
+                }
+                else
+                {
+                    _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                      ? "Functions Remove For DB 2 Sucessfully."
+                                      : _unstallationStatus.Message);
+                }
+
+            }
+            
 
             _unstallationStatus.Message += "Uninstall Complete.";
         }
@@ -894,6 +1139,26 @@ namespace Foreshow.Reports.Install
                 DBUser.Enabled = false;
             }
         }
+        private void switchLoginType2()
+        {
+            Debug.WriteLine("From Dictionary: " + _dbLoginType.ToString());
+
+            if (_db2LoginType == LoginType.SqlLogin)
+            {
+                DB2Userlabel.Enabled = true;
+                DB2PasswordLabel.Enabled = true;
+                DB2Password.Enabled = true;
+                DB2User.Enabled = true;
+                DB2User.Select();
+            }
+            else
+            {
+                DB2Userlabel.Enabled = false;
+                DB2PasswordLabel.Enabled = false;
+                DB2Password.Enabled = false;
+                DB2User.Enabled = false;
+            }
+        }
 
         private void authButtons_CheckedChanged(object sender, EventArgs e)
         {
@@ -903,6 +1168,15 @@ namespace Foreshow.Reports.Install
 
             _dbLoginType = GetLoginTypeUsingDictionary(radioButton);
             switchLoginType();
+        }
+        private void auth2Buttons_CheckedChanged(object sender, EventArgs e)
+        {
+            var radioButton = sender as RadioButton;
+            if (radioButton.IsNull()) return; //Not a radio button
+            if (!radioButton.Checked) return; //Radio button isn't checked
+
+            _db2LoginType = GetLoginTypeUsingDictionary(radioButton);
+            switchLoginType2();
         }
 
         private void rsauthButtons_CheckedChanged(object sender, EventArgs e)
