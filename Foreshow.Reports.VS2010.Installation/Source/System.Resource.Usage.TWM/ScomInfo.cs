@@ -1,0 +1,838 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Globalization;
+using System.Linq;
+using System.Net;
+using System.Reflection;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using Foreshow.Reports.Helper;
+using Foreshow.Reports.Helper.Model;
+using Foreshow.Reports.Install.Properties;
+using Microsoft.Win32;
+
+namespace Foreshow.Reports.Install
+{
+    public partial class ScomInfo : Form
+    {
+        #region [Private Variables]
+
+        private static readonly string LogName = Process.GetCurrentProcess().ProcessName;
+        private readonly LogString _myLogger = LogString.GetLogString(LogName);
+        private const string Trialsn = "FORE-SHOW-TRIA-LFS0-FORE-SHOW-TRIA-LFS0";
+
+        /// <summary>
+        ///     Variable to hold the ConnectionString for each report.
+        /// </summary>
+        ///
+        private Dictionary<RadioButton, LoginType> radioButtonToLoginType;
+
+        private LoginType _dbLoginType = LoginType.WindowsUser;
+
+        private OperationStatus _installationStatus;
+        private OperationStatus _trialVersion;
+
+        private OperationStatus _unstallationStatus;
+
+        //http://stackoverflow.com/questions/1481569/how-to-start-thread-if-button-pressed-and-stop-it-if-pressed-again
+        private volatile bool _stopThread = false;
+
+        private int _currentSample = 0;
+
+        private Thread _workThread;
+        private List<String> samples = new List<string>();
+
+        #endregion [Private Variables]
+
+        public ScomInfo()
+
+        {
+            InitializeComponent();
+            Text += " ( V: " + GetType().Assembly.GetName().Version + ")";
+
+            radioButtonToLoginType = new Dictionary<RadioButton, LoginType>
+                {
+                    {authWindowsRadio, LoginType.WindowsUser},
+                    {authSQLRadio, LoginType.SqlLogin}
+                };
+
+            _myLogger.ReverseOrder = false; // Append new items
+            _myLogger.Timestamp = true; // No timestamp
+
+            //txtLog.ScrollBars = ScrollBars.Both; // use scroll bars; no text wrapping
+            txtLog.MaxLength = _myLogger.MaxChars + 100;
+
+            // Add update callback delegate
+            _myLogger.OnLogUpdate += LogUpdate;
+        }
+
+        private void RunSlideshow()
+        {
+            if (_workThread == null)
+            {
+                StartSlide();
+            }
+            else
+            {
+                StopSlide();
+            }
+        }
+
+        private void StartSlide()
+        {
+            if (_workThread == null)
+            {
+                _stopThread = false;
+                _workThread = new Thread(new ThreadStart(ShowSample));
+                _workThread.Start();
+            }
+        }
+
+        private void StopSlide()
+        {
+            if (_workThread != null)
+            {
+                _stopThread = true;
+                _workThread.Join(); // This makes the code here pause until the Thread exits.
+                _workThread = null;
+            }
+        }
+
+        private void GetSample()
+        {
+            //http://stackoverflow.com/questions/13592150/load-image-from-resources
+
+            var list = Properties.Resources.ResourceManager.GetResourceSet(CultureInfo.CurrentUICulture, true, true);
+
+            foreach (System.Collections.DictionaryEntry img in list)
+            {
+                //System.Diagnostics.Debug.WriteLine(img.Value.GetType());
+                //http://stackoverflow.com/questions/983030/type-checking-typeof-gettype-or-is
+
+                if (img.Value is System.Drawing.Bitmap)
+                {
+                    samples.Add(img.Key.ToString());
+                }
+                //use img.Value to get the bitmap
+            }
+        }
+
+        private void ShowSample()
+        {
+            while (!_stopThread)
+            {
+                string nextimg = samples.ToArray()[_currentSample];
+                Debug.Print(nextimg);
+                object image = Properties.Resources.ResourceManager.GetObject(nextimg);
+                if (image is Image)
+                {
+                    slideshow.Image = image as Image;
+                    Thread.Sleep(2000);
+                }
+                _currentSample++;
+                if (samples.ToArray().Length == _currentSample) _currentSample = 0;
+            }
+            //http://www.codeproject.com/Articles/21097/PictureBox-Zoom
+            //http://stackoverflow.com/questions/10915958/how-to-zoom-inout-an-image-in-c-sharp
+            //Size newSize = new Size((int)(originalBitmap.Width * zoomFactor), (int)(originalBitmap.Height * zoomFactor));
+            //Bitmap bmp = new Bitmap(originalBitmap, newSize);
+        }
+
+        private void LogUpdate()
+        {
+            Invoke(new UpdateDelegate(
+                       delegate
+                       {
+                           txtLog.Text = _myLogger.Log;
+                           txtLog.SelectionStart = txtLog.TextLength;
+                           txtLog.ScrollToCaret();
+                       })
+                );
+        }
+
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            _myLogger.Clear();
+
+            //StartThreads();
+
+            txtLog.Text = _myLogger.Log;
+            FillDefaultValue();
+            GetSample();
+            RunSlideshow();
+        }
+
+        private void InstallReport_Click(object sender, EventArgs e)
+        {
+            Task.Factory.StartNew(StartInstallReport);
+        }
+
+        private void StartInstallReport()
+        {
+            ProcessRunning();
+
+            var header = "安裝 Foreshow 客制報表？";
+            string message = "DB:\t\t\t" + DBServer.Text;
+            message += "\nManagement Group:\t" + mgServer.Text;
+            message += "\nSerial no: \t" + serialno.Text;
+
+            if (ComfrimFormError(header, message)) return;
+
+            CheckLicence(GetManagementServer(), "Foreshow.Reports.System.Resource.Usage.mp");
+            if (!_installationStatus.Status)
+            {
+                return;
+            }
+            else
+            {
+                #region InstallDB
+
+                DBSetting DB = GetDBsetting();
+                InstallStoreProcedure(DB);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    Uninstall();
+                    return;
+                }
+
+                #endregion InstallDB
+
+                IMPHelper mpHelper = new MpHelper(GetManagementServer());
+                _installationStatus = mpHelper.ImportAssemblyMP(Assembly.GetExecutingAssembly());
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    Uninstall();
+                    return;
+                }
+                else
+                {
+                    _myLogger.Add("Install MP Message\n\t{0}".FormatString(_installationStatus.Message));
+                    _installationStatus.Message = "";
+                }
+                if (_installationStatus.Status)
+                    _installationStatus.Message = "Installed Complete and no error.";
+            }
+
+            ProcessCompleted();
+        }
+
+        #region UserInputAction
+
+        private void switchLoginType()
+        {
+            Debug.WriteLine("From Dictionary: " + _dbLoginType.ToString());
+
+            if (_dbLoginType == LoginType.SqlLogin)
+            {
+                DBUserlabel.Enabled = true;
+                DBPasswordLabel.Enabled = true;
+                DBPassword.Enabled = true;
+                DBUser.Enabled = true;
+                DBUser.Select();
+            }
+            else
+            {
+                DBUserlabel.Enabled = false;
+                DBPasswordLabel.Enabled = false;
+                DBPassword.Enabled = false;
+                DBUser.Enabled = false;
+            }
+        }
+
+        private void authButtons_CheckedChanged(object sender, EventArgs e)
+        {
+            var radioButton = sender as RadioButton;
+            if (radioButton.IsNull()) return; //Not a radio button
+            if (!radioButton.Checked) return; //Radio button isn't checked
+
+            _dbLoginType = GetLoginTypeUsingDictionary(radioButton);
+            switchLoginType();
+        }
+
+        private LoginType SelectedLoginType
+        {
+            //http://stackoverflow.com/questions/9283142/return-enum-value-based-on-selection
+
+            get
+            {
+                RadioButton selectedRadioButton =
+                    authBox.Controls
+                           .OfType<RadioButton>().SingleOrDefault(radioButton => radioButton.Checked);
+                return GetLoginTypeUsingDictionary(selectedRadioButton);
+            }
+        }
+
+        private LoginType GetLoginTypeUsingDictionary(RadioButton selectedRadioButton)
+        {
+            if (selectedRadioButton.IsNull()) return LoginType.WindowsUser;
+
+            LoginType loginTypeFromDictionary;
+            return
+                radioButtonToLoginType.TryGetValue(selectedRadioButton, out loginTypeFromDictionary)
+                    ? loginTypeFromDictionary
+                    : LoginType.WindowsUser;
+        }
+
+        private void Exit_Click(object sender, EventArgs e)
+        {
+            StopSlide();
+
+            Application.Exit();
+        }
+
+        #endregion UserInputAction
+
+        private void Form1_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            StopSlide();
+            //StopThreads();
+            // Remove my update delegate
+            _myLogger.OnLogUpdate -= LogUpdate;
+            // Save all logs.
+            LogString.PersistAll();
+        }
+
+        #region [Uninstall]
+
+        private void UninstallReport_Click(object sender, EventArgs e)
+        {
+            Task.Factory.StartNew(StartUninstallReport);
+        }
+
+        private void StartUninstallReport()
+        {
+            ProcessRunning();
+            string msg = "OperationManagerDW:\t\t\t {0}".FormatString(DBServer.Text);
+            msg += "\nManagement Group:\t {0}".FormatString(mgServer.Text);
+
+            DialogResult dlgResult = MessageBox.Show(msg, "解除安裝 System.Resource.Usage 報表？", MessageBoxButtons.YesNo,
+                                                     MessageBoxIcon.Question);
+            if (dlgResult == DialogResult.No)
+            {
+                Exit.Enabled = true;
+                InstallReport.Enabled = true;
+                UninstallReport.Enabled = true;
+                return;
+            }
+
+            Uninstall();
+            _myLogger.AddLine();
+            ProcessCompleted();
+        }
+
+        #endregion [Uninstall]
+
+        #region [UIEffect]
+
+        private void DBServer_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "DB 伺服器名稱變更";
+        }
+
+        private void DBServerPort_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "DB Port變更";
+        }
+
+        private void DB_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "資料庫變更";
+        }
+
+        private void DBUser_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "使用者名稱變更";
+        }
+
+        private void DBPassword_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "密碼變更";
+        }
+
+        private void DBServer2_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "伺服器名稱變更";
+        }
+
+        private void DBServerPort2_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "Port變更";
+        }
+
+        private void mgServer_TextChanged(object sender, EventArgs e)
+        {
+            statusmsg.Text = "ManagementGroup 變更";
+        }
+
+        #endregion [UIEffect]
+
+        #region [Autentication]
+
+        private void autentication_SelectedValueChanged(object sender, EventArgs e)
+        {
+        }
+
+        private class Auth
+        {
+            private readonly string label;
+            private readonly int value;
+
+            public Auth(String strLabel, int strValue)
+            {
+                label = strLabel;
+                value = strValue;
+            }
+
+            public string Label
+            {
+                get { return label; }
+            }
+
+            public int Value
+            {
+                get { return value; }
+            }
+        }
+
+        #endregion [Autentication]
+
+        #region GetConfig
+
+        private ManagementServer GetManagementServer()
+        {
+            var managementServer = new ManagementServer
+                {
+                    Server = mgServer.Text,
+                    Domain = mgDomain.Text,
+                    Username = mgUsername.Text,
+                    Password = mgUserPassword.Text.ToSecure()
+                };
+            return managementServer;
+        }
+
+        private DBSetting GetDBsetting()
+        {
+            var dbSetting = new DBSetting()
+            {
+                DataSource = DBServer.Text + ((DBServerPort.Text.IsEmpty()) ? "" : "," + DBServerPort.Text),
+                Database = DB.Text
+            };
+
+            if (_dbLoginType == LoginType.SqlLogin)
+            {
+                dbSetting.Auth = LoginType.SqlLogin;
+                dbSetting.UserName = DBUser.Text;
+                dbSetting.Password = DBPassword.Text;
+                if (dbSetting.UserName.IsEmpty() || dbSetting.Password.IsEmpty())
+                {
+                    //must have value
+                    _installationStatus.Status = false;
+                    _installationStatus.Message += "\nSQL 認證方式必須要填入 SQL 使用者名稱及密碼";
+                }
+            }
+            else
+            {
+                dbSetting.Auth = LoginType.WindowsUser;
+            }
+            return dbSetting;
+        }
+
+        private static List<string> GetSPNames()
+        {
+            var spName = new List<string>();
+            spName.Add("FS_SRU_GetGroupList");
+            spName.Add("FS_SRU_PerfDaily");
+            spName.Add("FS_SRU_PerfHourly");
+
+            spName.Add("FS_SRU_MonthlyReport");
+            spName.Add("FS_SRU_WeeklyReport");
+            spName.Add("FS_SRU_YearlyReport");
+            spName.Add("FS_SRU_DailyReport");
+            spName.Add("FS_SRU_AnalysisReport");
+
+            spName.Add("FS_SRU_PerfUsageReport");
+            spName.Add("FS_SRU_TracePerf");
+
+            spName.Add("FS_SRU_GetLDInfo");
+            spName.Add("FS_SRU_DiskReport");
+            return spName;
+        }
+
+        private static List<string> GetFunctionNames()
+        {
+            var functionName = new List<string>();
+            functionName.Add("FS_SRU_ParseText2Table");
+            functionName.Add("FS_SRU_GetComputerList"); 
+
+            return functionName;
+        }
+
+        #endregion GetConfig
+
+        #region OperationFunctions
+
+        private void ProcessRunning()
+        {
+            Exit.Enabled = false;
+            InstallReport.Enabled = false;
+            UninstallReport.Enabled = false;
+        }
+
+        private void ProcessCompleted()
+        {
+            LogString.PersistAll();
+            if (_installationStatus.IsNotNull())
+            {
+                if (_installationStatus.Status)
+                    MessageBox.Show("已完成 安裝....\n {0}".FormatString(_installationStatus.Message), "Installed", MessageBoxButtons.OK,
+                                   MessageBoxIcon.Information);
+                else
+                {
+                    if (serialno.Text.Equals("    -    -    -    -    -    -    -"))
+                    {
+                        LogString.PersistAll();
+                        Process.Start(@"notepad.exe", LogName + ".log");
+                    }
+                }
+            }
+
+            if (_unstallationStatus.IsNotNull())
+                if (_unstallationStatus.Status)
+                    MessageBox.Show("已完成 解除安裝...\n {0}".FormatString(_unstallationStatus.Message), "Uninstalled", MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
+            Exit.Enabled = true;
+            InstallReport.Enabled = true;
+            UninstallReport.Enabled = true;
+        }
+
+        private void ErrorOperation(OperationStatus optStatus)
+        {
+            PrintOperationStatus(_installationStatus);
+            if (!serialno.Text.Equals("    -    -    -    -    -    -    -"))
+            {
+                MessageBox.Show("安裝錯誤\n Error Message: {0}\n".FormatString(optStatus.Message), "Error",
+                                MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+            }
+
+            _myLogger.AddLine();
+            _myLogger.Add("請將這些資訊轉寄給福秀資訊.. 我們會儘快跟您聯絡.. 謝謝!!");
+            _myLogger.AddLine();
+            ProcessCompleted();
+        }
+
+        private bool ComfrimFormError(string header, string message)
+        {
+            DialogResult dlgResult = MessageBox.Show(message, header, MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+            if (dlgResult == DialogResult.No)
+            {
+                ProcessCompleted();
+                return true;
+            }
+            return false;
+        }
+
+        private void PrintOperationStatus(OperationStatus optStatus)
+        {
+            _myLogger.AddLine();
+            if (!optStatus.Status)
+            {
+                _myLogger.Add("Error Status");
+                _myLogger.Add("Message: {0}".FormatString(optStatus.Message.ChangeNewLine()));
+                if (optStatus.ExceptionMessage.IsNotNull())
+                    _myLogger.Add("Exception Message: {0}".FormatString(optStatus.ExceptionMessage.ChangeNewLine()));
+                if (optStatus.ExceptionInnerMessage.IsNotNull())
+                    _myLogger.Add("Exception Inner Message: {0}".FormatString(optStatus.ExceptionInnerMessage.ChangeNewLine()));
+            }
+            else
+            {
+                _myLogger.Add("Operation passed.");
+            }
+
+            _myLogger.AddLine();
+        }
+
+        private bool ComfrimFormError()
+        {
+            string msg = "DB:\t\t\t" + DBServer.Text;
+            msg += "\nManagement Group:\t" + mgServer.Text;
+            msg += "\nSerial no: \t" + serialno.Text;
+            string msgTitle = "安裝 Foreshow 客制報表？";
+            if (serialno.Text.Equals("    -    -    -    -    -    -    -"))
+            {
+                msgTitle = "收集 SCOM 相關資訊 並取得序號?";
+            }
+            DialogResult dlgResult = MessageBox.Show(msg, msgTitle, MessageBoxButtons.YesNo,
+                                                     MessageBoxIcon.Question);
+            if (dlgResult == DialogResult.No)
+            {
+                ProcessCompleted();
+                return true;
+            }
+            return false;
+        }
+
+        private void CheckLicence(ManagementServer managementServer, string mpFileName)
+        {
+            ILicenceHelper licenceHelper = new LicenceHelper();
+
+            var currentLicence = new LicenceModel
+                {
+                    DBServer = DBServer.Text,
+                    LicenceKey = serialno.Text,
+                    MPFileName = mpFileName,
+                    ManagementServer = managementServer
+                };
+            if (serialno.Text.Equals(Trialsn))
+            {
+                _installationStatus = new OperationStatus();
+                _installationStatus.Status = true;
+                _installationStatus.Message = "Trial Version.";
+                _trialVersion.Status = true;
+            }
+            else
+            {
+                _installationStatus = licenceHelper.IsLicencePassed(currentLicence);
+                _trialVersion.Status = false;
+            }
+            if (_installationStatus.Status) return;
+            ErrorOperation(_installationStatus);
+            return;
+        }
+
+        private void InstallStoreProcedure(DBSetting databaseSetting)
+        {
+            if (_installationStatus.Status)
+            {
+                _myLogger.AddLine();
+                _myLogger.Add("\t伺服器：{0} ".FormatString(databaseSetting.DataSource));
+                _myLogger.Add("\t資料庫:{0} ".FormatString(databaseSetting.Database));
+                if (databaseSetting.Auth == LoginType.SqlLogin)
+                    _myLogger.Add("\t使用者名稱：{0}".FormatString(databaseSetting.UserName));
+                else
+                {
+                    _myLogger.Add("\t使用 Windows 認證.");
+                }
+                statusmsg.Text = "Installing {0}".FormatString(databaseSetting.DataSource);
+                _myLogger.Add("開始建立預存程序");
+                _myLogger.Persist();
+
+                _myLogger.AddLine();
+                ISQLHelper sqlHelper = new SqlHelper(databaseSetting);
+                List<string> functionNames = GetFunctionNames();
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_ParseText2Table);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetComputerList);
+
+                List<string> spNames = GetSPNames();
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetGroupList);
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetLDInfo);
+
+                // If Trial
+                if (!(_trialVersion.Status || serialno.Text.Equals(Trialsn)))
+                {
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly);
+                }
+                else
+                {
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily_Trail);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly_Trial);
+                }
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_MonthlyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_WeeklyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_YearlyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DailyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_AnalysisReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DiskReport);
+
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_TracePerf);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfUsageReport);
+
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.Add("預存程序建立完成 @ " + databaseSetting.DataSource);
+                _myLogger.AddLine();
+            }
+        }
+
+        private void Uninstall()
+        {
+            _myLogger.AddLine();
+            statusmsg.Text = "Deleting ....";
+            _myLogger.Add("Remove MPs");
+            ManagementServer managementServer = GetManagementServer();
+            IMPHelper mpHelper = new MpHelper(managementServer);
+            _unstallationStatus = mpHelper.UninstallMP("Foreshow.Reports.System.Resource.Usage");
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall MP Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add("Uninstall MP Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                     ? "MP Remove Sucessfully."
+                                     : _unstallationStatus.Message);
+            }
+
+            _myLogger.AddLine();
+            _myLogger.Add("Remove StoreProcedure....");
+            ISQLHelper sqlHelper = new SqlHelper(GetDBsetting());
+            _unstallationStatus = sqlHelper.DropStoreProcedure(GetSPNames());
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall StoreProcedure Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add("Uninstall MP Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? "StoreProcedure Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+
+            _myLogger.AddLine();
+            _myLogger.Add("Remove Functions....");
+            _unstallationStatus = sqlHelper.DropFunctions(GetFunctionNames());
+            if (!_unstallationStatus.Status)
+            {
+                _myLogger.Add("Uninstall Function Error: {0}".FormatString(_unstallationStatus.Message));
+                if (_unstallationStatus.ExceptionMessage.IsNotNull())
+                {
+                    _myLogger.Add("Uninstall MP Exception:\n {0}".FormatString(_unstallationStatus.ExceptionMessage));
+                }
+            }
+            else
+            {
+                _myLogger.Add(_unstallationStatus.Message.IsNull()
+                                  ? "Functions Remove Sucessfully."
+                                  : _unstallationStatus.Message);
+            }
+        }
+
+        #endregion OperationFunctions
+
+        #region DefaultValue
+
+        private void FillDefaultValue()
+        {
+            serialno.Text = Trialsn;
+            _trialVersion = new OperationStatus();
+            _trialVersion.Status = true;
+
+            string hostname = Dns.GetHostName();
+
+            IRegistryHelper registryHelper = new RegistryHelper();
+
+            //try
+            //{
+            var operationManagerVersion = registryHelper.RegistryRead(Registry.LocalMachine,
+                                                           @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup"
+                                                           , @"CurrentVersion");
+
+            if (!operationManagerVersion.Status)
+            {
+                operationManagerVersion.Message = "Reports 安裝環境不符\n 需要在 SCOM Management Server 或 Agent 執行";
+                ErrorOperation(operationManagerVersion);
+                //return;
+            }
+            else
+            {
+                mgServerGroup.Text += " : ver {0}".FormatString((string)operationManagerVersion.OperationID);
+            }
+
+            //if Management Server get DBServerName
+            var dbservername = (string)registryHelper.RegistryRead(Registry.LocalMachine,
+                                                                    @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Setup",
+                                                                    "DataWarehouseDBServerName").OperationID;
+            //string reportingServerUrl = registryHelper.RegistryRead(Registry.LocalMachine, @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting", "ReportingServerUrl").OperationID.ToString();
+            var srsInstance =
+                (string)
+                registryHelper.RegistryRead(Registry.LocalMachine,
+                                            @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting",
+                                            "SRSInstance").OperationID;
+
+            var defaultSdkServiceMachine =
+                (string)
+                registryHelper.RegistryRead(Registry.LocalMachine,
+                                            @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\Reporting",
+                                            "DefaultSDKServiceMachine").OperationID ??
+                (string)
+                registryHelper.RegistryRead(Registry.LocalMachine,
+                                            @"SOFTWARE\Microsoft\Microsoft Operations Manager\3.0\MachineSettings",
+                                            "DefaultSDKServiceMachine").OperationID;
+
+            DBServer.Text = dbservername ?? hostname;
+
+            mgServer.Text = defaultSdkServiceMachine ?? hostname;
+        }
+
+        #endregion DefaultValue
+
+        private delegate void UpdateDelegate();
+
+        private void serialno_TextChanged(object sender, EventArgs e)
+        {
+            if (!serialno.Text.Equals("    -    -    -    -    -    -    -"))
+            {
+                InstallReport.Text = serialno.Text.Equals(Trialsn) ? "安裝測試版本" : "安裝報表";
+            }
+            else
+            {
+                InstallReport.Text = "收集相關資訊及序號";
+            }
+        }
+
+        private void txtLog_Click(object sender, EventArgs e)
+        {
+            copyTxtLog();
+        }
+
+        private void copyTxtLog()
+        {
+            if (txtLog.Text.Length > 0)
+            {
+                txtLog.SelectAll();
+                Clipboard.SetText(txtLog.Text);
+                MessageBox.Show("已經將訊息複製到剪貼簿.");
+            }
+        }
+
+        private void serialno_Click(object sender, EventArgs e)
+        {
+            serialno.Text = "";
+        }
+
+        private void slideshow_Click(object sender, EventArgs e)
+        {
+            RunSlideshow();
+        }
+
+
+    }
+}
