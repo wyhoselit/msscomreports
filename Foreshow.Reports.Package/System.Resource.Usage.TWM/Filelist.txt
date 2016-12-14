@@ -1,0 +1,43 @@
+│  Foreshow.Reports.Helper.dll
+│  Foreshow.Reports.MinMaxAvg.pdf
+│  Foreshow.Reports.MinMaxAvg.xlsx
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.xml
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2008.xml
+│  Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2012.xml
+│  Installation.System.Usage.pdf
+│  Reports.System.Usage.TWM.exe
+│  
+└─Windows 系統資源使用
+    │  Windows  效能數據檢驗維護報表.pdf
+    │  Windows  效能數據檢驗維護報表.png
+    │  Windows  效能數據檢驗維護報表DBStatus.png
+    │  Windows  效能數據檢驗維護報表Detail.png
+    │  Windows 主機及伺服器資源統計表.view.png
+    │  Windows 作業系統效能使用率統計表 DCMS.xlsx
+    │  Windows 作業系統效能使用率統計表.png
+    │  Windows 作業系統效能使用率統計表.view.png
+    │  Windows 系統資源使用.png
+    │  主機及伺服器資源使用年報表.pdf
+    │  主機及伺服器資源使用年報表.png
+    │  主機及伺服器資源使用日周月報表.view.png
+    │  主機及伺服器資源使用日周月年報表.view.png
+    │  主機及伺服器資源使用日報表.pdf
+    │  主機及伺服器資源使用日報表.png
+    │  主機及伺服器資源使用月報表.pdf
+    │  主機及伺服器資源使用月報表.png
+    │  主機及伺服器資源使用週報表.pdf
+    │  主機及伺服器資源使用週報表.png
+    │  主機及伺服器資源統計表.pdf
+    │  主機及伺服器資源統計表.png
+    │  伺服器磁碟空間使用資源統計表.pdf
+    │  伺服器磁碟空間使用資源統計表.png
+    │  伺服器磁碟空間使用資源統計表.view.png
+    │  
+    └─Trial
+            Windows 主機及伺服器資源統計表Trial.pdf
+            主機及伺服器資源使用年報表Trial.pdf
+            主機及伺服器資源使用日報表Trial.pdf
+            主機及伺服器資源使用月報表Trial.pdf
+            主機及伺服器資源使用週報表Trial.pdf
+            伺服器磁碟空間使用資源統計表Trail.pdf
+            

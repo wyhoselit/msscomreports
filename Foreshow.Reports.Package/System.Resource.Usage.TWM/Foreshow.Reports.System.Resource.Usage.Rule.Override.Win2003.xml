@@ -1,0 +1,63 @@
+<ManagementPack ContentReadable="true" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+  <Manifest>
+    <Identity>
+      <ID>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003</ID>
+      <Version>7.0.0.8</Version>
+    </Identity>
+    <Name>Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003</Name>
+    <References>
+      <Reference Alias="SC">
+        <ID>Microsoft.SystemCenter.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Windows">
+        <ID>Microsoft.Windows.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="MWS2003">
+        <ID>Microsoft.Windows.Server.2003</ID>
+        <Version>6.0.7061.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="Health">
+        <ID>System.Health.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+      <Reference Alias="System">
+        <ID>System.Library</ID>
+        <Version>6.1.7221.0</Version>
+        <PublicKeyToken>31bf3856ad364e35</PublicKeyToken>
+      </Reference>
+    </References>
+  </Manifest>
+  <Monitoring>
+    <Overrides>
+      <RulePropertyOverride ID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.BytesReceivedPerSec" Context="MWS2003!Microsoft.Windows.Server.2003.NetworkAdapter" Enforced="false" Rule="MWS2003!Microsoft.Windows.Server.2003.NetworkAdapter.BytesReceivedPerSec.Collection" Property="Enabled">
+        <Value>true</Value>
+      </RulePropertyOverride>
+      <RulePropertyOverride ID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.BytesSentPerSec" Context="MWS2003!Microsoft.Windows.Server.2003.NetworkAdapter" Enforced="false" Rule="MWS2003!Microsoft.Windows.Server.2003.NetworkAdapter.BytesSentPerSec.Collection" Property="Enabled">
+        <Value>true</Value>
+      </RulePropertyOverride>
+    </Overrides>
+  </Monitoring>
+  <LanguagePacks>
+    <LanguagePack ID="ENU" IsDefault="true">
+      <DisplayStrings>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003">
+          <Name>Windows 2003 Rule Override by Foreshow</Name>
+          <Description>Enable Collection Rule for Foreshow Reports</Description>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.BytesReceivedPerSec">
+          <Name>NetworkAdapter Bytes Received/sec Override</Name>
+        </DisplayString>
+        <DisplayString ElementID="Foreshow.Reports.System.Resource.Usage.Rule.Override.Win2003.BytesSentPerSec">
+          <Name>NetworkAdapter Bytes Sent/sec Override</Name>
+          <Description />
+        </DisplayString>
+      </DisplayStrings>
+    </LanguagePack>
+  </LanguagePacks>
+</ManagementPack>
