@@ -1084,14 +1084,14 @@ Parameters!CEndDate.Value
                     <TablixCell />
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox48">
+                        <Textbox Name="Textbox49">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value>使用率區間</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -1112,7 +1112,7 @@ Parameters!CEndDate.Value
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1321,14 +1321,14 @@ Parameters!CEndDate.Value
                     </TablixCell>
                     <TablixCell>
                       <CellContents>
-                        <Textbox Name="Textbox50">
+                        <Textbox Name="Textbox51">
                           <CanGrow>true</CanGrow>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value />
+                                  <Value>0% ~ 100%</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
                                     <Color>White</Color>
@@ -2915,7 +2915,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20161212-001</Value>
+                  <Value>版本: 20161214-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>Silver</Color>

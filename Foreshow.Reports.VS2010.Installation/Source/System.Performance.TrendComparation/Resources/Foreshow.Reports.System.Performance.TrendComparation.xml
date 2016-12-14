@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Performance.TrendComparation</ID>
-      <Version>7.0.0.34</Version>
+      <Version>7.0.0.35</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Performance.TrendComparation</Name>
     <References>
@@ -1186,7 +1186,7 @@ Parameters!CEndDate.Value
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value />
+                                            <Value>使用率區間</Value>
                                             <Style>
                                               <FontFamily>DFKai-SB</FontFamily>
                                               <FontSize>11pt</FontSize>
@@ -1207,7 +1207,7 @@ Parameters!CEndDate.Value
                                         <Style>Solid</Style>
                                       </Border>
                                       <BackgroundColor>Gray</BackgroundColor>
-                                      <VerticalAlign>Bottom</VerticalAlign>
+                                      <VerticalAlign>Middle</VerticalAlign>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -1423,7 +1423,7 @@ Parameters!CEndDate.Value
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value />
+                                            <Value>0% ~ 100%</Value>
                                             <Style>
                                               <FontFamily>DFKai-SB</FontFamily>
                                               <Color>White</Color>
@@ -2965,7 +2965,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20161212-001</Value>
+                            <Value>版本: 20161214-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
@@ -7764,14 +7764,14 @@ Parameters!CEndDate.Value
                               <TablixCell />
                               <TablixCell>
                                 <CellContents>
-                                  <Textbox Name="Textbox48">
+                                  <Textbox Name="Textbox49">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value />
+                                            <Value>使用率區間</Value>
                                             <Style>
                                               <FontFamily>DFKai-SB</FontFamily>
                                               <FontSize>11pt</FontSize>
@@ -7792,7 +7792,7 @@ Parameters!CEndDate.Value
                                         <Style>Solid</Style>
                                       </Border>
                                       <BackgroundColor>Gray</BackgroundColor>
-                                      <VerticalAlign>Bottom</VerticalAlign>
+                                      <VerticalAlign>Middle</VerticalAlign>
                                       <PaddingLeft>2pt</PaddingLeft>
                                       <PaddingRight>2pt</PaddingRight>
                                       <PaddingTop>2pt</PaddingTop>
@@ -8001,14 +8001,14 @@ Parameters!CEndDate.Value
                               </TablixCell>
                               <TablixCell>
                                 <CellContents>
-                                  <Textbox Name="Textbox50">
+                                  <Textbox Name="Textbox51">
                                     <CanGrow>true</CanGrow>
                                     <KeepTogether>true</KeepTogether>
                                     <Paragraphs>
                                       <Paragraph>
                                         <TextRuns>
                                           <TextRun>
-                                            <Value />
+                                            <Value>0% ~ 100%</Value>
                                             <Style>
                                               <FontFamily>DFKai-SB</FontFamily>
                                               <Color>White</Color>
@@ -9595,7 +9595,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20161212-001</Value>
+                            <Value>版本: 20161214-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
@@ -10011,7 +10011,6 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.DISK">
           <Name>伺服器 磁碟使用率趨勢比較表</Name>
-          <Description />
         </DisplayString>
         <DisplayString ElementID="Foreshow.Reports.System.Performance.TrendComparation.MEM">
           <Name>伺服器 記憶體效能趨勢比較表</Name>
