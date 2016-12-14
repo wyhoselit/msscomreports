@@ -951,7 +951,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value />
+                              <Value>各類別次數</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                                 <FontSize>12pt</FontSize>
@@ -996,7 +996,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <Paragraph>
                           <TextRuns>
                             <TextRun>
-                              <Value>發生次數</Value>
+                              <Value>總發生次數</Value>
                               <Style>
                                 <FontFamily>PMingLiU</FontFamily>
                                 <FontSize>12pt</FontSize>
@@ -1049,13 +1049,15 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   </Style>
                                 </TextRun>
                               </TextRuns>
-                              <Style />
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
                             </Paragraph>
                           </Paragraphs>
                           <Top>0.25cm</Top>
-                          <Left>17.25cm</Left>
+                          <Left>15.82663cm</Left>
                           <Height>0.5cm</Height>
-                          <Width>2cm</Width>
+                          <Width>3.42337cm</Width>
                           <Bookmark>=Fields!TopHost.Value</Bookmark>
                           <Style>
                             <VerticalAlign>Bottom</VerticalAlign>
@@ -1083,8 +1085,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 </Group>
                                 <SortExpressions>
                                   <SortExpression>
-                                    <Value>=Fields!EventDisplayNumber.Value</Value>
-                                    <Direction>Descending</Direction>
+                                    <Value>=code.getOrder(Fields!EventLevelId.Value)</Value>
                                   </SortExpression>
                                 </SortExpressions>
                                 <Label>=Fields!EventLevelId.Value</Label>
@@ -1328,9 +1329,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </ChartNoDataMessage>
                           <DataSetName>EventList</DataSetName>
                           <Top>0.25cm</Top>
-                          <Left>7.71472cm</Left>
+                          <Left>7.87503cm</Left>
                           <Height>0.5cm</Height>
-                          <Width>9.5cm</Width>
+                          <Width>7.77521cm</Width>
                           <ZIndex>1</ZIndex>
                           <CustomProperties>
                             <CustomProperty>
@@ -1355,6 +1356,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 <TextRun>
                                   <Value>=Fields!TopHost.Value</Value>
                                   <Style>
+                                    <FontFamily>PMingLiU</FontFamily>
                                     <FontWeight>Bold</FontWeight>
                                   </Style>
                                 </TextRun>
@@ -1364,7 +1366,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </Paragraphs>
                           <Top>0.25cm</Top>
                           <Height>0.5cm</Height>
-                          <Width>7.53833cm</Width>
+                          <Width>7.73392cm</Width>
                           <ZIndex>2</ZIndex>
                           <Bookmark>=Fields!TopHost.Value</Bookmark>
                           <Style>
@@ -1943,6 +1945,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <KeepTogether>true</KeepTogether>
                 </TablixMember>
                 <TablixMember>
+                  <Visibility>
+                    <Hidden>true</Hidden>
+                    <ToggleItem>Server</ToggleItem>
+                  </Visibility>
                   <KeepWithGroup>After</KeepWithGroup>
                   <RepeatOnNewPage>true</RepeatOnNewPage>
                 </TablixMember>
@@ -1958,6 +1964,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                       </Visibility>
                     </TablixMember>
                   </TablixMembers>
+                  <Visibility>
+                    <Hidden>true</Hidden>
+                    <ToggleItem>Server</ToggleItem>
+                  </Visibility>
                   <DataElementName>Detail_Collection</DataElementName>
                   <DataElementOutput>Output</DataElementOutput>
                   <KeepTogether>true</KeepTogether>
@@ -2020,7 +2030,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         </Style>
       </Textbox>
     </ReportItems>
-    <Height>10.7825cm</Height>
+    <Height>10.91479cm</Height>
     <Style />
   </Body>
   <ReportParameters>
@@ -2309,6 +2319,24 @@ select case s
 end select
 End Function
 
+Function getOrder (ByVal s)
+select case s
+          case 4
+               return 2
+          case 8
+              return 2
+          case 2
+	  return 4
+          case 1
+	  return 6
+          case 16
+                     return 6
+           case else
+                      return 0
+end select
+End Function
+
+
 Function getLevel (ByVal s)
 select case s
           case 4
@@ -2596,7 +2624,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20160527-001</Value>
+                  <Value>版本: 20161213-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>Silver</Color>
