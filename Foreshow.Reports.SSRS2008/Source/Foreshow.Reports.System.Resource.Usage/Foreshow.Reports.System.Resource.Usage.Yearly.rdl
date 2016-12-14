@@ -725,6 +725,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundHatchType>None</BackgroundHatchType>
                                     </Style>
                                     <ChartMarker>
+                                      <Type>Diamond</Type>
                                       <Style />
                                     </ChartMarker>
                                     <DataElementOutput>Output</DataElementOutput>
@@ -770,6 +771,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundGradientType>None</BackgroundGradientType>
                                     </Style>
                                     <ChartMarker>
+                                      <Type>Circle</Type>
                                       <Style />
                                     </ChartMarker>
                                     <DataElementOutput>Output</DataElementOutput>
@@ -1058,6 +1060,46 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
+                                    <Height>0.07938cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox5">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox5</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Color>Silver</Color>
+                                                <Style>Solid</Style>
+                                              </Border>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                        <DataElementOutput>Output</DataElementOutput>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
                                     <Height>0.63492cm</Height>
                                     <TablixCells>
                                       <TablixCell>
@@ -1069,7 +1111,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(avg(Fields!minValue.Value),1)</Value>
+                                                    <Value>=FormatNumber(max(Fields!maxvalue.Value),1)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -1210,7 +1252,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(avg(Fields!maxvalue.Value),1)</Value>
+                                                    <Value>=FormatNumber(min(Fields!minValue.Value),1)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -1302,7 +1344,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <Size>4.25cm</Size>
                                       <CellContents>
                                         <Textbox Name="path2">
-                                          <CanGrow>true</CanGrow>
                                           <KeepTogether>true</KeepTogether>
                                           <Paragraphs>
                                             <Paragraph>
@@ -1340,6 +1381,44 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                         <TablixHeader>
                                           <Size>1.25cm</Size>
                                           <CellContents>
+                                            <Textbox Name="Textbox2">
+                                              <KeepTogether>true</KeepTogether>
+                                              <Paragraphs>
+                                                <Paragraph>
+                                                  <TextRuns>
+                                                    <TextRun>
+                                                      <Value />
+                                                      <Style>
+                                                        <FontFamily>PMingLiU</FontFamily>
+                                                        <FontWeight>Bold</FontWeight>
+                                                      </Style>
+                                                    </TextRun>
+                                                  </TextRuns>
+                                                  <Style>
+                                                    <TextAlign>Right</TextAlign>
+                                                  </Style>
+                                                </Paragraph>
+                                              </Paragraphs>
+                                              <rd:DefaultName>Textbox2</rd:DefaultName>
+                                              <Style>
+                                                <Border>
+                                                  <Color>Silver</Color>
+                                                  <Style>Solid</Style>
+                                                </Border>
+                                                <VerticalAlign>Middle</VerticalAlign>
+                                                <PaddingLeft>2pt</PaddingLeft>
+                                                <PaddingRight>2pt</PaddingRight>
+                                                <PaddingTop>2pt</PaddingTop>
+                                                <PaddingBottom>2pt</PaddingBottom>
+                                              </Style>
+                                            </Textbox>
+                                          </CellContents>
+                                        </TablixHeader>
+                                      </TablixMember>
+                                      <TablixMember>
+                                        <TablixHeader>
+                                          <Size>1.25cm</Size>
+                                          <CellContents>
                                             <Textbox Name="textbox7">
                                               <CanGrow>true</CanGrow>
                                               <KeepTogether>true</KeepTogether>
@@ -1347,7 +1426,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最小</Value>
+                                                      <Value>最大</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1430,7 +1509,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最大</Value>
+                                                      <Value>最小</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1469,7 +1548,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <RepeatRowHeaders>true</RepeatRowHeaders>
                               <DataSetName>PerformanceData</DataSetName>
                               <Top>0cm</Top>
-                              <Height>2.53968cm</Height>
+                              <Height>2.61905cm</Height>
                               <Width>7cm</Width>
                               <Style />
                             </Tablix>
@@ -1480,7 +1559,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <TablixCornerCell>
                                       <CellContents>
                                         <Textbox Name="textbox56">
-                                          <CanGrow>true</CanGrow>
                                           <KeepTogether>true</KeepTogether>
                                           <Paragraphs>
                                             <Paragraph>
@@ -1579,7 +1657,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(Fields!minValue.Value,1)</Value>
+                                                    <Value>=FormatNumber(Fields!maxvalue.Value,1)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1716,7 +1794,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(Fields!maxvalue.Value,1)</Value>
+                                                    <Value>=FormatNumber(Fields!minValue.Value,1)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1757,7 +1835,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <Size>0.215cm</Size>
                                       <CellContents>
                                         <Textbox Name="textbox52">
-                                          <CanGrow>true</CanGrow>
                                           <KeepTogether>true</KeepTogether>
                                           <Paragraphs>
                                             <Paragraph>
@@ -1893,7 +1970,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最小</Value>
+                                                      <Value>最大</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1921,7 +1998,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </CellContents>
                                         </TablixHeader>
                                         <Visibility>
-                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"min")</Hidden>
+                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"max")</Hidden>
                                         </Visibility>
                                         <KeepTogether>true</KeepTogether>
                                       </TablixMember>
@@ -1980,7 +2057,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最大</Value>
+                                                      <Value>最小</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -2008,7 +2085,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </CellContents>
                                         </TablixHeader>
                                         <Visibility>
-                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"max")</Hidden>
+                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"min")</Hidden>
                                         </Visibility>
                                         <KeepTogether>true</KeepTogether>
                                       </TablixMember>
@@ -3185,7 +3262,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140704-001</Value>
+                  <Value>版本: 20161213-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

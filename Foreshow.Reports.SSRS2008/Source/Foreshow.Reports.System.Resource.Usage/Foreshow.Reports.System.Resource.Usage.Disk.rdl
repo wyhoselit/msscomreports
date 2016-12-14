@@ -933,7 +933,7 @@ from t</CommandText>
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -976,7 +976,7 @@ from t</CommandText>
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1018,7 +1018,7 @@ from t</CommandText>
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1057,7 +1057,7 @@ from t</CommandText>
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1207,6 +1207,7 @@ from t</CommandText>
                                   <Value>總可用空間(GB)</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                     <Color>White</Color>
                                   </Style>
                                 </TextRun>
@@ -1247,6 +1248,7 @@ from t</CommandText>
                                   <Value>剩餘空間(GB)</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                     <Color>White</Color>
                                   </Style>
                                 </TextRun>
@@ -1287,6 +1289,7 @@ from t</CommandText>
                                   <Value>使用率(%)</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                     <Color>White</Color>
                                   </Style>
                                 </TextRun>
@@ -1310,6 +1313,7 @@ from t</CommandText>
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -1467,7 +1471,7 @@ from t</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=format(Fields!HDDFreeMB.Value/1024,"#.000")</Value>
+                                  <Value>=format(Fields!HDDFreeMB.Value/1024,"0.000")</Value>
                                   <Style />
                                 </TextRun>
                               </TextRuns>
@@ -2190,7 +2194,7 @@ from t</CommandText>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140707-001</Value>
+                  <Value>版本: 20161213-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

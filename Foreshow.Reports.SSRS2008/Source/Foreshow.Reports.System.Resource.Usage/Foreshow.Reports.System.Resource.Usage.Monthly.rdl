@@ -717,6 +717,47 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 </TablixColumns>
                                 <TablixRows>
                                   <TablixRow>
+                                    <Height>0.07938cm</Height>
+                                    <TablixCells>
+                                      <TablixCell>
+                                        <CellContents>
+                                          <Textbox Name="Textbox4">
+                                            <KeepTogether>true</KeepTogether>
+                                            <Paragraphs>
+                                              <Paragraph>
+                                                <TextRuns>
+                                                  <TextRun>
+                                                    <Value />
+                                                    <Style>
+                                                      <FontSize>9pt</FontSize>
+                                                      <FontWeight>Bold</FontWeight>
+                                                    </Style>
+                                                  </TextRun>
+                                                </TextRuns>
+                                                <Style>
+                                                  <TextAlign>Right</TextAlign>
+                                                </Style>
+                                              </Paragraph>
+                                            </Paragraphs>
+                                            <rd:DefaultName>Textbox4</rd:DefaultName>
+                                            <Style>
+                                              <Border>
+                                                <Color>Silver</Color>
+                                                <Style>Solid</Style>
+                                              </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
+                                              <PaddingLeft>2pt</PaddingLeft>
+                                              <PaddingRight>2pt</PaddingRight>
+                                              <PaddingTop>2pt</PaddingTop>
+                                              <PaddingBottom>2pt</PaddingBottom>
+                                            </Style>
+                                          </Textbox>
+                                        </CellContents>
+                                        <DataElementOutput>Output</DataElementOutput>
+                                      </TablixCell>
+                                    </TablixCells>
+                                  </TablixRow>
+                                  <TablixRow>
                                     <Height>0.63492cm</Height>
                                     <TablixCells>
                                       <TablixCell>
@@ -728,7 +769,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(min(Fields!minValue.Value),0)</Value>
+                                                    <Value>=FormatNumber(max(Fields!maxvalue.Value),0)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -747,6 +788,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Color>Silver</Color>
                                                 <Style>Solid</Style>
                                               </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -843,6 +885,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Style>Solid</Style>
                                               </Border>
                                               <BackgroundColor>WhiteSmoke</BackgroundColor>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -866,7 +909,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(max(Fields!maxvalue.Value),0)</Value>
+                                                    <Value>=FormatNumber(min(Fields!minValue.Value),0)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                       <FontWeight>Bold</FontWeight>
@@ -884,6 +927,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Color>Silver</Color>
                                                 <Style>Solid</Style>
                                               </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -954,55 +998,18 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                         <GroupExpression>=Fields!ObjectName.Value</GroupExpression>
                                       </GroupExpressions>
                                     </Group>
-                                    <TablixHeader>
-                                      <Size>2.77699cm</Size>
-                                      <CellContents>
-                                        <Textbox Name="cpuTotalAvg2">
-                                          <CanGrow>true</CanGrow>
-                                          <KeepTogether>true</KeepTogether>
-                                          <Paragraphs>
-                                            <Paragraph>
-                                              <TextRuns>
-                                                <TextRun>
-                                                  <Value>總計</Value>
-                                                  <Style>
-                                                    <FontFamily>PMingLiU</FontFamily>
-                                                    <FontWeight>Bold</FontWeight>
-                                                  </Style>
-                                                </TextRun>
-                                              </TextRuns>
-                                              <Style>
-                                                <TextAlign>Left</TextAlign>
-                                              </Style>
-                                            </Paragraph>
-                                          </Paragraphs>
-                                          <ZIndex>6</ZIndex>
-                                          <Style>
-                                            <Border>
-                                              <Color>Silver</Color>
-                                              <Style>Solid</Style>
-                                            </Border>
-                                            <PaddingLeft>2pt</PaddingLeft>
-                                            <PaddingRight>2pt</PaddingRight>
-                                            <PaddingTop>2pt</PaddingTop>
-                                            <PaddingBottom>2pt</PaddingBottom>
-                                          </Style>
-                                        </Textbox>
-                                      </CellContents>
-                                    </TablixHeader>
                                     <TablixMembers>
                                       <TablixMember>
                                         <TablixHeader>
-                                          <Size>1.3115cm</Size>
+                                          <Size>2.77699cm</Size>
                                           <CellContents>
-                                            <Textbox Name="textbox41">
-                                              <CanGrow>true</CanGrow>
+                                            <Textbox Name="Textbox2">
                                               <KeepTogether>true</KeepTogether>
                                               <Paragraphs>
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最小</Value>
+                                                      <Value>總計</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1010,18 +1017,16 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                     </TextRun>
                                                   </TextRuns>
                                                   <Style>
-                                                    <TextAlign>Right</TextAlign>
+                                                    <TextAlign>Left</TextAlign>
                                                   </Style>
                                                 </Paragraph>
                                               </Paragraphs>
-                                              <rd:DefaultName>textbox31</rd:DefaultName>
-                                              <ZIndex>5</ZIndex>
+                                              <rd:DefaultName>Textbox2</rd:DefaultName>
                                               <Style>
                                                 <Border>
                                                   <Color>Silver</Color>
                                                   <Style>Solid</Style>
                                                 </Border>
-                                                <VerticalAlign>Middle</VerticalAlign>
                                                 <PaddingLeft>2pt</PaddingLeft>
                                                 <PaddingRight>2pt</PaddingRight>
                                                 <PaddingTop>2pt</PaddingTop>
@@ -1030,90 +1035,170 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                             </Textbox>
                                           </CellContents>
                                         </TablixHeader>
-                                        <KeepTogether>true</KeepTogether>
-                                      </TablixMember>
-                                      <TablixMember>
-                                        <TablixHeader>
-                                          <Size>1.3115cm</Size>
-                                          <CellContents>
-                                            <Textbox Name="textbox42">
-                                              <CanGrow>true</CanGrow>
-                                              <KeepTogether>true</KeepTogether>
-                                              <Paragraphs>
-                                                <Paragraph>
-                                                  <TextRuns>
-                                                    <TextRun>
-                                                      <Value>平均</Value>
+                                        <TablixMembers>
+                                          <TablixMember>
+                                            <TablixHeader>
+                                              <Size>1.3115cm</Size>
+                                              <CellContents>
+                                                <Textbox Name="Textbox3">
+                                                  <KeepTogether>true</KeepTogether>
+                                                  <Paragraphs>
+                                                    <Paragraph>
+                                                      <TextRuns>
+                                                        <TextRun>
+                                                          <Value />
+                                                          <Style>
+                                                            <FontFamily>PMingLiU</FontFamily>
+                                                            <FontWeight>Bold</FontWeight>
+                                                          </Style>
+                                                        </TextRun>
+                                                      </TextRuns>
                                                       <Style>
-                                                        <FontFamily>PMingLiU</FontFamily>
-                                                        <FontWeight>Bold</FontWeight>
+                                                        <TextAlign>Right</TextAlign>
                                                       </Style>
-                                                    </TextRun>
-                                                  </TextRuns>
+                                                    </Paragraph>
+                                                  </Paragraphs>
+                                                  <rd:DefaultName>Textbox3</rd:DefaultName>
                                                   <Style>
-                                                    <TextAlign>Right</TextAlign>
+                                                    <Border>
+                                                      <Color>Silver</Color>
+                                                      <Style>Solid</Style>
+                                                    </Border>
+                                                    <VerticalAlign>Middle</VerticalAlign>
+                                                    <PaddingLeft>2pt</PaddingLeft>
+                                                    <PaddingRight>2pt</PaddingRight>
+                                                    <PaddingTop>2pt</PaddingTop>
+                                                    <PaddingBottom>2pt</PaddingBottom>
                                                   </Style>
-                                                </Paragraph>
-                                              </Paragraphs>
-                                              <rd:DefaultName>textbox39</rd:DefaultName>
-                                              <ZIndex>3</ZIndex>
-                                              <Style>
-                                                <Border>
-                                                  <Color>Silver</Color>
-                                                  <Style>Solid</Style>
-                                                </Border>
-                                                <BackgroundColor>WhiteSmoke</BackgroundColor>
-                                                <VerticalAlign>Middle</VerticalAlign>
-                                                <PaddingLeft>2pt</PaddingLeft>
-                                                <PaddingRight>2pt</PaddingRight>
-                                                <PaddingTop>2pt</PaddingTop>
-                                                <PaddingBottom>2pt</PaddingBottom>
-                                              </Style>
-                                            </Textbox>
-                                          </CellContents>
-                                        </TablixHeader>
-                                        <KeepTogether>true</KeepTogether>
-                                      </TablixMember>
-                                      <TablixMember>
-                                        <TablixHeader>
-                                          <Size>1.3115cm</Size>
-                                          <CellContents>
-                                            <Textbox Name="textbox43">
-                                              <CanGrow>true</CanGrow>
-                                              <KeepTogether>true</KeepTogether>
-                                              <Paragraphs>
-                                                <Paragraph>
-                                                  <TextRuns>
-                                                    <TextRun>
-                                                      <Value>最大</Value>
+                                                </Textbox>
+                                              </CellContents>
+                                            </TablixHeader>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <TablixHeader>
+                                              <Size>1.3115cm</Size>
+                                              <CellContents>
+                                                <Textbox Name="textbox41">
+                                                  <CanGrow>true</CanGrow>
+                                                  <KeepTogether>true</KeepTogether>
+                                                  <Paragraphs>
+                                                    <Paragraph>
+                                                      <TextRuns>
+                                                        <TextRun>
+                                                          <Value>最大</Value>
+                                                          <Style>
+                                                            <FontFamily>PMingLiU</FontFamily>
+                                                            <FontWeight>Bold</FontWeight>
+                                                          </Style>
+                                                        </TextRun>
+                                                      </TextRuns>
                                                       <Style>
-                                                        <FontFamily>PMingLiU</FontFamily>
-                                                        <FontWeight>Bold</FontWeight>
+                                                        <TextAlign>Right</TextAlign>
                                                       </Style>
-                                                    </TextRun>
-                                                  </TextRuns>
+                                                    </Paragraph>
+                                                  </Paragraphs>
+                                                  <rd:DefaultName>textbox31</rd:DefaultName>
+                                                  <ZIndex>5</ZIndex>
                                                   <Style>
-                                                    <TextAlign>Right</TextAlign>
+                                                    <Border>
+                                                      <Color>Silver</Color>
+                                                      <Style>Solid</Style>
+                                                    </Border>
+                                                    <VerticalAlign>Middle</VerticalAlign>
+                                                    <PaddingLeft>2pt</PaddingLeft>
+                                                    <PaddingRight>2pt</PaddingRight>
+                                                    <PaddingTop>2pt</PaddingTop>
+                                                    <PaddingBottom>2pt</PaddingBottom>
                                                   </Style>
-                                                </Paragraph>
-                                              </Paragraphs>
-                                              <rd:DefaultName>textbox42</rd:DefaultName>
-                                              <ZIndex>1</ZIndex>
-                                              <Style>
-                                                <Border>
-                                                  <Color>Silver</Color>
-                                                  <Style>Solid</Style>
-                                                </Border>
-                                                <VerticalAlign>Middle</VerticalAlign>
-                                                <PaddingLeft>2pt</PaddingLeft>
-                                                <PaddingRight>2pt</PaddingRight>
-                                                <PaddingTop>2pt</PaddingTop>
-                                                <PaddingBottom>2pt</PaddingBottom>
-                                              </Style>
-                                            </Textbox>
-                                          </CellContents>
-                                        </TablixHeader>
-                                        <KeepTogether>true</KeepTogether>
+                                                </Textbox>
+                                              </CellContents>
+                                            </TablixHeader>
+                                            <KeepTogether>true</KeepTogether>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <TablixHeader>
+                                              <Size>1.3115cm</Size>
+                                              <CellContents>
+                                                <Textbox Name="textbox42">
+                                                  <CanGrow>true</CanGrow>
+                                                  <KeepTogether>true</KeepTogether>
+                                                  <Paragraphs>
+                                                    <Paragraph>
+                                                      <TextRuns>
+                                                        <TextRun>
+                                                          <Value>平均</Value>
+                                                          <Style>
+                                                            <FontFamily>PMingLiU</FontFamily>
+                                                            <FontWeight>Bold</FontWeight>
+                                                          </Style>
+                                                        </TextRun>
+                                                      </TextRuns>
+                                                      <Style>
+                                                        <TextAlign>Right</TextAlign>
+                                                      </Style>
+                                                    </Paragraph>
+                                                  </Paragraphs>
+                                                  <rd:DefaultName>textbox39</rd:DefaultName>
+                                                  <ZIndex>3</ZIndex>
+                                                  <Style>
+                                                    <Border>
+                                                      <Color>Silver</Color>
+                                                      <Style>Solid</Style>
+                                                    </Border>
+                                                    <BackgroundColor>WhiteSmoke</BackgroundColor>
+                                                    <VerticalAlign>Middle</VerticalAlign>
+                                                    <PaddingLeft>2pt</PaddingLeft>
+                                                    <PaddingRight>2pt</PaddingRight>
+                                                    <PaddingTop>2pt</PaddingTop>
+                                                    <PaddingBottom>2pt</PaddingBottom>
+                                                  </Style>
+                                                </Textbox>
+                                              </CellContents>
+                                            </TablixHeader>
+                                            <KeepTogether>true</KeepTogether>
+                                          </TablixMember>
+                                          <TablixMember>
+                                            <TablixHeader>
+                                              <Size>1.3115cm</Size>
+                                              <CellContents>
+                                                <Textbox Name="textbox43">
+                                                  <CanGrow>true</CanGrow>
+                                                  <KeepTogether>true</KeepTogether>
+                                                  <Paragraphs>
+                                                    <Paragraph>
+                                                      <TextRuns>
+                                                        <TextRun>
+                                                          <Value>最小</Value>
+                                                          <Style>
+                                                            <FontFamily>PMingLiU</FontFamily>
+                                                            <FontWeight>Bold</FontWeight>
+                                                          </Style>
+                                                        </TextRun>
+                                                      </TextRuns>
+                                                      <Style>
+                                                        <TextAlign>Right</TextAlign>
+                                                      </Style>
+                                                    </Paragraph>
+                                                  </Paragraphs>
+                                                  <rd:DefaultName>textbox42</rd:DefaultName>
+                                                  <ZIndex>1</ZIndex>
+                                                  <Style>
+                                                    <Border>
+                                                      <Color>Silver</Color>
+                                                      <Style>Solid</Style>
+                                                    </Border>
+                                                    <VerticalAlign>Middle</VerticalAlign>
+                                                    <PaddingLeft>2pt</PaddingLeft>
+                                                    <PaddingRight>2pt</PaddingRight>
+                                                    <PaddingTop>2pt</PaddingTop>
+                                                    <PaddingBottom>2pt</PaddingBottom>
+                                                  </Style>
+                                                </Textbox>
+                                              </CellContents>
+                                            </TablixHeader>
+                                            <KeepTogether>true</KeepTogether>
+                                          </TablixMember>
+                                        </TablixMembers>
                                       </TablixMember>
                                     </TablixMembers>
                                     <DataElementOutput>Output</DataElementOutput>
@@ -1123,7 +1208,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <RepeatColumnHeaders>true</RepeatColumnHeaders>
                               <RepeatRowHeaders>true</RepeatRowHeaders>
                               <DataSetName>PerformanceData</DataSetName>
-                              <Height>2.53968cm</Height>
+                              <Height>2.61905cm</Height>
                               <Width>4.89141cm</Width>
                               <Style />
                             </Tablix>
@@ -1134,7 +1219,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <TablixCornerCell>
                                       <CellContents>
                                         <Textbox Name="CPUCollect2">
-                                          <CanGrow>true</CanGrow>
                                           <KeepTogether>true</KeepTogether>
                                           <Paragraphs>
                                             <Paragraph>
@@ -1233,7 +1317,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(Fields!minValue.Value,0)</Value>
+                                                    <Value>=FormatNumber(Fields!maxvalue.Value,0)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1250,6 +1334,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Color>Silver</Color>
                                                 <Style>Solid</Style>
                                               </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -1291,6 +1376,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Style>Solid</Style>
                                               </Border>
                                               <BackgroundColor>WhiteSmoke</BackgroundColor>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -1314,7 +1400,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                               <Paragraph>
                                                 <TextRuns>
                                                   <TextRun>
-                                                    <Value>=FormatNumber(Fields!maxvalue.Value,0)</Value>
+                                                    <Value>=FormatNumber(Fields!minValue.Value,0)</Value>
                                                     <Style>
                                                       <FontSize>9pt</FontSize>
                                                     </Style>
@@ -1330,6 +1416,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Color>Silver</Color>
                                                 <Style>Solid</Style>
                                               </Border>
+                                              <VerticalAlign>Middle</VerticalAlign>
                                               <PaddingLeft>2pt</PaddingLeft>
                                               <PaddingRight>2pt</PaddingRight>
                                               <PaddingTop>2pt</PaddingTop>
@@ -1355,7 +1442,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <Size>0.18854cm</Size>
                                       <CellContents>
                                         <Textbox Name="textbox14">
-                                          <CanGrow>true</CanGrow>
                                           <KeepTogether>true</KeepTogether>
                                           <Paragraphs>
                                             <Paragraph>
@@ -1490,7 +1576,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最小</Value>
+                                                      <Value>最大</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1518,7 +1604,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </CellContents>
                                         </TablixHeader>
                                         <Visibility>
-                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"min")</Hidden>
+                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"max")</Hidden>
                                         </Visibility>
                                         <KeepTogether>true</KeepTogether>
                                       </TablixMember>
@@ -1577,7 +1663,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                                 <Paragraph>
                                                   <TextRuns>
                                                     <TextRun>
-                                                      <Value>最大</Value>
+                                                      <Value>最小</Value>
                                                       <Style>
                                                         <FontFamily>PMingLiU</FontFamily>
                                                         <FontWeight>Bold</FontWeight>
@@ -1605,7 +1691,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </CellContents>
                                         </TablixHeader>
                                         <Visibility>
-                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"max")</Hidden>
+                                          <Hidden>=code.CheckShowType(Parameters!showType.Value,"min")</Hidden>
                                         </Visibility>
                                         <KeepTogether>true</KeepTogether>
                                       </TablixMember>
@@ -1682,6 +1768,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundHatchType>None</BackgroundHatchType>
                                     </Style>
                                     <ChartMarker>
+                                      <Type>Diamond</Type>
                                       <Style />
                                     </ChartMarker>
                                     <DataElementOutput>Output</DataElementOutput>
@@ -1727,6 +1814,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                       <BackgroundGradientType>None</BackgroundGradientType>
                                     </Style>
                                     <ChartMarker>
+                                      <Type>Circle</Type>
                                       <Style />
                                     </ChartMarker>
                                     <DataElementOutput>Output</DataElementOutput>
@@ -2769,7 +2857,8 @@ End Function
                   </Action>
                 </Actions>
               </ActionInfo>
-              <Left>6cm</Left>
+              <Top>0.01042in</Top>
+              <Left>6.13229cm</Left>
               <Height>0.88492cm</Height>
               <Width>2cm</Width>
               <Style>
@@ -3104,7 +3193,6 @@ End Function
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>textbox20</rd:DefaultName>
-          <Top>0in</Top>
           <Left>17.3115cm</Left>
           <Height>0.63492cm</Height>
           <Width>10.5cm</Width>
@@ -3122,7 +3210,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140704-001</Value>
+                  <Value>版本: 20161213-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

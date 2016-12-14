@@ -305,6 +305,7 @@ from t
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -347,6 +348,7 @@ from t
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -388,6 +390,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -430,6 +433,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportStartDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -471,6 +475,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -516,6 +521,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -555,6 +561,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -596,6 +603,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -629,6 +637,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -671,6 +680,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -704,6 +714,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -745,6 +756,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -780,6 +792,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -821,6 +834,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -853,6 +867,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "WhiteSmoke", "White")</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -915,19 +930,19 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   <Width>0.99882cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>5.61396cm</Width>
+                  <Width>5.42533cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>6.83439cm</Width>
+                  <Width>6.22585cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.01761cm</Width>
+                  <Width>2.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.01761cm</Width>
+                  <Width>2.2cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>2.01761cm</Width>
+                  <Width>2.2cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
@@ -946,7 +961,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>項</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -965,7 +979,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -989,7 +1003,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>電腦組群</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -1008,7 +1021,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1023,7 +1036,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           <CanGrow>true</CanGrow>
                           <UserSort>
                             <SortExpression>=Fields!Server.Value</SortExpression>
-                            <SortTarget>Serverlist</SortTarget>
                           </UserSort>
                           <KeepTogether>true</KeepTogether>
                           <Paragraphs>
@@ -1033,7 +1045,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>主機</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -1052,7 +1063,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1076,7 +1087,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>CPU</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -1094,7 +1104,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1118,7 +1128,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>記憶體</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -1136,7 +1145,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1160,7 +1169,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Value>磁碟</Value>
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
-                                    <FontSize>11pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>White</Color>
                                   </Style>
@@ -1178,7 +1186,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1850,7 +1858,7 @@ Parameters!SortBy.Value ="CPU", Fields!CPUUsage.Value
             <DataSetName>Serverlist</DataSetName>
             <Top>1.02953cm</Top>
             <Height>2.90476cm</Height>
-            <Width>19.5cm</Width>
+            <Width>19.25cm</Width>
             <Visibility>
               <Hidden>=iif(CountRows("Serverlist")&gt;0,false,true)</Hidden>
             </Visibility>
@@ -2536,7 +2544,6 @@ End Function
               </Style>
             </Paragraph>
           </Paragraphs>
-          <Top>0in</Top>
           <Left>8.75cm</Left>
           <Height>0.63492cm</Height>
           <Width>10.50002cm</Width>
@@ -2554,7 +2561,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140704-001</Value>
+                  <Value>版本: 20161213-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>
