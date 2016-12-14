@@ -206,7 +206,7 @@ from t
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
-    <DataSet Name="ComvertDate">
+    <DataSet Name="ConvertDate">
       <Fields>
         <Field Name="StartDate">
           <DataField>StartDate</DataField>
@@ -993,7 +993,7 @@ Parameters!CEndDate.Value
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1032,7 +1032,7 @@ Parameters!CEndDate.Value
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1071,7 +1071,7 @@ Parameters!CEndDate.Value
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1151,7 +1151,7 @@ Parameters!CEndDate.Value
                               <Style>Solid</Style>
                             </Border>
                             <BackgroundColor>Gray</BackgroundColor>
-                            <VerticalAlign>Bottom</VerticalAlign>
+                            <VerticalAlign>Middle</VerticalAlign>
                             <PaddingLeft>2pt</PaddingLeft>
                             <PaddingRight>2pt</PaddingRight>
                             <PaddingTop>2pt</PaddingTop>
@@ -1627,6 +1627,12 @@ Parameters!CEndDate.Value
                                         <Style />
                                       </ChartDataLabel>
                                     </ChartEmptyPoints>
+                                    <CustomProperties>
+                                      <CustomProperty>
+                                        <Name>PointWidth</Name>
+                                        <Value>2</Value>
+                                      </CustomProperty>
+                                    </CustomProperties>
                                     <ValueAxisName>Primary</ValueAxisName>
                                     <CategoryAxisName>Primary</CategoryAxisName>
                                     <ChartSmartLabel>
@@ -1663,6 +1669,12 @@ Parameters!CEndDate.Value
                                         <Style />
                                       </ChartDataLabel>
                                     </ChartEmptyPoints>
+                                    <CustomProperties>
+                                      <CustomProperty>
+                                        <Name>PointWidth</Name>
+                                        <Value>2</Value>
+                                      </CustomProperty>
+                                    </CustomProperties>
                                     <ValueAxisName>Primary</ValueAxisName>
                                     <CategoryAxisName>Primary</CategoryAxisName>
                                     <ChartSmartLabel>
@@ -1835,9 +1847,9 @@ Parameters!CEndDate.Value
                                 </Style>
                               </ChartNoDataMessage>
                               <DataSetName>Serverlist</DataSetName>
-                              <Top>0.15875cm</Top>
+                              <Top>0cm</Top>
                               <Left>0.02646cm</Left>
-                              <Height>0.44917cm</Height>
+                              <Height>0.79312cm</Height>
                               <Width>4.4437cm</Width>
                               <Style>
                                 <Border>
@@ -2547,7 +2559,7 @@ Parameters!CEndDate.Value
       <DataType>DateTime</DataType>
       <DefaultValue>
         <DataSetReference>
-          <DataSetName>ComvertDate</DataSetName>
+          <DataSetName>ConvertDate</DataSetName>
           <ValueField>StartDate</ValueField>
         </DataSetReference>
       </DefaultValue>
@@ -2557,7 +2569,7 @@ Parameters!CEndDate.Value
       <DataType>DateTime</DataType>
       <DefaultValue>
         <DataSetReference>
-          <DataSetName>ComvertDate</DataSetName>
+          <DataSetName>ConvertDate</DataSetName>
           <ValueField>EndDate</ValueField>
         </DataSetReference>
       </DefaultValue>
@@ -2567,7 +2579,7 @@ Parameters!CEndDate.Value
       <DataType>DateTime</DataType>
       <DefaultValue>
         <DataSetReference>
-          <DataSetName>ComvertDate</DataSetName>
+          <DataSetName>ConvertDate</DataSetName>
           <ValueField>PreStartDate</ValueField>
         </DataSetReference>
       </DefaultValue>
@@ -2577,7 +2589,7 @@ Parameters!CEndDate.Value
       <DataType>DateTime</DataType>
       <DefaultValue>
         <DataSetReference>
-          <DataSetName>ComvertDate</DataSetName>
+          <DataSetName>ConvertDate</DataSetName>
           <ValueField>PreEndDate</ValueField>
         </DataSetReference>
       </DefaultValue>
@@ -2903,7 +2915,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20140707-001</Value>
+                  <Value>版本: 20161212-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>Silver</Color>
