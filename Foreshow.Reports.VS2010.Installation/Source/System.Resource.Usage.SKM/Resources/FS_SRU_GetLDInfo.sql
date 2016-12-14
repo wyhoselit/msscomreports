@@ -5,6 +5,11 @@ SET QUOTED_IDENTIFIER ON
 GO
 -- =============================================
 -- Author:		<Foreshow,Slowhand>
+/*
+
+dbo.[FS_SRU_GetLDInfo]
+
+*/
 -- Date:		2012/03/01
 -- =============================================
 
