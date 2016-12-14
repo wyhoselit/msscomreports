@@ -1,3 +1,4 @@
+¢x  Foreshow.Reports.Helper.dll
 ¢x  Reports.System.Event.exe
 ¢x  
 ¢|¢wWindows ¨Æ¥ó
