@@ -1,8 +1,9 @@
+│  Foreshow.Reports.Helper.dll
 │  Reports.Perf.TrendComparation.exe
 │  
 └─Windows效能趨勢比較表
     │  Windows效能趨勢比較表.png
-    │  伺服器 CPU 效能趨勢比較表.pdf
+    │  伺服器 CPU效能趨勢比較表.pdf
     │  伺服器 CPU效能趨勢比較表.png
     │  伺服器 磁碟使用率趨勢比較表.pdf
     │  伺服器 磁碟使用率趨勢比較表.png
