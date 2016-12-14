@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.System.Event</ID>
-      <Version>7.1.0.105</Version>
+      <Version>7.1.0.111</Version>
     </Identity>
     <Name>Foreshow.Reports.System.Event</Name>
     <References>
@@ -216,7 +216,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                       <rd:UserDefined>true</rd:UserDefined>
                     </QueryParameter>
                     <QueryParameter Name="@EventLevels">
-                      <Value>ALL</Value>
+                      <Value>=Join(Parameters!EventIdLevels.Value,",")</Value>
                     </QueryParameter>
                     <QueryParameter Name="@EventChannels">
                       <Value>=Join(Parameters!EventChannels.Value,",")</Value>
@@ -791,7 +791,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                         <TablixCells>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="Textbox2">
+                              <Textbox Name="Textbox5">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -810,7 +810,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </Style>
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>Textbox2</rd:DefaultName>
+                                <rd:DefaultName>Textbox5</rd:DefaultName>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -828,7 +828,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                           </TablixCell>
                           <TablixCell>
                             <CellContents>
-                              <Textbox Name="Textbox6">
+                              <Textbox Name="Textbox13">
                                 <CanGrow>true</CanGrow>
                                 <KeepTogether>true</KeepTogether>
                                 <Paragraphs>
@@ -844,7 +844,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     <Style />
                                   </Paragraph>
                                 </Paragraphs>
-                                <rd:DefaultName>Textbox5</rd:DefaultName>
+                                <rd:DefaultName>Textbox13</rd:DefaultName>
                                 <Style>
                                   <Border>
                                     <Color>Silver</Color>
@@ -980,7 +980,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value />
+                                        <Value>各類別次數</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontSize>12pt</FontSize>
@@ -1024,7 +1024,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>發生次數</Value>
+                                        <Value>總發生次數</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontSize>12pt</FontSize>
@@ -1077,13 +1077,15 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                             </Style>
                                           </TextRun>
                                         </TextRuns>
-                                        <Style />
+                                        <Style>
+                                          <TextAlign>Right</TextAlign>
+                                        </Style>
                                       </Paragraph>
                                     </Paragraphs>
                                     <Top>0.25cm</Top>
-                                    <Left>17.25cm</Left>
+                                    <Left>15.95736cm</Left>
                                     <Height>0.5cm</Height>
-                                    <Width>2cm</Width>
+                                    <Width>3.29264cm</Width>
                                     <Bookmark>=Fields!TopHost.Value</Bookmark>
                                     <Style>
                                       <VerticalAlign>Bottom</VerticalAlign>
@@ -1111,8 +1113,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </Group>
                                           <SortExpressions>
                                             <SortExpression>
-                                              <Value>=Fields!EventDisplayNumber.Value</Value>
-                                              <Direction>Descending</Direction>
+                                              <Value>=code.getOrder(Fields!EventLevelId.Value)</Value>
                                             </SortExpression>
                                           </SortExpressions>
                                           <Label>=Fields!EventLevelId.Value</Label>
@@ -1356,9 +1357,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </ChartNoDataMessage>
                                     <DataSetName>EventList</DataSetName>
                                     <Top>0.25cm</Top>
-                                    <Left>7.71472cm</Left>
+                                    <Left>6.08785cm</Left>
                                     <Height>0.5cm</Height>
-                                    <Width>9.5cm</Width>
+                                    <Width>9.7284cm</Width>
                                     <ZIndex>1</ZIndex>
                                     <CustomProperties>
                                       <CustomProperty>
@@ -1392,7 +1393,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </Paragraphs>
                                     <Top>0.25cm</Top>
                                     <Height>0.5cm</Height>
-                                    <Width>7.53833cm</Width>
+                                    <Width>5.91146cm</Width>
                                     <ZIndex>2</ZIndex>
                                     <Bookmark>=Fields!TopHost.Value</Bookmark>
                                     <Style>
@@ -1771,7 +1772,6 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <PaddingBottom>2pt</PaddingBottom>
                                 </Style>
                               </Textbox>
-                              <rd:Selected>true</rd:Selected>
                             </CellContents>
                           </TablixCell>
                           <TablixCell>
@@ -1893,6 +1893,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             <KeepTogether>true</KeepTogether>
                           </TablixMember>
                           <TablixMember>
+                            <Visibility>
+                              <Hidden>true</Hidden>
+                              <ToggleItem>Server</ToggleItem>
+                            </Visibility>
                             <KeepWithGroup>After</KeepWithGroup>
                             <RepeatOnNewPage>true</RepeatOnNewPage>
                           </TablixMember>
@@ -1908,6 +1912,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 </Visibility>
                               </TablixMember>
                             </TablixMembers>
+                            <Visibility>
+                              <Hidden>true</Hidden>
+                              <ToggleItem>Server</ToggleItem>
+                            </Visibility>
                             <DataElementName>Detail_Collection</DataElementName>
                             <DataElementOutput>Output</DataElementOutput>
                             <KeepTogether>true</KeepTogether>
@@ -1968,7 +1976,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   </Style>
                 </Textbox>
               </ReportItems>
-              <Height>9.74873cm</Height>
+              <Height>9.6429cm</Height>
               <Style />
             </Body>
             <ReportParameters>
@@ -2159,6 +2167,49 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                 <Prompt>事件 ID</Prompt>
                 <MultiValue>true</MultiValue>
               </ReportParameter>
+              <ReportParameter Name="EventIdLevels">
+                <DataType>String</DataType>
+                <DefaultValue>
+                  <Values>
+                    <Value>ALL</Value>
+                  </Values>
+                </DefaultValue>
+                <Prompt>事件等級</Prompt>
+                <Hidden>true</Hidden>
+                <ValidValues>
+                  <ParameterValues>
+                    <ParameterValue>
+                      <Value>ALL</Value>
+                      <Label>ALL</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>1</Value>
+                      <Label>Error</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>16</Value>
+                      <Label>Failure Audit</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>2</Value>
+                      <Label>Warning</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>8</Value>
+                      <Label>Success Audit</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>4</Value>
+                      <Label>Information</Label>
+                    </ParameterValue>
+                    <ParameterValue>
+                      <Value>0</Value>
+                      <Label>Undefined</Label>
+                    </ParameterValue>
+                  </ParameterValues>
+                </ValidValues>
+                <MultiValue>true</MultiValue>
+              </ReportParameter>
               <ReportParameter Name="EventChannels">
                 <DataType>String</DataType>
                 <DefaultValue>
@@ -2210,6 +2261,24 @@ select case s
 	   return "#969696"
            case else
                       return "Black"
+end select
+End Function
+
+
+Function getOrder (ByVal s)
+select case s
+          case 4
+               return 2
+          case 8
+              return 2
+          case 2
+	  return 4
+          case 1
+	  return 6
+          case 16
+                     return 6
+           case else
+                      return 0
 end select
 End Function
 
@@ -2465,7 +2534,6 @@ End Function
                       </Paragraph>
                     </Paragraphs>
                     <rd:DefaultName>textbox20</rd:DefaultName>
-                    <Top>0in</Top>
                     <Left>8.79101cm</Left>
                     <Height>0.63492cm</Height>
                     <Width>10.5cm</Width>
@@ -2483,7 +2551,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20160527-001</Value>
+                            <Value>版本: 20161213-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
@@ -3900,7 +3968,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value />
+                                        <Value>各類別次數</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontSize>12pt</FontSize>
@@ -3945,7 +4013,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                   <Paragraph>
                                     <TextRuns>
                                       <TextRun>
-                                        <Value>發生次數</Value>
+                                        <Value>總發生次數</Value>
                                         <Style>
                                           <FontFamily>PMingLiU</FontFamily>
                                           <FontSize>12pt</FontSize>
@@ -3998,13 +4066,15 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                             </Style>
                                           </TextRun>
                                         </TextRuns>
-                                        <Style />
+                                        <Style>
+                                          <TextAlign>Right</TextAlign>
+                                        </Style>
                                       </Paragraph>
                                     </Paragraphs>
                                     <Top>0.25cm</Top>
-                                    <Left>17.25cm</Left>
+                                    <Left>15.82663cm</Left>
                                     <Height>0.5cm</Height>
-                                    <Width>2cm</Width>
+                                    <Width>3.42337cm</Width>
                                     <Bookmark>=Fields!TopHost.Value</Bookmark>
                                     <Style>
                                       <VerticalAlign>Bottom</VerticalAlign>
@@ -4032,8 +4102,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           </Group>
                                           <SortExpressions>
                                             <SortExpression>
-                                              <Value>=Fields!EventDisplayNumber.Value</Value>
-                                              <Direction>Descending</Direction>
+                                              <Value>=code.getOrder(Fields!EventLevelId.Value)</Value>
                                             </SortExpression>
                                           </SortExpressions>
                                           <Label>=Fields!EventLevelId.Value</Label>
@@ -4277,9 +4346,9 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </ChartNoDataMessage>
                                     <DataSetName>EventList</DataSetName>
                                     <Top>0.25cm</Top>
-                                    <Left>7.71472cm</Left>
+                                    <Left>7.87503cm</Left>
                                     <Height>0.5cm</Height>
-                                    <Width>9.5cm</Width>
+                                    <Width>7.77521cm</Width>
                                     <ZIndex>1</ZIndex>
                                     <CustomProperties>
                                       <CustomProperty>
@@ -4304,6 +4373,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                           <TextRun>
                                             <Value>=Fields!TopHost.Value</Value>
                                             <Style>
+                                              <FontFamily>PMingLiU</FontFamily>
                                               <FontWeight>Bold</FontWeight>
                                             </Style>
                                           </TextRun>
@@ -4313,7 +4383,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                     </Paragraphs>
                                     <Top>0.25cm</Top>
                                     <Height>0.5cm</Height>
-                                    <Width>7.53833cm</Width>
+                                    <Width>7.73392cm</Width>
                                     <ZIndex>2</ZIndex>
                                     <Bookmark>=Fields!TopHost.Value</Bookmark>
                                     <Style>
@@ -4892,6 +4962,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                             <KeepTogether>true</KeepTogether>
                           </TablixMember>
                           <TablixMember>
+                            <Visibility>
+                              <Hidden>true</Hidden>
+                              <ToggleItem>Server</ToggleItem>
+                            </Visibility>
                             <KeepWithGroup>After</KeepWithGroup>
                             <RepeatOnNewPage>true</RepeatOnNewPage>
                           </TablixMember>
@@ -4907,6 +4981,10 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                                 </Visibility>
                               </TablixMember>
                             </TablixMembers>
+                            <Visibility>
+                              <Hidden>true</Hidden>
+                              <ToggleItem>Server</ToggleItem>
+                            </Visibility>
                             <DataElementName>Detail_Collection</DataElementName>
                             <DataElementOutput>Output</DataElementOutput>
                             <KeepTogether>true</KeepTogether>
@@ -4969,7 +5047,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
                   </Style>
                 </Textbox>
               </ReportItems>
-              <Height>10.7825cm</Height>
+              <Height>10.91479cm</Height>
               <Style />
             </Body>
             <ReportParameters>
@@ -5258,6 +5336,24 @@ select case s
 end select
 End Function
 
+Function getOrder (ByVal s)
+select case s
+          case 4
+               return 2
+          case 8
+              return 2
+          case 2
+	  return 4
+          case 1
+	  return 6
+          case 16
+                     return 6
+           case else
+                      return 0
+end select
+End Function
+
+
 Function getLevel (ByVal s)
 select case s
           case 4
@@ -5545,7 +5641,7 @@ End Function
                       <Paragraph>
                         <TextRuns>
                           <TextRun>
-                            <Value>版本: 20160527-001</Value>
+                            <Value>版本: 20161213-001</Value>
                             <Style>
                               <FontSize>8pt</FontSize>
                               <Color>Silver</Color>
