@@ -4,7 +4,7 @@
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
         <ConnectionNode Name="10.2.10.20:sa">
-          <Created>2016-11-28T16:50:35.8894765+08:00</Created>
+          <Created>2017-02-10T16:03:33.609375+08:00</Created>
           <Type>SQL</Type>
           <Server>10.2.10.20</Server>
           <UserName>sa</UserName>
@@ -32,39 +32,39 @@
           <FullPath>FS_FPG_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_ParseText2Table.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_PerfDaily.Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_PerfDaily.Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_PerfDaily.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_PerfHourly.Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_PerfHourly.Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_PerfHourly.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_PerfHourly.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_FPG_PerfUsageReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_FPG_PerfUsageReport.sql</FullPath>
         </FileNode>
       </Items>

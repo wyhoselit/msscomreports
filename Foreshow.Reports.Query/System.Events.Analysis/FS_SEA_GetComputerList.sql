@@ -106,3 +106,4 @@ GO
 
 GRANT SELECT ON dbo.[FS_SEA_GetComputerList] TO OpsMgrReader
 GO
+

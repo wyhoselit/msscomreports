@@ -3,37 +3,13 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.0.15:slowhand">
-          <Created>2015-12-17T09:31:36.173875+08:00</Created>
+        <ConnectionNode Name="10.2.10.20:sa">
+          <Created>2017-02-10T16:03:00.4384765+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.0.15</Server>
-          <UserName>slowhand</UserName>
+          <Server>10.2.10.20</Server>
+          <UserName>sa</UserName>
           <Authentication>SQL</Authentication>
-          <InitialDB>master</InitialDB>
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.0.18:netiq">
-          <Created>2015-09-15T10:29:30.2049688+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.0.18</Server>
-          <UserName>netiq</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.1.15:slowhand">
-          <Created>2014-07-29T13:51:42.2710625+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.1.15</Server>
-          <UserName>slowhand</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
+          <InitialDB>OperationsManagerDW</InitialDB>
           <LoginTimeout>15</LoginTimeout>
           <ExecutionTimeout>0</ExecutionTimeout>
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
@@ -44,15 +20,15 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="FS_SRP_PerfDaily.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>FS_SRP_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_PerfHourly.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.18:False:netiq</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.18</AssociatedConnSrvName>
-          <AssociatedConnUserName>netiq</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SRP_PerfHourly.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_ParseText2Table.sql">
@@ -68,51 +44,51 @@
           <FullPath>FS_SRP_Analysis_InventoryReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_PerfDaily.Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SRP_PerfDaily.Trial.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SRP_PerfHourly.Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SRP_PerfHourly.Trial.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SRP_AnalysisReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SRP_AnalysisReport.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SRP_GetGroupList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SRP_GetGroupList.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SRP_PerfUsageReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
-          <FullPath>FS_SRP_PerfUsageReport.sql</FullPath>
-        </FileNode>
-        <FileNode Name="FS_SRP_GetComputerList.sql">
           <AssociatedConnectionMoniker />
           <AssociatedConnSrvName />
           <AssociatedConnUserName />
+          <FullPath>FS_SRP_PerfDaily.Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRP_PerfHourly.Trial.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRP_PerfHourly.Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRP_AnalysisReport.sql">
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
+          <FullPath>FS_SRP_AnalysisReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRP_GetGroupList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_SRP_GetGroupList.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRP_PerfUsageReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <FullPath>FS_SRP_PerfUsageReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SRP_GetComputerList.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>FS_SRP_GetComputerList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_TracePerf.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SRP_TracePerf.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_SystemAnalysisReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.0.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.0.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SRP_SystemAnalysisReport.sql</FullPath>
         </FileNode>
       </Items>

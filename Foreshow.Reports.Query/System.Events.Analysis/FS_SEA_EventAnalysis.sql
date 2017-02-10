@@ -63,5 +63,3 @@ GO
 GRANT EXECUTE ON dbo.[FS_SEA_EventAnalysis] TO OpsMgrReader
 GO
 
-
-

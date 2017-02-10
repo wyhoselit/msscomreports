@@ -224,6 +224,3 @@ GO
 GRANT EXECUTE ON dbo.[FS_SPTC_DISKReport] TO OpsMgrReader
 GO
 
-
-
-

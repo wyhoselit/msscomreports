@@ -3,25 +3,13 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.1.15:slowhand">
-          <Created>2014-07-28T13:57:21.5539375+08:00</Created>
+        <ConnectionNode Name="10.2.10.20:sa">
+          <Created>2017-02-10T16:03:47.7363281+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.1.15</Server>
-          <UserName>slowhand</UserName>
+          <Server>10.2.10.20</Server>
+          <UserName>sa</UserName>
           <Authentication>SQL</Authentication>
           <InitialDB>OperationsManagerDW</InitialDB>
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.5.15:slowhand">
-          <Created>2014-07-29T17:15:22.5471797+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.5.15</Server>
-          <UserName>slowhand</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
           <LoginTimeout>15</LoginTimeout>
           <ExecutionTimeout>0</ExecutionTimeout>
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
@@ -32,21 +20,21 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="Default.AvailabilityReportDataGet.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>Default.AvailabilityReportDataGet.sql</FullPath>
         </FileNode>
         <FileNode Name="Prototype.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>Prototype.sql</FullPath>
         </FileNode>
         <FileNode Name="Trace.Availability.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>Trace.Availability.sql</FullPath>
         </FileNode>
       </Items>

@@ -111,5 +111,3 @@ GO
 GRANT SELECT ON dbo.[FS_SPTC_ParseText2Table] TO OpsMgrReader
 GO
 
-
-

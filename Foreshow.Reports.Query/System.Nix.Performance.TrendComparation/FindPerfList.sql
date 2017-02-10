@@ -42,3 +42,4 @@ insert into @TempPerf
 		
 		select  ObjectName,CounterName,InstanceName from @TempPerf
 		Group By ObjectName,CounterName,InstanceName
+		

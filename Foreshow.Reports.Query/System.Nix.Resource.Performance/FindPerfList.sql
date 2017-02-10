@@ -53,3 +53,4 @@ insert into @TempPerf
 		Group By ObjectName,CounterName,InstanceName
 		
 		select FullName from @TempPerf  Group By FullName
+		

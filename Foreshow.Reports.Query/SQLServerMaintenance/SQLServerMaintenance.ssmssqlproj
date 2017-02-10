@@ -3,25 +3,13 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.1.15:slowhand">
-          <Created>2014-08-13T14:08:02.2500468+08:00</Created>
+        <ConnectionNode Name="10.2.10.20:sa">
+          <Created>2017-02-10T16:02:28.118164+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.1.15</Server>
-          <UserName>slowhand</UserName>
+          <Server>10.2.10.20</Server>
+          <UserName>sa</UserName>
           <Authentication>SQL</Authentication>
-          <InitialDB />
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.5.15:slowhand">
-          <Created>2014-08-14T09:38:21.8854844+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.5.15</Server>
-          <UserName>slowhand</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB>OperationsManagerDWMJIB</InitialDB>
+          <InitialDB>OperationsManagerDW</InitialDB>
           <LoginTimeout>15</LoginTimeout>
           <ExecutionTimeout>0</ExecutionTimeout>
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
@@ -38,15 +26,15 @@
           <FullPath>CommandExecute.sql</FullPath>
         </FileNode>
         <FileNode Name="CommandLog.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
+          <AssociatedConnUserName>sa</AssociatedConnUserName>
           <FullPath>CommandLog.sql</FullPath>
         </FileNode>
         <FileNode Name="DatabaseBackup.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.5.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.5.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>DatabaseBackup.sql</FullPath>
         </FileNode>
         <FileNode Name="DatabaseIntegrityCheck.sql">
@@ -56,9 +44,9 @@
           <FullPath>DatabaseIntegrityCheck.sql</FullPath>
         </FileNode>
         <FileNode Name="DeadLock.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>DeadLock.sql</FullPath>
         </FileNode>
         <FileNode Name="IndexOptimize.sql">
@@ -68,9 +56,9 @@
           <FullPath>IndexOptimize.sql</FullPath>
         </FileNode>
         <FileNode Name="MaintenanceSolution.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>MaintenanceSolution.sql</FullPath>
         </FileNode>
         <FileNode Name="LoginStatus.sql">
@@ -104,9 +92,9 @@
           <FullPath>SSRSConnStringlist.sql</FullPath>
         </FileNode>
         <FileNode Name="SSRS_Tracking_Report_Usage.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>SSRS_Tracking_Report_Usage.sql</FullPath>
         </FileNode>
         <FileNode Name="SSRS_UnusedReport.sql">
@@ -122,9 +110,9 @@
           <FullPath>SSRS_Top5MostFrequent.sql</FullPath>
         </FileNode>
         <FileNode Name="SSRS_ReportExecution.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.1.15:False:slowhand</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.1.15</AssociatedConnSrvName>
-          <AssociatedConnUserName>slowhand</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>SSRS_ReportExecution.sql</FullPath>
         </FileNode>
         <FileNode Name="SSRSLog.sql">

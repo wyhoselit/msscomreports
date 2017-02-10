@@ -42,3 +42,4 @@ insert into @TempPerf
 		Group By ObjectName,CounterName,InstanceName
 		
 		select * from @TempPerf where FullName like '%v89%'
+		

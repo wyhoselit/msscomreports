@@ -106,3 +106,4 @@ GO
 
 GRANT SELECT ON dbo.[FS_FPG_GetComputerList] TO OpsMgrReader
 GO
+-- GO Need enter
