@@ -189,6 +189,3 @@ GO
 GRANT EXECUTE ON dbo.[FS_SPTC_CPUReport] TO OpsMgrReader
 GO
 
-
-
-

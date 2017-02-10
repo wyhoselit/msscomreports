@@ -59,3 +59,4 @@ GO
 
 GRANT Execute ON dbo.[FS_SPTC_GetGroupList] TO OpsMgrReader
 GO
+

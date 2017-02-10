@@ -208,6 +208,3 @@ GO
 GRANT EXECUTE ON dbo.[FS_SPTC_MEMReport] TO OpsMgrReader
 GO
 
-
-
-
