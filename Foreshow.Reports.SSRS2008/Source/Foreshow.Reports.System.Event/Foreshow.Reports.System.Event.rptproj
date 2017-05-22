@@ -9,18 +9,26 @@
   </DataSources>
   <Reports>
     <ProjectItem>
-      <Name>Foreshow.Reports.System.Event.Analysis.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Event.Analysis.rdl</FullPath>
+      <Name>Foreshow.Reports.System.Event.4776.Monthly.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Event.4776.Monthly.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
       <Name>Foreshow.Reports.System.Event.Analysis.Detail.rdl</Name>
       <FullPath>Foreshow.Reports.System.Event.Analysis.Detail.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Event.Analysis.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Event.Analysis.rdl</FullPath>
     </ProjectItem>
     <ResourceProjectItem>
       <Name>logo.png</Name>
       <FullPath>logo.png</FullPath>
       <MimeType>image/x-png</MimeType>
     </ResourceProjectItem>
+    <ProjectItem>
+      <Name>Foreshow.Reports.System.Event.Surface.Monthly.rdl</Name>
+      <FullPath>Foreshow.Reports.System.Event.Surface.Monthly.rdl</FullPath>
+    </ProjectItem>
   </Reports>
   <Configurations>
     <Configuration>
