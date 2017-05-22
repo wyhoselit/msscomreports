@@ -1,6 +1,18 @@
 -- http://blogs.technet.com/b/stefan_stranger/archive/2009/08/15/everything-you-wanted-to-know-about-opsmgr-data-warehouse-grooming-but-were-afraid-to-ask.aspx
+--Check.Db.Level.Permission
+select
+         p.class_desc as [permissionClass]
+       , p.[type] as [permissionType]
+       , p.[permission_name] as [permissionName]
+       , p.[state_desc] as [permissionState]
+       , user_name(p.grantee_principal_id) as DBUser
+       , SUSER_SNAME(dp.sid) as SQLInstanceUser
+ from sys.database_permissions p
+           inner JOIN sys.database_principals dp
+               on p.grantee_principal_id = dp.principal_id
+ where p.class_desc = 'DATABASE' 
 
-
+ REVOKE  VIEW Database STATE TO OpsMgrReader
 
 select 
 [AggregationType] = 
