@@ -151,4 +151,6 @@ GO
 GRANT EXECUTE ON dbo.[FS_SNRP_TracePerf] TO OpsMgrReader
 GO
 
+GRANT VIEW Database STATE TO OpsMgrReader
+GO
 
