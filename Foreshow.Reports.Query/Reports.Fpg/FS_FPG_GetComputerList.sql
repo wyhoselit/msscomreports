@@ -7,11 +7,12 @@ GO
 -- Author:		<Foreshow,Slowhand>
 /*
 exec FS_FPG_GetGroupList
-SELECT * FROM [FS_FPG_GetComputerList] (
-		--'137'
-		'4970,4972' 
-		-- '521'
-		)
+SELECT * FROM [FS_FPG_GetComputerList] 
+		--('ERP')
+		--('E-Mail')
+		--('Database')
+		--('OA')
+		('Web')
 */
 -- Date:		20161125
 -- =============================================
@@ -39,6 +40,32 @@ BEGIN
 DECLARE @UserGroupMember  as varchar(100) 
 select @UserGroupMember = 'Microsoft.Windows.Computer:%' 
 
+
+declare @UserGroupList Table
+(
+ManagedEntityRowID int
+, DisplayName  varchar(max) 
+);
+insert into @UserGroupList
+SELECT ManagedEntityRowID,DisplayName
+  FROM [vManagedEntity]
+where managedentityrowid = toplevelhostmanagedentityRowid
+and path is null
+and Name is null
+and ManagedEntityTypeRowId in 
+	( select ManagedEntityTypeRowId from vManagedEntityType 
+		where  ManagedEntityTypeSystemName like '%computer%' 
+		or ManagedEntityTypeSystemName like 'Group_%'
+		or ManagedEntityTypeSystemName like '%.Group'
+		)
+and managedentityrowid in 
+(
+	select sourcemanagedentityrowid from vrelationship 
+)
+and DisplayName in  (select txt_value from dbo.FS_FPG_ParseText2Table(@UserGroup,','))  
+
+
+	
 declare @RelationH Table
 (
 RelationshipRowId int
@@ -56,7 +83,7 @@ RelationshipRowId int
 		, HierarchyLevel =1
 		 from vRelationship 
 			where( 
-			sourcemanagedentityrowid in (select int_value from dbo.FS_FPG_ParseText2Table(@UserGroup,','))  
+			sourcemanagedentityrowid in (select ManagedEntityRowID from @UserGroupList)  
 			 OR @UserGroup='-1' OR @UserGroup = '' OR @UserGroup is null
 			 )
 			 UNION ALL

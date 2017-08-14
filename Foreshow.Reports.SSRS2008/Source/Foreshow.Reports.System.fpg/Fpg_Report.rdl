@@ -86,22 +86,54 @@
             <Value>=Parameters!UserGroup.Value</Value>
           </QueryParameter>
           <QueryParameter Name="@Servers">
-            <Value>=Parameters!Servers.Value</Value>
+            <Value>=Join(Parameters!Servers.Value,",")</Value>
           </QueryParameter>
-          <QueryParameter Name="@PerfHours">
-            <Value>=Parameters!PerfHours.Value</Value>
-          </QueryParameter>
-          <QueryParameter Name="@FilterDisk">
-            <Value>=Parameters!FilterDisk.Value</Value>
-          </QueryParameter>
-          <QueryParameter Name="@MemObject">
-            <Value>=Parameters!MemObject.Value</Value>
-          </QueryParameter>
-          <QueryParameter Name="@MemCounter">
-            <Value>=Parameters!MemCounter.Value</Value>
-          </QueryParameter>
-          <QueryParameter Name="@Aggregation">
-            <Value>=Parameters!Aggregation.Value</Value>
+        </QueryParameters>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+    <DataSet Name="UserGrouplist">
+      <Fields>
+        <Field Name="ManagedEntityRowID">
+          <DataField>ManagedEntityRowID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="ManagedEntityTypeRowID">
+          <DataField>ManagedEntityTypeRowID</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="FullName">
+          <DataField>FullName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DisplayName">
+          <DataField>DisplayName</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandType>StoredProcedure</CommandType>
+        <CommandText>FS_FPG_GetGroupList</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+    <DataSet Name="ServerList">
+      <Fields>
+        <Field Name="Name">
+          <DataField>Name</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText>SELECT   '[ALL]' as Name
+UNION
+select  Name FROM  dbo.FS_FPG_GetComputerList (@UserGroup)     
+Order by Name</CommandText>
+        <QueryParameters>
+          <QueryParameter Name="@UserGroup">
+            <Value>=Parameters!UserGroup.Value</Value>
           </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
@@ -1810,7 +1842,7 @@
         <Top>0.17639cm</Top>
         <Left>0cm</Left>
         <Height>1.87937cm</Height>
-        <Width>24.20324cm</Width>
+        <Width>24.20325cm</Width>
         <Visibility>
           <Hidden>=iif(CountRows("PerformanceData")&gt;0,false,true)</Hidden>
         </Visibility>
@@ -1834,58 +1866,63 @@
           <Value>=today().AddMonths(-1)</Value>
         </Values>
       </DefaultValue>
-      <Prompt>Start Date</Prompt>
+      <Prompt> 開始日期</Prompt>
     </ReportParameter>
     <ReportParameter Name="EndDate">
       <DataType>DateTime</DataType>
       <Nullable>true</Nullable>
-      <Prompt>End Date</Prompt>
+      <Prompt>結束日期</Prompt>
     </ReportParameter>
     <ReportParameter Name="UserGroup">
       <DataType>String</DataType>
       <Nullable>true</Nullable>
       <AllowBlank>true</AllowBlank>
-      <Prompt>User Group</Prompt>
+      <Prompt>作業分類</Prompt>
+      <ValidValues>
+        <ParameterValues>
+          <ParameterValue>
+            <Label>所有分類</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>ERP</Value>
+            <Label>ERP 作業</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>OA</Value>
+            <Label>OA 作業</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>E-Mail</Value>
+            <Label>郵件作業</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>Database</Value>
+            <Label>資料庫</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>Web</Value>
+            <Label>對外網站</Label>
+          </ParameterValue>
+        </ParameterValues>
+      </ValidValues>
     </ReportParameter>
     <ReportParameter Name="Servers">
       <DataType>String</DataType>
-      <Nullable>true</Nullable>
+      <DefaultValue>
+        <Values>
+          <Value>="[ALL]"</Value>
+        </Values>
+      </DefaultValue>
       <AllowBlank>true</AllowBlank>
       <Prompt>Servers</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="PerfHours">
-      <DataType>String</DataType>
-      <Nullable>true</Nullable>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>Perf Hours</Prompt>
-      <Hidden>true</Hidden>
-    </ReportParameter>
-    <ReportParameter Name="FilterDisk">
-      <DataType>String</DataType>
-      <Nullable>true</Nullable>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>Filter Disk</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="MemObject">
-      <DataType>String</DataType>
-      <Nullable>true</Nullable>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>Mem Object</Prompt>
-      <Hidden>true</Hidden>
-    </ReportParameter>
-    <ReportParameter Name="MemCounter">
-      <DataType>String</DataType>
-      <Nullable>true</Nullable>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>Mem Counter</Prompt>
-      <Hidden>true</Hidden>
-    </ReportParameter>
-    <ReportParameter Name="Aggregation">
-      <DataType>String</DataType>
-      <Nullable>true</Nullable>
-      <AllowBlank>true</AllowBlank>
-      <Prompt>Aggregation</Prompt>
-      <Hidden>true</Hidden>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>ServerList</DataSetName>
+          <ValueField>Name</ValueField>
+          <LabelField>Name</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
     </ReportParameter>
     <ReportParameter Name="reporttype">
       <DataType>String</DataType>
@@ -1995,10 +2032,22 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>System.Performance</ReportName>
+                      <ReportName>Fpg_Report</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today.adddays(-1)</Value>
+                        </Parameter>
+                        <Parameter Name="UserGroup">
+                          <Value>=Parameters!UserGroup.Value</Value>
+                        </Parameter>
+                        <Parameter Name="Servers">
+                          <Value>=Parameters!Servers.Value</Value>
+                        </Parameter>
+                        <Parameter Name="showType">
+                          <Value>=Parameters!showType.Value</Value>
+                        </Parameter>
+                        <Parameter Name="reporttype">
+                          <Value>daily</Value>
                         </Parameter>
                       </Parameters>
                     </Drillthrough>
@@ -2013,7 +2062,7 @@ End Function
                   <Color>Silver</Color>
                   <Style>Solid</Style>
                 </Border>
-                <BackgroundColor>LightGrey</BackgroundColor>
+                <BackgroundColor>=iif( Parameters!reporttype.Value ="daily", "White", "LightGrey")</BackgroundColor>
                 <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -2045,10 +2094,22 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>System.Performance</ReportName>
+                      <ReportName>Fpg_Report</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddDays(-7)</Value>
+                        </Parameter>
+                        <Parameter Name="reporttype">
+                          <Value>week</Value>
+                        </Parameter>
+                        <Parameter Name="UserGroup">
+                          <Value>=Parameters!UserGroup.Value</Value>
+                        </Parameter>
+                        <Parameter Name="Servers">
+                          <Value>=Parameters!Servers.Value</Value>
+                        </Parameter>
+                        <Parameter Name="showType">
+                          <Value>=Parameters!showType.Value</Value>
                         </Parameter>
                       </Parameters>
                     </Drillthrough>
@@ -2065,7 +2126,7 @@ End Function
                   <Color>Silver</Color>
                   <Style>Solid</Style>
                 </Border>
-                <BackgroundColor>LightGrey</BackgroundColor>
+                <BackgroundColor>=iif( Parameters!reporttype.Value ="week", "White", "LightGrey")</BackgroundColor>
                 <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -2085,7 +2146,6 @@ End Function
                         <FontFamily>新細明體</FontFamily>
                         <FontSize>14pt</FontSize>
                         <FontWeight>Bold</FontWeight>
-                        <Color>DarkGray</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -2098,10 +2158,22 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>System.Performance</ReportName>
+                      <ReportName>Fpg_Report</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddMonths(-1)</Value>
+                        </Parameter>
+                        <Parameter Name="reporttype">
+                          <Value>month</Value>
+                        </Parameter>
+                        <Parameter Name="UserGroup">
+                          <Value>=Parameters!UserGroup.Value</Value>
+                        </Parameter>
+                        <Parameter Name="Servers">
+                          <Value>=Parameters!Servers.Value</Value>
+                        </Parameter>
+                        <Parameter Name="showType">
+                          <Value>=Parameters!showType.Value</Value>
                         </Parameter>
                       </Parameters>
                     </Drillthrough>
@@ -2118,7 +2190,7 @@ End Function
                   <Color>Silver</Color>
                   <Style>Solid</Style>
                 </Border>
-                <BackgroundColor>White</BackgroundColor>
+                <BackgroundColor>=iif( Parameters!reporttype.Value ="month", "White", "LightGrey")</BackgroundColor>
                 <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -2150,10 +2222,22 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>System.Performance</ReportName>
+                      <ReportName>Fpg_Report</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddYears(-1)</Value>
+                        </Parameter>
+                        <Parameter Name="reporttype">
+                          <Value>year</Value>
+                        </Parameter>
+                        <Parameter Name="UserGroup">
+                          <Value>=Parameters!UserGroup.Value</Value>
+                        </Parameter>
+                        <Parameter Name="Servers">
+                          <Value>=Parameters!Servers.Value</Value>
+                        </Parameter>
+                        <Parameter Name="showType">
+                          <Value>=Parameters!showType.Value</Value>
                         </Parameter>
                       </Parameters>
                     </Drillthrough>
@@ -2170,7 +2254,7 @@ End Function
                   <Color>Silver</Color>
                   <Style>Solid</Style>
                 </Border>
-                <BackgroundColor>LightGrey</BackgroundColor>
+                <BackgroundColor>=iif( Parameters!reporttype.Value ="year", "White", "LightGrey")</BackgroundColor>
                 <VerticalAlign>Bottom</VerticalAlign>
                 <PaddingLeft>2pt</PaddingLeft>
                 <PaddingRight>2pt</PaddingRight>
@@ -2193,7 +2277,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=Parameters!UserGroup.Value + " 伺服器效能"</Value>
+                  <Value>=Parameters!UserGroup.Label + "伺服器效能"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>

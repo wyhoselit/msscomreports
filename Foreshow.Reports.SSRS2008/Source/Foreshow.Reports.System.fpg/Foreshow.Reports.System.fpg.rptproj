@@ -9,8 +9,8 @@
   </DataSources>
   <Reports>
     <ProjectItem>
-      <Name>System.Performance.rdl</Name>
-      <FullPath>System.Performance.rdl</FullPath>
+      <Name>Fpg_Report.rdl</Name>
+      <FullPath>Fpg_Report.rdl</FullPath>
     </ProjectItem>
   </Reports>
   <Configurations>

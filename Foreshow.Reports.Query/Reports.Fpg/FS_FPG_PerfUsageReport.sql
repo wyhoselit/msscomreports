@@ -7,8 +7,8 @@ GO
 -- Author:		<Foreshow,Slowhand>
 /*
 EXEC [dbo].[FS_FPG_PerfUsageReport]
-		@StartDate = '2016/1/1'
-		--,@EndDate = '2014/5/30'
+		@StartDate = '2017/7/28'
+		--,@EndDate = '2017/7/30'
 		,@PerfHours = '8,9,10,11,12,13,14,15,16,17,18'
 		--,@UserGroup='137'
 		--,@Servers = '[ALL]'
@@ -136,6 +136,7 @@ Begin
 End
 
 delete from @TempPerf where (FullName not like '%Windows%' ) ;
+delete from @TempPerf where (ObjectName ='LogicalDisk'  and  InstanceName = '_Total') ;
 
 
 if not (@FilterDisk is null or @FilterDisk = '' or @FilterDisk = 'ALL')  
@@ -150,6 +151,7 @@ END
 
 -- DEV
 
+--select * from @TempPerf;
 
 		
  SET @Error = @@ERROR
@@ -194,6 +196,8 @@ select TopHost
 		) Disk
 		where Disk.ROW =1
 		
+--select * from @Result;	
+	
 select 
 	h.TopHost
 	,h.TopLevelHostManagedEntityRowId

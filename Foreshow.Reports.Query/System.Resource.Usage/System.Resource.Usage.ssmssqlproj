@@ -15,6 +15,18 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.10.26:scomadmin">
+          <Created>2017-08-11T15:25:09.2962656+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.26</Server>
+          <UserName>scomadmin</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>OperationsManagerDW</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
       </Items>
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
@@ -62,9 +74,9 @@
           <FullPath>FS_SRU_PerfDaily.Trail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_AnalysisReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_AnalysisReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_YearlyReport.sql">
