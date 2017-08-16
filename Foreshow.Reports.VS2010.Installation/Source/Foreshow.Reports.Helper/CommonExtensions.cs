@@ -1,4 +1,6 @@
-﻿namespace Foreshow.Reports.Helper
+﻿using System.Linq;
+
+namespace Foreshow.Reports.Helper
 {
     public static class CommonExtensions
     {
@@ -11,6 +13,12 @@
         public static bool IsNotNull(this object source)
         {
             return source != null;
+        }
+
+        public static bool In<T>(this T val, params T[] values) where T : struct
+        {
+        //https://stackoverflow.com/questions/5320592/value-is-in-enum-list
+            return values.ToList().Contains(val);
         }
     }
 }

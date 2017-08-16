@@ -1884,23 +1884,23 @@ Order by Name</CommandText>
             <Label>所有分類</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>ERP</Value>
+            <Value>ERP_FSDashboard</Value>
             <Label>ERP 作業</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>OA</Value>
+            <Value>E-Business_FSDashboard</Value>
             <Label>OA 作業</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>E-Mail</Value>
+            <Value>Notes_FSDashboard</Value>
             <Label>郵件作業</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>Database</Value>
+            <Value>TPEIS_FADashboard</Value>
             <Label>資料庫</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>Web</Value>
+            <Value>Exchange_FSDashboard</Value>
             <Label>對外網站</Label>
           </ParameterValue>
         </ParameterValues>
@@ -2032,7 +2032,7 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>Fpg_Report</ReportName>
+                      <ReportName>Fpg_Report_cn</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today.adddays(-1)</Value>
@@ -2094,7 +2094,7 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>Fpg_Report</ReportName>
+                      <ReportName>Fpg_Report_cn</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddDays(-7)</Value>
@@ -2158,7 +2158,7 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>Fpg_Report</ReportName>
+                      <ReportName>Fpg_Report_cn</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddMonths(-1)</Value>
@@ -2222,7 +2222,7 @@ End Function
                 <Actions>
                   <Action>
                     <Drillthrough>
-                      <ReportName>Fpg_Report</ReportName>
+                      <ReportName>Fpg_Report_cn</ReportName>
                       <Parameters>
                         <Parameter Name="StartDate">
                           <Value>=today().AddYears(-1)</Value>

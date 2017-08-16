@@ -9,8 +9,12 @@
   </DataSources>
   <Reports>
     <ProjectItem>
-      <Name>Fpg_Report.rdl</Name>
-      <FullPath>Fpg_Report.rdl</FullPath>
+      <Name>Fpg_Report_tw.rdl</Name>
+      <FullPath>Fpg_Report_tw.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Fpg_Report_cn.rdl</Name>
+      <FullPath>Fpg_Report_cn.rdl</FullPath>
     </ProjectItem>
   </Reports>
   <Configurations>

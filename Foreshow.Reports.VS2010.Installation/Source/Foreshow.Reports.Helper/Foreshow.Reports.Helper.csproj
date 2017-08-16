@@ -73,6 +73,7 @@
     <Compile Include="Model\DataSourceSetting.cs" />
     <Compile Include="Model\DBSetting.cs" />
     <Compile Include="Model\LicenceModel.cs" />
+    <Compile Include="Model\LinkedReport.cs" />
     <Compile Include="Model\ManagementServer.cs" />
     <Compile Include="Model\OperationStatus.cs" />
     <Compile Include="Model\ReportingServiceSetting.cs" />

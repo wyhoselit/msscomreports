@@ -14,19 +14,28 @@ namespace Foreshow.Reports.Helper
         /// </summary>
         private readonly ReportingService2005 _reportingService = new ReportingService2005();
 
+        private ReportingServiceSetting _reportingreportingSetting = new ReportingServiceSetting();
+
         public ReportingServiceHelper(ReportingServiceSetting reportingServiceSetting)
         {
+            _reportingreportingSetting = reportingServiceSetting;
             _reportingService.Url =
-                "http://{0}/ReportServer/ReportService2005.asmx".FormatString(reportingServiceSetting.ServerPort);
+                "http://{0}/ReportServer/ReportService2005.asmx".FormatString(_reportingreportingSetting.ServerPort);
 
             _reportingService.Credentials = reportingServiceSetting.Auth == LoginType.WindowsUser ? CredentialCache.DefaultCredentials : new NetworkCredential(reportingServiceSetting.UserName, reportingServiceSetting.Password);
         }
 
         public OperationStatus CreateDataSource(DataSourceSetting dataSourceSetting)
         {
+        //https://msdn.microsoft.com/en-us/library/reportservice2005.reportingservice2005.createdatasource.aspx
             var optStatus = new OperationStatus() { Status = true };
             try
             {
+
+                optStatus = CreateFolder(dataSourceSetting.Parent);
+                if (!optStatus.Status) return optStatus;
+
+
                 var dataSource = new DataSource { Name = dataSourceSetting.Name };
 
                 var dataSourceDefinition = new DataSourceDefinition();
@@ -64,11 +73,9 @@ namespace Foreshow.Reports.Helper
                 //Hide Datasource
                 var properties = new Property[1];
                 var property = new Property { Name = "Hidden", Value = "true" };
+                
                 properties[0] = property;
-                optStatus = CreateFolder(dataSourceSetting.Parent);
-                if (!optStatus.Status) return optStatus;
-
-                _reportingService.CreateDataSource(dataSourceSetting.Name, dataSourceSetting.Parent, true,
+                _reportingService.CreateDataSource(dataSourceSetting.Name, dataSourceSetting.Parent.TrimEnd('/'), true,
                                                    dataSourceDefinition, properties);
                 return optStatus;
             }
@@ -81,6 +88,46 @@ namespace Foreshow.Reports.Helper
                 return OperationStatus.CreateFromException("Create Datasource Exception.", ex);
             }
         }
+
+
+        public OperationStatus CreateLinkedReport(LinkedReport linkReport)
+        {
+            var optStatus = new OperationStatus() { Status = true,Message = "CreateLinkedReport"};
+            try
+            {
+                optStatus = CreateFolder(linkReport.Parent);
+                if (!optStatus.Status)
+                {
+                    return optStatus;
+                }
+
+                var report = linkReport.Parent.TrimEnd('/') + "/" + linkReport.Report;
+                if (CheckPathExist(report))
+                {
+                    //delete 
+                    _reportingService.DeleteItem(report);
+                }
+                
+                _reportingService.CreateLinkedReport(linkReport.Report, linkReport.Parent, linkReport.Link, linkReport.Properties);
+                if (linkReport.Parameters.Any())
+                {
+                   
+                    _reportingService.SetReportParameters(report, linkReport.Parameters);
+                    
+                }
+
+            }
+            catch (SoapException soapEx)
+            {
+                return OperationStatus.CreateFromException("CreateLinkedReport Web Exception.", soapEx);
+            }
+            catch (Exception exp)
+            {
+                return OperationStatus.CreateFromException("CreateLinkedReport Exception.", exp);
+            }
+            return optStatus;
+        }
+
 
         public OperationStatus DeployReport(Reportmodel report)
         {
@@ -103,10 +150,14 @@ namespace Foreshow.Reports.Helper
                 {
                     return optStatus;
                 }
-
+                report.Folder = report.Folder.TrimEnd('/');
                 var warnings = new Warning[] { };
                 switch (report.ItemType)
                 {
+                    //case ItemTypeEnum.LinkedReport:
+                    //    warnings = (Warning[])_reportingService.CreateLinkedReport(report.ReportName, report.Folder, report.ReportDefinition, properties);
+                        
+                    //break;
                     case ItemTypeEnum.Model:
                         //cant overwrite, Delete It.
                         DeleteRsResource(report);
@@ -158,7 +209,7 @@ namespace Foreshow.Reports.Helper
 
         public OperationStatus CreateFolder(string path)
         {
-            var optStatus = new OperationStatus() { Status = true };
+            var optStatus = new OperationStatus() { Status = true, Message = "CreateFolder: "+ path };
             if (path == "/") return optStatus;
 
             if (CheckFolderExist(path)) return optStatus;
@@ -173,8 +224,7 @@ namespace Foreshow.Reports.Helper
         public OperationStatus CreateReportFolder(string folderPath)
         {
             //https://github.com/PaulStovell/reporting-services-automation/blob/master/CreateFolder.rss
-            var optStatus = new OperationStatus() { Status = true };
-
+            var optStatus = new OperationStatus() { Status = true,Message = "CreateReportFolder: "+folderPath};
             string parentDirectoryName = System.IO.Path.GetDirectoryName(folderPath).Replace(@"\", @"/");
             string directoryName = System.IO.Path.GetFileName(folderPath);
             if (!parentDirectoryName.IsEmpty())
@@ -204,7 +254,7 @@ namespace Foreshow.Reports.Helper
             }
             catch (SoapException soapException)
             {
-                return OperationStatus.CreateFromException("Create Folder {0} Error \n\n".FormatString(folderPath), soapException);
+                return OperationStatus.CreateFromException("CreateReportFolder: {0} Error \n\n".FormatString(folderPath), soapException);
             }
             catch (Exception exception)
             {
@@ -247,6 +297,34 @@ namespace Foreshow.Reports.Helper
             try
             {
                 if (_reportingService.GetItemType(path) == ItemTypeEnum.Folder)
+                {
+                    exists = true;
+                }
+            }
+            catch (Exception)
+            {
+            }
+            return exists;
+        }
+
+
+        private bool CheckPathExist(string path)
+        {
+            bool exists = false;
+
+            if (!path.StartsWith("/")) path = "/" + path;
+            try
+            {
+                if (_reportingService
+                    .GetItemType(path)
+                    .In(
+                        ItemTypeEnum.Folder,
+                        ItemTypeEnum.DataSource,
+                        ItemTypeEnum.LinkedReport,
+                        ItemTypeEnum.Model,
+                        ItemTypeEnum.Report,
+                        ItemTypeEnum.Resource)
+                    )
                 {
                     exists = true;
                 }
