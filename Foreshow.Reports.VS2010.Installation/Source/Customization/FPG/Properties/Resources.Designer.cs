@@ -61,22 +61,22 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap FPG_Main_Sample {
+            get {
+                object obj = ResourceManager.GetObject("FPG_Main_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Byte[].
         /// </summary>
         internal static byte[] Fpg_Report_cn {
             get {
                 object obj = ResourceManager.GetObject("Fpg_Report_cn", resourceCulture);
                 return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap FPG_report_main {
-            get {
-                object obj = ResourceManager.GetObject("FPG_report_main", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -97,16 +97,6 @@ namespace Foreshow.Reports.Install.Properties {
             get {
                 object obj = ResourceManager.GetObject("Fpg_Report_tw", resourceCulture);
                 return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap fpg_tp_report {
-            get {
-                object obj = ResourceManager.GetObject("fpg_tp_report", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -341,6 +331,46 @@ namespace Foreshow.Reports.Install.Properties {
         internal static string FS_FPG_PerfUsageReport {
             get {
                 return ResourceManager.GetString("FS_FPG_PerfUsageReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Other_Sample {
+            get {
+                object obj = ResourceManager.GetObject("Other_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TP_ERP_Sample {
+            get {
+                object obj = ResourceManager.GetObject("TP_ERP_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TP_Mail_Sample {
+            get {
+                object obj = ResourceManager.GetObject("TP_Mail_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap TP_Main_Sample {
+            get {
+                object obj = ResourceManager.GetObject("TP_Main_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
             }
         }
     }

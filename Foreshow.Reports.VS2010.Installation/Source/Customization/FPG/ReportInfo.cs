@@ -732,11 +732,11 @@ namespace Foreshow.Reports.Install
                 parameter.PromptUser = true;
                 parameter.PromptUserSpecified = true;
                 //ERP
-                prop.Value = "ERP 作業";
-                linkReport.Report = "ERP 作業";
+                prop.Value = "ERP作業";
+                linkReport.Report = "ERP作業";
                 linkReport.Properties = new []{prop};
                 //set Default Parameter
-                parameter.DefaultValues = new[] {"ERP_FSDashboard"};
+                parameter.DefaultValues = new[] { "E-Business_FSDashboard" };
                 linkReport.Parameters = new[] {parameter};
 
                 _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
@@ -747,11 +747,11 @@ namespace Foreshow.Reports.Install
                     //return;
                 }
                 //OA
-                prop.Value = "OA 作業";
-                linkReport.Report = "OA 作業";
+                prop.Value = "OA作業";
+                linkReport.Report = "OA作業";
                 linkReport.Properties = new[] { prop };
                 //set Default Parameter
-                parameter.DefaultValues = new[] { "E-Business_FSDashboard" };
+                parameter.DefaultValues = new[] { "Notes_FSDashboard" };
                 linkReport.Parameters = new[] { parameter };
 
                 _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
@@ -767,7 +767,7 @@ namespace Foreshow.Reports.Install
                 linkReport.Report = "郵件作業";
                 linkReport.Properties = new[] { prop };
                 //set Default Parameter
-                parameter.DefaultValues = new[] { "Notes_FSDashboard" };
+                parameter.DefaultValues = new[] { "Exchange_FSDashboard" };
                 linkReport.Parameters = new[] { parameter };
 
                 _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
@@ -783,7 +783,7 @@ namespace Foreshow.Reports.Install
                 linkReport.Report = "資料庫";
                 linkReport.Properties = new[] { prop };
                 //set Default Parameter
-                parameter.DefaultValues = new[] { "TPEIS_FADashboard" };
+                parameter.DefaultValues = new[] { "ERP_FSDashboard" };
                 linkReport.Parameters = new[] { parameter };
 
                 _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
@@ -795,11 +795,11 @@ namespace Foreshow.Reports.Install
                 }
 
                 //對外網站
-                prop.Value = "對外網站";
-                linkReport.Report = "對外網站";
+                prop.Value = "搜尋平台";
+                linkReport.Report = "搜尋平台";
                 linkReport.Properties = new[] { prop };
                 //set Default Parameter
-                parameter.DefaultValues = new[] { "Exchange_FSDashboard" };
+                parameter.DefaultValues = new[] { "TPEIS_FADashboard" };
                 linkReport.Parameters = new[] { parameter };
 
                 _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);

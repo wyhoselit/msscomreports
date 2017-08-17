@@ -121,17 +121,11 @@
   <data name="Fpg_Report_cn" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fpg_report_cn.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="FPG_report_main" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\fpg_report_main.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="fpg_report_sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\fpg_report_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="Fpg_Report_tw" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fpg_report_tw.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="fpg_tp_report" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\fpg_tp_report.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
   <data name="FS_FPG_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_fpg_getcomputerlist.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
@@ -156,5 +150,20 @@
   </data>
   <data name="FS_FPG_PerfUsageReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_fpg_perfusagereport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FPG_Main_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\fpg_main_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="Other_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\other_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TP_ERP_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\tp_erp_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TP_Mail_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\tp_mail_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="TP_Main_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\tp_main_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>
