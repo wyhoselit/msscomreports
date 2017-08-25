@@ -1885,6 +1885,10 @@ Order by Name</CommandText>
           </ParameterValue>
           <ParameterValue>
             <Value>E-Business_FSDashboard</Value>
+            <Label>對外網站</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>ERP_FSDashboard</Value>
             <Label>ERP作業</Label>
           </ParameterValue>
           <ParameterValue>
@@ -1892,16 +1896,12 @@ Order by Name</CommandText>
             <Label>OA作業</Label>
           </ParameterValue>
           <ParameterValue>
-            <Value>Exchange_FSDashboard</Value>
-            <Label>郵件作業</Label>
-          </ParameterValue>
-          <ParameterValue>
-            <Value>ERP_FSDashboard</Value>
-            <Label>資料庫</Label>
-          </ParameterValue>
-          <ParameterValue>
             <Value>TPEIS_FADashboard</Value>
             <Label>搜尋平台</Label>
+          </ParameterValue>
+          <ParameterValue>
+            <Value>Exchange_FSDashboard</Value>
+            <Label>郵件作業</Label>
           </ParameterValue>
         </ParameterValues>
       </ValidValues>

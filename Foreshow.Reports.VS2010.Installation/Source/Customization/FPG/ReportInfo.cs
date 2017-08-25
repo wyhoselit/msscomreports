@@ -731,9 +731,9 @@ namespace Foreshow.Reports.Install
                 parameter.Prompt = "作業分類";
                 parameter.PromptUser = true;
                 parameter.PromptUserSpecified = true;
-                //ERP
-                prop.Value = "ERP作業";
-                linkReport.Report = "ERP作業";
+                //E-Business_FSDashboard
+                prop.Value = "對外網站";
+                linkReport.Report = "對外網站";
                 linkReport.Properties = new []{prop};
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "E-Business_FSDashboard" };
@@ -778,9 +778,9 @@ namespace Foreshow.Reports.Install
                     //return;
                 }
 
-                //資料庫
-                prop.Value = "資料庫";
-                linkReport.Report = "資料庫";
+                //ERP作業
+                prop.Value = "ERP作業";
+                linkReport.Report = "ERP作業";
                 linkReport.Properties = new[] { prop };
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "ERP_FSDashboard" };
@@ -856,7 +856,7 @@ namespace Foreshow.Reports.Install
                     return;
                 }
 
-                CreateLinkedReport("/FPG/其他", "/FPG/Fpg_Report_cn");
+                CreateLinkedReport("/FPG/大陸", "/FPG/Fpg_Report_cn");
                 _myLogger.Add("Start install Report for cn - Done");
                 _myLogger.AddLine();
             }

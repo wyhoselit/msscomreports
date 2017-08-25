@@ -214,9 +214,9 @@ select
 	,[DiskUsage_AVG] = ISNULL( AVG(case when CounterName= '% Usage'  THEN AverageValue END)   ,0)  
 	
 	
-	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN 100-MaxValue END)    ,0)  
-	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN 100-MinValue END)    ,0)  
-	,[DiskIO_AVG] = ISNULL(AVG(case when CounterName = '% Idle Time'  THEN AverageValue END)   ,0)  
+	,[DiskIO_MIN] = ISNULL( avg(case when CounterName= '% Idle Time'  THEN case when MaxValue>0 then 100-MaxValue else 0 END END)    ,0)  
+	,[DiskIO_MAX] = ISNULL( avg(case when CounterName = '% Idle Time'  THEN case when MaxValue>0 then  100-MinValue else 0 END END)    ,0)  
+	,[DiskIO_AVG] = ISNULL(AVG(case when CounterName = '% Idle Time'  THEN case when MaxValue>0 then  100-AverageValue else 0 END END)   ,0)  
 	from 
 @Result h
 where  CounterName in ('% Processor Time','PercentMemoryUsed' ) or ( h.DisplayName = 'C:' )
