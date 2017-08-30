@@ -146,10 +146,13 @@ Order by Name</CommandText>
         <TablixBody>
           <TablixColumns>
             <TablixColumn>
-              <Width>4.8cm</Width>
+              <Width>0.99999cm</Width>
             </TablixColumn>
             <TablixColumn>
-              <Width>0.08032cm</Width>
+              <Width>4.5774cm</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>0.07938cm</Width>
             </TablixColumn>
             <TablixColumn>
               <Width>1.5cm</Width>
@@ -206,6 +209,44 @@ Order by Name</CommandText>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
+                    <Textbox Name="Textbox168">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value />
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                                <Color>White</Color>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox168</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
                     <Textbox Name="Textbox32">
                       <CanGrow>true</CanGrow>
                       <KeepTogether>true</KeepTogether>
@@ -233,6 +274,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -270,6 +312,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -311,6 +354,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -352,6 +396,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -389,6 +434,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -430,6 +476,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gray</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -447,6 +494,43 @@ Order by Name</CommandText>
             <TablixRow>
               <Height>0.6cm</Height>
               <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox17">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>編號</Value>
+                              <Style>
+                                <FontFamily>PMingLiU</FontFamily>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style>
+                            <TextAlign>Center</TextAlign>
+                          </Style>
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>Silver</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
                 <TablixCell>
                   <CellContents>
                     <Textbox Name="Textbox1">
@@ -475,6 +559,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -547,6 +632,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -583,6 +669,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -619,6 +706,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -691,6 +779,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -727,6 +816,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -763,6 +853,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -871,6 +962,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -907,6 +999,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -943,6 +1036,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1015,6 +1109,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1051,6 +1146,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1087,6 +1183,7 @@ Order by Name</CommandText>
                           <Style>Solid</Style>
                         </Border>
                         <BackgroundColor>Gainsboro</BackgroundColor>
+                        <VerticalAlign>Middle</VerticalAlign>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1100,6 +1197,39 @@ Order by Name</CommandText>
             <TablixRow>
               <Height>0.6cm</Height>
               <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox22">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=iif(Fields!TopHost.Value = "","",RunningValue(Fields!TopLevelHostManagedEntityRowId.Value,CountDistinct,"PerformanceData"))</Value>
+                              <Style>
+                                <FontFamily>Tahoma</FontFamily>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox22</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>="White"</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
                 <TablixCell>
                   <CellContents>
                     <Textbox Name="Hostname">
@@ -1438,7 +1568,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1473,7 +1603,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1508,7 +1638,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1543,7 +1673,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1578,7 +1708,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1613,7 +1743,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1648,7 +1778,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1683,7 +1813,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1718,7 +1848,7 @@ Order by Name</CommandText>
                           <Color>LightGrey</Color>
                           <Style>Solid</Style>
                         </Border>
-                        <BackgroundColor>=Iif(RowNumber(Nothing) Mod 2, "White", "Gainsboro")</BackgroundColor>
+                        <BackgroundColor>White</BackgroundColor>
                         <PaddingLeft>2pt</PaddingLeft>
                         <PaddingRight>2pt</PaddingRight>
                         <PaddingTop>2pt</PaddingTop>
@@ -1733,6 +1863,7 @@ Order by Name</CommandText>
         </TablixBody>
         <TablixColumnHierarchy>
           <TablixMembers>
+            <TablixMember />
             <TablixMember />
             <TablixMember />
             <TablixMember>
@@ -1839,10 +1970,10 @@ Order by Name</CommandText>
             <Value>=Fields!TopHost.Value</Value>
           </SortExpression>
         </SortExpressions>
-        <Top>0.17639cm</Top>
-        <Left>0cm</Left>
+        <Top>0.42292cm</Top>
+        <Left>0.02cm</Left>
         <Height>1.87937cm</Height>
-        <Width>24.20325cm</Width>
+        <Width>24.9797cm</Width>
         <Visibility>
           <Hidden>=iif(CountRows("PerformanceData")&gt;0,false,true)</Hidden>
         </Visibility>
@@ -1999,77 +2130,15 @@ Dim rsRegEx as System.Text.RegularExpressions.Regex = new System.Text.RegularExp
   servercrop = rsregEx.Replace(server, "")
 End Function
 </Code>
-  <Width>9.61217in</Width>
+  <Width>9.85028in</Width>
   <Page>
     <PageHeader>
-      <Height>0.63542in</Height>
+      <Height>0.84042in</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
         <Rectangle Name="rectangle6">
           <ReportItems>
-            <Textbox Name="textbox38">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>日報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today.adddays(-1)</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>daily</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Left>6cm</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="daily", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
             <Textbox Name="textbox37">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -2117,10 +2186,9 @@ End Function
                 </Actions>
               </ActionInfo>
               <Top>0.01042in</Top>
-              <Left>4.02646cm</Left>
+              <Left>4.06174cm</Left>
               <Height>0.88492cm</Height>
               <Width>2cm</Width>
-              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Color>Silver</Color>
@@ -2184,7 +2252,7 @@ End Function
               <Left>2.02646cm</Left>
               <Height>0.88492cm</Height>
               <Width>2cm</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Color>Silver</Color>
@@ -2248,7 +2316,7 @@ End Function
               <Left>0.01042in</Left>
               <Height>0.88492cm</Height>
               <Width>2cm</Width>
-              <ZIndex>3</ZIndex>
+              <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Color>Silver</Color>
@@ -2262,12 +2330,76 @@ End Function
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
+            <Textbox Name="textbox38">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>日報</Value>
+                      <Style>
+                        <FontFamily>新細明體</FontFamily>
+                        <FontSize>14pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <ActionInfo>
+                <Actions>
+                  <Action>
+                    <Drillthrough>
+                      <ReportName>Fpg_Report_tw</ReportName>
+                      <Parameters>
+                        <Parameter Name="StartDate">
+                          <Value>=today.adddays(-1)</Value>
+                        </Parameter>
+                        <Parameter Name="UserGroup">
+                          <Value>=Parameters!UserGroup.Value</Value>
+                        </Parameter>
+                        <Parameter Name="Servers">
+                          <Value>=Parameters!Servers.Value</Value>
+                        </Parameter>
+                        <Parameter Name="showType">
+                          <Value>=Parameters!showType.Value</Value>
+                        </Parameter>
+                        <Parameter Name="reporttype">
+                          <Value>daily</Value>
+                        </Parameter>
+                      </Parameters>
+                    </Drillthrough>
+                  </Action>
+                </Actions>
+              </ActionInfo>
+              <Top>0.01042in</Top>
+              <Left>6.09702cm</Left>
+              <Height>0.88492cm</Height>
+              <Width>2cm</Width>
+              <ZIndex>3</ZIndex>
+              <Style>
+                <Border>
+                  <Color>Silver</Color>
+                  <Style>Solid</Style>
+                </Border>
+                <BackgroundColor>=iif( Parameters!reporttype.Value ="daily", "White", "LightGrey")</BackgroundColor>
+                <VerticalAlign>Bottom</VerticalAlign>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
           </ReportItems>
           <DataElementOutput>ContentsOnly</DataElementOutput>
-          <Top>0.35583cm</Top>
-          <Left>15.95324cm</Left>
+          <Top>0.01186cm</Top>
+          <Left>15.97971cm</Left>
           <Height>1cm</Height>
-          <Width>8.25cm</Width>
+          <Width>8.3175cm</Width>
           <Style />
         </Rectangle>
         <Textbox Name="textbox17">
@@ -2291,7 +2423,7 @@ End Function
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>textbox17</rd:DefaultName>
-          <Top>0.10583cm</Top>
+          <Top>0cm</Top>
           <Height>1.25cm</Height>
           <Width>13.57875cm</Width>
           <ZIndex>1</ZIndex>
@@ -2302,6 +2434,85 @@ End Function
             <PaddingBottom>2pt</PaddingBottom>
           </Style>
         </Textbox>
+        <Rectangle Name="Rectangle1">
+          <ReportItems>
+            <Textbox Name="Textbox25">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>="總計: " &amp;CountDistinct(Fields!TopLevelHostManagedEntityRowId.Value, "PerformanceData")</Value>
+                      <Style>
+                        <FontFamily>MingLiU</FontFamily>
+                        <FontSize>13pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox25</rd:DefaultName>
+              <Top>0.03018in</Top>
+              <Left>0.00788in</Left>
+              <Height>0.25in</Height>
+              <Width>2.60417in</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+            <Textbox Name="Textbox26">
+              <CanGrow>true</CanGrow>
+              <KeepTogether>true</KeepTogether>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>="起訖日期: " &amp; Format( Parameters!StartDate.Value,"yyyy/MM/dd") &amp;" ~ " &amp; Format(Parameters!EndDate.Value,"yyyy/MM/dd")</Value>
+                      <Style>
+                        <FontFamily>MingLiU</FontFamily>
+                        <FontSize>13pt</FontSize>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style />
+                </Paragraph>
+              </Paragraphs>
+              <rd:DefaultName>Textbox25</rd:DefaultName>
+              <Top>0.04514in</Top>
+              <Left>6.29122in</Left>
+              <Height>0.25in</Height>
+              <Width>3.44365in</Width>
+              <ZIndex>1</ZIndex>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <PaddingLeft>2pt</PaddingLeft>
+                <PaddingRight>2pt</PaddingRight>
+                <PaddingTop>2pt</PaddingTop>
+                <PaddingBottom>2pt</PaddingBottom>
+              </Style>
+            </Textbox>
+          </ReportItems>
+          <KeepTogether>true</KeepTogether>
+          <Top>0.5175in</Top>
+          <Height>0.32292in</Height>
+          <Width>9.83453in</Width>
+          <ZIndex>2</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+          </Style>
+        </Rectangle>
       </ReportItems>
       <Style>
         <Border>
