@@ -81,6 +81,46 @@ namespace Foreshow.Reports.Install.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] Fpg_Report_Daily_cn {
+            get {
+                object obj = ResourceManager.GetObject("Fpg_Report_Daily_cn", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] Fpg_Report_Daily_tw {
+            get {
+                object obj = ResourceManager.GetObject("Fpg_Report_Daily_tw", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] Fpg_Report_Hourly_cn {
+            get {
+                object obj = ResourceManager.GetObject("Fpg_Report_Hourly_cn", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Byte[].
+        /// </summary>
+        internal static byte[] Fpg_Report_Hourly_tw {
+            get {
+                object obj = ResourceManager.GetObject("Fpg_Report_Hourly_tw", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
         internal static System.Drawing.Bitmap fpg_report_sample {
@@ -300,6 +340,68 @@ namespace Foreshow.Reports.Install.Properties {
         internal static string FS_FPG_PerfHourly_Trial {
             get {
                 return ResourceManager.GetString("FS_FPG_PerfHourly_Trial", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///EXEC [dbo].[FS_FPG_PerfUsageDailyReport]
+        ///		@StartDate = &apos;2017/7/28&apos;
+        ///		--,@EndDate = &apos;2017/7/30&apos;
+        ///		,@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;
+        ///		--,@UserGroup=&apos;137&apos;
+        ///		--,@Servers = &apos;[ALL]&apos;
+        ///		,@Servers=&apos;RD-SQL01.FSRD.Foreshow&apos;
+        ///		,@FilterDisk = &apos;ALL&apos;
+        ///		--,@MemObject =&apos;Memory&apos;
+        ///		--,@MemCounter = &apos;PercentMemoryUsed&apos;
+        ///		,@Aggregation = &apos;Daily&apos;
+        ///		
+        ///*/		
+        ///
+        ///-- Da [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_FPG_PerfUsageDailyReport {
+            get {
+                return ResourceManager.GetString("FS_FPG_PerfUsageDailyReport", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
+        ///GO
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
+        ///-- =============================================
+        ///-- Author:		&lt;Foreshow,Slowhand&gt;
+        ////*
+        ///EXEC [dbo].[FS_FPG_PerfUsageHourlyReport]
+        ///		@StartDate = &apos;2017/10/9&apos;
+        ///		--,@EndDate = &apos;2017/7/30&apos;
+        ///		,@PerfHours = &apos;8,9,10,11,12,13,14,15,16,17,18&apos;
+        ///		--,@UserGroup=&apos;137&apos;
+        ///		--,@Servers = &apos;[ALL]&apos;
+        ///		,@Servers=&apos;RD-SQL01.FSRD.Foreshow&apos;
+        ///		,@FilterDisk = &apos;ALL&apos;
+        ///		--,@MemObject =&apos;Memory&apos;
+        ///		--,@MemCounter = &apos;PercentMemoryUsed&apos;
+        ///		,@Aggregation = &apos;Daily&apos;
+        ///		
+        ///*/		
+        ///
+        ///-- D [rest of string was truncated]&quot;;.
+        /// </summary>
+        internal static string FS_FPG_PerfUsageHourlyReport {
+            get {
+                return ResourceManager.GetString("FS_FPG_PerfUsageHourlyReport", resourceCulture);
             }
         }
         

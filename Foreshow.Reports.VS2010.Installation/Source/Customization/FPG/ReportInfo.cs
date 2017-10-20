@@ -482,6 +482,9 @@ namespace Foreshow.Reports.Install
             spName.Add("FS_FPG_PerfDaily");
             spName.Add("FS_FPG_PerfHourly");
             spName.Add("FS_FPG_PerfUsageReport");
+            spName.Add("FS_FPG_PerfUsageDailyReport");
+            spName.Add("FS_FPG_PerfUsageHourlyReport");
+
             return spName;
         }
 
@@ -701,9 +704,32 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
+                _myLogger.Add("Create /FPG/台北 Report.");
                 CreateLinkedReport("/FPG/台北", "/FPG/Fpg_Report_tw");
 
-                _myLogger.Add("Start install Report - Done");
+
+                _myLogger.Add("Install Daily Tw.");
+                rm.ReportDefinition = Resources.Fpg_Report_Daily_tw;
+                rm.ReportName = "Fpg_Report_Daily_tw";
+                rm.Reference = dataSource.Parent + "/" + dataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(rm);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+
+                _myLogger.Add("Install Hourly Tw.");
+                rm.ReportDefinition = Resources.Fpg_Report_Hourly_tw;
+                rm.ReportName = "Fpg_Report_Hourly_tw";
+                rm.Reference = dataSource.Parent + "/" + dataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(rm);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+                _myLogger.Add("install tw Report - Done");
                 _myLogger.AddLine();
             }
         }
@@ -857,7 +883,32 @@ namespace Foreshow.Reports.Install
                 }
 
                 CreateLinkedReport("/FPG/大陸", "/FPG/Fpg_Report_cn");
-                _myLogger.Add("Start install Report for cn - Done");
+
+
+
+                _myLogger.Add("Install Daily cn.");
+                rm.ReportDefinition = Resources.Fpg_Report_Daily_cn;
+                rm.ReportName = "Fpg_Report_Daily_cn";
+                rm.Reference = dataSource.Parent + "/" + dataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(rm);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+
+                _myLogger.Add("Install Hourly cn.");
+                rm.ReportDefinition = Resources.Fpg_Report_Hourly_cn;
+                rm.ReportName = "Fpg_Report_Hourly_cn";
+                rm.Reference = dataSource.Parent + "/" + dataSource.Name;
+                _installationStatus = reportingServiceHelper.DeployReport(rm);
+                if (!_installationStatus.Status)
+                {
+                    ErrorOperation(_installationStatus);
+                    return;
+                }
+
+                _myLogger.Add("install Report for cn - Done");
                 _myLogger.AddLine();
             }
         }
@@ -905,6 +956,8 @@ namespace Foreshow.Reports.Install
                 }
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageDailyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageHourlyReport);
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
                 if (!_installationStatus.Status)
@@ -973,6 +1026,8 @@ namespace Foreshow.Reports.Install
                 }
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageDailyReport);
+                sqlHelper.CreateStoreProcedure(Resources.FS_FPG_PerfUsageHourlyReport);
 
                 _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
                 if (!_installationStatus.Status)

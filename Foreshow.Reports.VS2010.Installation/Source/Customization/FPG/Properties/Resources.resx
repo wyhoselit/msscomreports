@@ -166,4 +166,22 @@
   <data name="TP_Main_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\tp_main_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="Fpg_Report_Daily_cn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fpg_report_daily_cn.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Fpg_Report_Daily_tw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fpg_report_daily_tw.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Fpg_Report_Hourly_cn" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fpg_report_hourly_cn.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="Fpg_Report_Hourly_tw" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fpg_report_hourly_tw.rdl;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </data>
+  <data name="FS_FPG_PerfUsageDailyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fs_fpg_perfusagedailyreport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_FPG_PerfUsageHourlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\fs_fpg_perfusagehourlyreport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
 </root>

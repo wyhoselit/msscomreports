@@ -113,6 +113,10 @@
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
     <None Include="Resources\Fpg_Report_cn.rdl" />
+    <None Include="Resources\Fpg_Report_Daily_cn.rdl" />
+    <None Include="Resources\Fpg_Report_Daily_tw.rdl" />
+    <None Include="Resources\Fpg_Report_Hourly_cn.rdl" />
+    <None Include="Resources\Fpg_Report_Hourly_tw.rdl" />
     <None Include="Resources\Fpg_Report_tw.rdl" />
   </ItemGroup>
   <ItemGroup>
@@ -141,6 +145,8 @@
     <Content Include="Resources\FS_FPG_PerfDaily.Trial.sql" />
     <Content Include="Resources\FS_FPG_PerfHourly.sql" />
     <Content Include="Resources\FS_FPG_PerfHourly.Trial.sql" />
+    <Content Include="Resources\FS_FPG_PerfUsageDailyReport.sql" />
+    <Content Include="Resources\FS_FPG_PerfUsageHourlyReport.sql" />
     <Content Include="Resources\FS_FPG_PerfUsageReport.sql" />
     <Content Include="Resources\img\FPG_Main_Sample.png" />
     <Content Include="Resources\img\fpg_report_sample.png" />

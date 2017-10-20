@@ -104,7 +104,7 @@ INNER JOIN
 and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_ParseText2Table_Unix(@CounterName,',')))
 and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_ParseText2Table_Unix(@ObjectName,',')) ) )
 where 
-(datetime >= @StartDate and datetime <= @EndDate) 
+( Dateadd(minute,@localZoneOffset , Datetime)  >= @StartDate and Dateadd(minute,@localZoneOffset , Datetime) < @EndDate) 
 
  SET @Error = @@ERROR
   
