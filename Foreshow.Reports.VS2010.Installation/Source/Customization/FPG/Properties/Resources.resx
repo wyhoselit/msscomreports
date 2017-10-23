@@ -154,9 +154,6 @@
   <data name="FPG_Main_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\fpg_main_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
-  <data name="Other_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\img\other_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
   <data name="TP_ERP_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\img\tp_erp_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -183,5 +180,14 @@
   </data>
   <data name="FS_FPG_PerfUsageHourlyReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\resources\fs_fpg_perfusagehourlyreport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="CN_ERP_Daily_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\cn_erp_daily_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CN_ERP_Hourly_Sample" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\cn_erp_hourly_sample.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="CN_ERP_Sample_Weekly" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\img\cn_erp_sample_weekly.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
 </root>

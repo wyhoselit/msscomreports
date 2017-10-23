@@ -148,9 +148,11 @@
     <Content Include="Resources\FS_FPG_PerfUsageDailyReport.sql" />
     <Content Include="Resources\FS_FPG_PerfUsageHourlyReport.sql" />
     <Content Include="Resources\FS_FPG_PerfUsageReport.sql" />
+    <Content Include="Resources\img\CN_ERP_Daily_Sample.png" />
+    <Content Include="Resources\img\CN_ERP_Hourly_Sample.png" />
+    <Content Include="Resources\img\CN_ERP_Sample_Weekly.png" />
     <Content Include="Resources\img\FPG_Main_Sample.png" />
     <Content Include="Resources\img\fpg_report_sample.png" />
-    <Content Include="Resources\img\Other_Sample.png" />
     <Content Include="Resources\img\TP_ERP_Sample.png" />
     <Content Include="Resources\img\TP_Mail_Sample.png" />
     <Content Include="Resources\img\TP_Main_Sample.png" />

@@ -63,6 +63,36 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap CN_ERP_Daily_Sample {
+            get {
+                object obj = ResourceManager.GetObject("CN_ERP_Daily_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CN_ERP_Hourly_Sample {
+            get {
+                object obj = ResourceManager.GetObject("CN_ERP_Hourly_Sample", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap CN_ERP_Sample_Weekly {
+            get {
+                object obj = ResourceManager.GetObject("CN_ERP_Sample_Weekly", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap FPG_Main_Sample {
             get {
                 object obj = ResourceManager.GetObject("FPG_Main_Sample", resourceCulture);
@@ -433,16 +463,6 @@ namespace Foreshow.Reports.Install.Properties {
         internal static string FS_FPG_PerfUsageReport {
             get {
                 return ResourceManager.GetString("FS_FPG_PerfUsageReport", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap Other_Sample {
-            get {
-                object obj = ResourceManager.GetObject("Other_Sample", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
