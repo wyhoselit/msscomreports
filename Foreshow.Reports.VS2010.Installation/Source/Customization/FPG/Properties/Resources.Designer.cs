@@ -63,29 +63,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap CN_ERP_Daily_Sample {
+        internal static System.Drawing.Bitmap Daily_Sample {
             get {
-                object obj = ResourceManager.GetObject("CN_ERP_Daily_Sample", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap CN_ERP_Hourly_Sample {
-            get {
-                object obj = ResourceManager.GetObject("CN_ERP_Hourly_Sample", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap CN_ERP_Sample_Weekly {
-            get {
-                object obj = ResourceManager.GetObject("CN_ERP_Sample_Weekly", resourceCulture);
+                object obj = ResourceManager.GetObject("Daily_Sample", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -147,16 +127,6 @@ namespace Foreshow.Reports.Install.Properties {
             get {
                 object obj = ResourceManager.GetObject("Fpg_Report_Hourly_tw", resourceCulture);
                 return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized resource of type System.Drawing.Bitmap.
-        /// </summary>
-        internal static System.Drawing.Bitmap fpg_report_sample {
-            get {
-                object obj = ResourceManager.GetObject("fpg_report_sample", resourceCulture);
-                return ((System.Drawing.Bitmap)(obj));
             }
         }
         
@@ -469,9 +439,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap TP_ERP_Sample {
+        internal static System.Drawing.Bitmap Hourly_Filter {
             get {
-                object obj = ResourceManager.GetObject("TP_ERP_Sample", resourceCulture);
+                object obj = ResourceManager.GetObject("Hourly_Filter", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
@@ -479,9 +449,9 @@ namespace Foreshow.Reports.Install.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap TP_Mail_Sample {
+        internal static System.Drawing.Bitmap Hourly_Sample {
             get {
-                object obj = ResourceManager.GetObject("TP_Mail_Sample", resourceCulture);
+                object obj = ResourceManager.GetObject("Hourly_Sample", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

@@ -40,8 +40,13 @@ set nocount on
   DECLARE @ExecError int
   
 	-- comment: sp_password 
-if @EndDate is null set @EndDate = GETDATE()
-
+if @EndDate is null 
+	begin set @EndDate =  CONVERT(DATETIME, CONVERT(varchar(11),GETDATE(), 111 ) + ' 23:59:59', 111)
+	end
+	Else
+	begin
+		set @EndDate = CONVERT(DATETIME, CONVERT(varchar(11),@EndDate, 111 ) + ' 23:59:59', 111)
+	end
 Declare @TimeZoneOffset int
 SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
 Declare @localZoneOffset int
@@ -101,7 +106,7 @@ INNER JOIN
 and (@CounterName is NULL OR countername in (select txt_value  from dbo.FS_FPG_ParseText2Table(@CounterName,',')))
 and (@ObjectName is NULL OR isnull(objectname,vME.DisplayName) in( (select txt_value  from dbo.FS_FPG_ParseText2Table(@ObjectName,',')) ) )
 where 
-( Dateadd(minute,@localZoneOffset , Datetime)  >= @StartDate and Dateadd(minute,@localZoneOffset , Datetime) < @EndDate) 
+( Dateadd(minute,@localZoneOffset , Datetime)  >= @StartDate and Dateadd(minute,@localZoneOffset , Datetime) <= @EndDate) 
 
  SET @Error = @@ERROR
   

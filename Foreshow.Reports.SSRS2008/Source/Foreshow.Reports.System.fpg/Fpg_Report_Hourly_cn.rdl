@@ -92,6 +92,10 @@
           <QueryParameter Name="@Servers">
             <Value>=Join(Parameters!Servers.Value,",")</Value>
           </QueryParameter>
+          <QueryParameter Name="@PerfHours">
+            <Value>=Join(Parameters!perfHours.Value,",")</Value>
+            <rd:UserDefined>true</rd:UserDefined>
+          </QueryParameter>
         </QueryParameters>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
@@ -143,6 +147,30 @@ Order by Name</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>
+    <DataSet Name="WorkHours">
+      <Fields>
+        <Field Name="val">
+          <DataField>val</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Label">
+          <DataField>Label</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText>with t as (
+select 0 x 
+union all 
+select x + 1
+from t
+where x &lt; 23)
+select [val]=x, [Label] = CAST(x AS nvarchar(2))+'H~'+ CAST(x+1 AS nvarchar(2)) +'H'
+from t</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
   </DataSets>
   <Body>
     <ReportItems>
@@ -168,7 +196,7 @@ Order by Name</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>= "日期: " &amp; Format(Fields!Datetime.Value,"MM/dd/yyyy")</Value>
+                                  <Value>=code.servercrop(Fields!TopHost.Value)</Value>
                                   <Style>
                                     <FontFamily>MingLiU</FontFamily>
                                     <FontSize>16pt</FontSize>
@@ -179,41 +207,9 @@ Order by Name</CommandText>
                             </Paragraph>
                           </Paragraphs>
                           <rd:DefaultName>Datetime</rd:DefaultName>
+                          <Left>0.00635in</Left>
                           <Height>0.3937in</Height>
                           <Width>3.64583in</Width>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
-                        <Textbox Name="Textbox35">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>= "時間: " &amp; Format(Fields!Datetime.Value,"HH:00") &amp;"~" &amp;  Format(DateAdd("h",1, Fields!Datetime.Value),"HH:00")</Value>
-                                  <Style>
-                                    <FontFamily>MingLiU</FontFamily>
-                                    <FontSize>13pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox25</rd:DefaultName>
-                          <Top>0.1437in</Top>
-                          <Left>7.26939in</Left>
-                          <Height>0.25in</Height>
-                          <Width>2.60417in</Width>
-                          <ZIndex>1</ZIndex>
                           <Style>
                             <Border>
                               <Style>None</Style>
@@ -238,7 +234,7 @@ Order by Name</CommandText>
               </TablixCells>
             </TablixRow>
             <TablixRow>
-              <Height>2.93442cm</Height>
+              <Height>2.16713cm</Height>
               <TablixCells>
                 <TablixCell>
                   <CellContents>
@@ -642,7 +638,7 @@ Order by Name</CommandText>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>主機名稱</Value>
+                                                <Value>時間</Value>
                                                 <Style>
                                                   <FontFamily>PMingLiU</FontFamily>
                                                   <FontWeight>Bold</FontWeight>
@@ -1308,7 +1304,7 @@ Order by Name</CommandText>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=iif(Fields!TopHost.Value = "","",RunningValue(Fields!TopLevelHostManagedEntityRowId.Value,CountDistinct,"DateGroup"))</Value>
+                                                <Value>=RowNumber("DateGroup")</Value>
                                                 <Style>
                                                   <FontFamily>Tahoma</FontFamily>
                                                 </Style>
@@ -1341,7 +1337,7 @@ Order by Name</CommandText>
                                           <Paragraph>
                                             <TextRuns>
                                               <TextRun>
-                                                <Value>=code.servercrop(Fields!TopHost.Value)</Value>
+                                                <Value>=iif(Fields!TopHost.Value ="","", Format(Fields!Datetime.Value,"yyyy/MM/dd ")  &amp; Format(Fields!Datetime.Value,"HH") &amp;"H")</Value>
                                                 <Style>
                                                   <FontFamily>Tahoma</FontFamily>
                                                 </Style>
@@ -2054,6 +2050,9 @@ Order by Name</CommandText>
                                     <Group Name="Details" />
                                     <SortExpressions>
                                       <SortExpression>
+                                        <Value>=Fields!Datetime.Value</Value>
+                                      </SortExpression>
+                                      <SortExpression>
                                         <Value>=Fields!DiskName.Value</Value>
                                       </SortExpression>
                                     </SortExpressions>
@@ -2068,7 +2067,7 @@ Order by Name</CommandText>
                               <Value>=Fields!TopHost.Value</Value>
                             </SortExpression>
                           </SortExpressions>
-                          <Top>1.05505cm</Top>
+                          <Top>0.10255cm</Top>
                           <Left>0cm</Left>
                           <Height>1.87937cm</Height>
                           <Width>24.9797cm</Width>
@@ -2083,38 +2082,6 @@ Order by Name</CommandText>
                             </Border>
                           </Style>
                         </Tablix>
-                        <Textbox Name="Textbox25">
-                          <CanGrow>true</CanGrow>
-                          <KeepTogether>true</KeepTogether>
-                          <Paragraphs>
-                            <Paragraph>
-                              <TextRuns>
-                                <TextRun>
-                                  <Value>="小計: " &amp;CountDistinct(Fields!TopLevelHostManagedEntityRowId.Value, "DateGroup")</Value>
-                                  <Style>
-                                    <FontFamily>MingLiU</FontFamily>
-                                    <FontSize>13pt</FontSize>
-                                  </Style>
-                                </TextRun>
-                              </TextRuns>
-                              <Style />
-                            </Paragraph>
-                          </Paragraphs>
-                          <rd:DefaultName>Textbox25</rd:DefaultName>
-                          <Top>0.09593in</Top>
-                          <Height>0.25in</Height>
-                          <Width>2.60417in</Width>
-                          <ZIndex>1</ZIndex>
-                          <Style>
-                            <Border>
-                              <Style>None</Style>
-                            </Border>
-                            <PaddingLeft>2pt</PaddingLeft>
-                            <PaddingRight>2pt</PaddingRight>
-                            <PaddingTop>2pt</PaddingTop>
-                            <PaddingBottom>2pt</PaddingBottom>
-                          </Style>
-                        </Textbox>
                       </ReportItems>
                       <KeepTogether>true</KeepTogether>
                       <Style>
@@ -2139,7 +2106,7 @@ Order by Name</CommandText>
             <TablixMember>
               <Group Name="DateGroup">
                 <GroupExpressions>
-                  <GroupExpression>=Fields!Datetime.Value</GroupExpression>
+                  <GroupExpression>=Fields!TopLevelHostManagedEntityRowId.Value</GroupExpression>
                 </GroupExpressions>
                 <PageBreak>
                   <BreakLocation>Between</BreakLocation>
@@ -2156,7 +2123,7 @@ Order by Name</CommandText>
         <DataSetName>PerformanceData</DataSetName>
         <Top>0.31141cm</Top>
         <Left>0cm</Left>
-        <Height>3.93442cm</Height>
+        <Height>3.16713cm</Height>
         <Width>25.07884cm</Width>
         <Style>
           <Border>
@@ -2165,23 +2132,36 @@ Order by Name</CommandText>
         </Style>
       </Tablix>
     </ReportItems>
-    <Height>1.67159in</Height>
+    <Height>1.43201in</Height>
     <Style />
   </Body>
   <ReportParameters>
     <ReportParameter Name="StartDate">
       <DataType>DateTime</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>=today().AddDays(-1)</Value>
-        </Values>
-      </DefaultValue>
       <Prompt> 開始日期</Prompt>
     </ReportParameter>
     <ReportParameter Name="EndDate">
       <DataType>DateTime</DataType>
       <Nullable>true</Nullable>
       <Prompt>結束日期</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="perfHours">
+      <DataType>String</DataType>
+      <DefaultValue>
+        <DataSetReference>
+          <DataSetName>WorkHours</DataSetName>
+          <ValueField>val</ValueField>
+        </DataSetReference>
+      </DefaultValue>
+      <Prompt>使用率時段</Prompt>
+      <ValidValues>
+        <DataSetReference>
+          <DataSetName>WorkHours</DataSetName>
+          <ValueField>val</ValueField>
+          <LabelField>Label</LabelField>
+        </DataSetReference>
+      </ValidValues>
+      <MultiValue>true</MultiValue>
     </ReportParameter>
     <ReportParameter Name="UserGroup">
       <DataType>String</DataType>
@@ -2317,339 +2297,10 @@ End Function
   <Width>9.87356in</Width>
   <Page>
     <PageHeader>
-      <Height>0.84042in</Height>
+      <Height>0.85084in</Height>
       <PrintOnFirstPage>true</PrintOnFirstPage>
       <PrintOnLastPage>true</PrintOnLastPage>
       <ReportItems>
-        <Rectangle Name="rectangle6">
-          <ReportItems>
-            <Textbox Name="textbox37">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>週報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today().AddDays(-7)</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>week</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Top>0.01042in</Top>
-              <Left>4.18373cm</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="week", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="textbox36">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>月報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today().AddMonths(-1)</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>month</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Top>0.01042in</Top>
-              <Left>2.14845cm</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <ZIndex>1</ZIndex>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="month", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="textbox34">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>年報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today().AddYears(-1)</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>year</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Top>0.01042in</Top>
-              <Left>0.05845in</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <ZIndex>2</ZIndex>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="year", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="textbox38">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>日報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_Daily_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today.adddays(-1)</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>daily</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Top>0.01042in</Top>
-              <Left>6.21901cm</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <ZIndex>3</ZIndex>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="daily", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-            <Textbox Name="textbox39">
-              <CanGrow>true</CanGrow>
-              <KeepTogether>true</KeepTogether>
-              <Paragraphs>
-                <Paragraph>
-                  <TextRuns>
-                    <TextRun>
-                      <Value>時報</Value>
-                      <Style>
-                        <FontFamily>新細明體</FontFamily>
-                        <FontSize>14pt</FontSize>
-                        <FontWeight>Bold</FontWeight>
-                      </Style>
-                    </TextRun>
-                  </TextRuns>
-                  <Style>
-                    <TextAlign>Center</TextAlign>
-                  </Style>
-                </Paragraph>
-              </Paragraphs>
-              <ActionInfo>
-                <Actions>
-                  <Action>
-                    <Drillthrough>
-                      <ReportName>Fpg_Report_Hourly_tw</ReportName>
-                      <Parameters>
-                        <Parameter Name="StartDate">
-                          <Value>=today.adddays(-1)</Value>
-                        </Parameter>
-                        <Parameter Name="UserGroup">
-                          <Value>=Parameters!UserGroup.Value</Value>
-                        </Parameter>
-                        <Parameter Name="Servers">
-                          <Value>=Parameters!Servers.Value</Value>
-                        </Parameter>
-                        <Parameter Name="showType">
-                          <Value>=Parameters!showType.Value</Value>
-                        </Parameter>
-                        <Parameter Name="reporttype">
-                          <Value>hourly</Value>
-                        </Parameter>
-                      </Parameters>
-                    </Drillthrough>
-                  </Action>
-                </Actions>
-              </ActionInfo>
-              <Top>0.01042in</Top>
-              <Left>8.21901cm</Left>
-              <Height>0.88492cm</Height>
-              <Width>2cm</Width>
-              <ZIndex>4</ZIndex>
-              <Style>
-                <Border>
-                  <Color>Silver</Color>
-                  <Style>Solid</Style>
-                </Border>
-                <BackgroundColor>=iif( Parameters!reporttype.Value ="hourly", "White", "LightGrey")</BackgroundColor>
-                <VerticalAlign>Bottom</VerticalAlign>
-                <PaddingLeft>2pt</PaddingLeft>
-                <PaddingRight>2pt</PaddingRight>
-                <PaddingTop>2pt</PaddingTop>
-                <PaddingBottom>2pt</PaddingBottom>
-              </Style>
-            </Textbox>
-          </ReportItems>
-          <DataElementOutput>ContentsOnly</DataElementOutput>
-          <Top>0.01186cm</Top>
-          <Left>14.46941cm</Left>
-          <Height>1cm</Height>
-          <Width>10.27329cm</Width>
-          <Style />
-        </Rectangle>
         <Textbox Name="textbox17">
           <CanGrow>true</CanGrow>
           <KeepTogether>true</KeepTogether>
@@ -2657,7 +2308,7 @@ End Function
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>=Parameters!UserGroup.Label + "伺服器效能"</Value>
+                  <Value>=Parameters!UserGroup.Label + "伺服器效能 ("&amp; Parameters!reporttype.Label &amp;")"</Value>
                   <Style>
                     <FontFamily>DFKai-SB</FontFamily>
                     <FontSize>24pt</FontSize>
@@ -2671,11 +2322,10 @@ End Function
             </Paragraph>
           </Paragraphs>
           <rd:DefaultName>textbox17</rd:DefaultName>
-          <Top>0cm</Top>
+          <Top>0.02647cm</Top>
           <Left>0.00635in</Left>
           <Height>1.25cm</Height>
           <Width>13.57875cm</Width>
-          <ZIndex>1</ZIndex>
           <Style>
             <PaddingLeft>2pt</PaddingLeft>
             <PaddingRight>2pt</PaddingRight>
@@ -2751,11 +2401,11 @@ End Function
             </Textbox>
           </ReportItems>
           <KeepTogether>true</KeepTogether>
-          <Top>0.5175in</Top>
+          <Top>0.52792in</Top>
           <Left>0.00635in</Left>
           <Height>0.32292in</Height>
           <Width>9.83453in</Width>
-          <ZIndex>2</ZIndex>
+          <ZIndex>1</ZIndex>
           <Style>
             <Border>
               <Style>None</Style>

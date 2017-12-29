@@ -704,9 +704,8 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
-                _myLogger.Add("Create /FPG/台北 Report.");
-                CreateLinkedReport("/FPG/台北", "/FPG/Fpg_Report_tw");
 
+                _myLogger.Add("Create /FPG/台北 Report.");
 
                 _myLogger.Add("Install Daily Tw.");
                 rm.ReportDefinition = Resources.Fpg_Report_Daily_tw;
@@ -729,12 +728,29 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
+                CreateLinkedReport("/FPG/台北", "/FPG/Fpg_Report_tw", "/FPG/Fpg_Report_Daily_tw", "/FPG/Fpg_Report_Hourly_tw");
+
                 _myLogger.Add("install tw Report - Done");
                 _myLogger.AddLine();
             }
         }
+        private void CreateLinkedReport(LinkedReport linkedReport)
+        {
 
-        private void CreateLinkedReport(string parent = "/FPG/台北", string link = "/FPG/Fpg_Report_tw")
+            IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(GetRSsetting());
+            _installationStatus = reportingServiceHelper.CreateLinkedReport(linkedReport);
+
+            if (!_installationStatus.Status)
+            {
+                ErrorOperation(_installationStatus);
+                //return;
+            }
+        }
+
+        private void CreateLinkedReport(string parent = "/FPG/台北"
+                                        , string link = "/FPG/Fpg_Report_tw"
+                                        , string dailyLink = "/FPG/Fpg_Report_Daily_tw"
+                                        , string hourlyLink = "/FPG/Fpg_Report_Hourly_tw")
         {
             if (_installationStatus.Status)
             {
@@ -745,9 +761,21 @@ namespace Foreshow.Reports.Install
 
                 IReportingServiceHelper reportingServiceHelper = new ReportingServiceHelper(GetRSsetting());
 
-                var linkReport = new LinkedReport();
-                linkReport.Link = link;
-                linkReport.Parent = parent;
+                var linkReport = new LinkedReport
+                    {
+                        Link = link,
+                        Parent = parent
+                    };
+                var dailyReport = new LinkedReport
+                    {
+                        Link = dailyLink,
+                        Parent = parent
+                    };
+                var hourlyReport = new LinkedReport
+                    {
+                        Link = hourlyLink,
+                        Parent = parent
+                    };
                 //https://blogs.msdn.microsoft.com/sqlforum/2010/12/21/faq-how-do-i-pass-a-multi-value-parameter-into-a-report-with-sql-server-reporting-services-ssrs-web-services-api/
                 var prop = new Property();
                 prop.Name = "Description";
@@ -757,84 +785,119 @@ namespace Foreshow.Reports.Install
                 parameter.Prompt = "作業分類";
                 parameter.PromptUser = true;
                 parameter.PromptUserSpecified = true;
-                //E-Business_FSDashboard
-                prop.Value = "對外網站";
-                linkReport.Report = "對外網站";
-                linkReport.Properties = new []{prop};
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "E-Business_FSDashboard" };
-                linkReport.Parameters = new[] {parameter};
 
-                _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
+                //E-Business_FSDashboard
+                linkReport.Parameters = new[] { parameter };
+                prop.Value = "對外網站(年月週報)";
+                linkReport.Report = "對外網站(年月週報)";
+                linkReport.Properties = new []{prop};
+                CreateLinkedReport(linkReport);
 
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    //return;
-                }
+
+                dailyReport.Parameters = new[] { parameter };
+                prop.Value = "對外網站(日報)";
+                dailyReport.Report = "對外網站(日報)";
+                dailyReport.Properties = new[] { prop };
+                CreateLinkedReport(dailyReport);
+
+
+                hourlyReport.Parameters = new[] { parameter };
+                prop.Value = "對外網站(日報)";
+                hourlyReport.Report = "對外網站(時報)";
+                hourlyReport.Properties = new[] { prop };
+                CreateLinkedReport(hourlyReport);
+
                 //OA
-                prop.Value = "OA作業";
-                linkReport.Report = "OA作業";
-                linkReport.Properties = new[] { prop };
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "Notes_FSDashboard" };
+                
                 linkReport.Parameters = new[] { parameter };
+                prop.Value = "OA作業(年月週報)";
+                linkReport.Report = "OA作業(年月週報)";
+                linkReport.Properties = new[] { prop };
+                CreateLinkedReport(linkReport);
 
-                _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
+                dailyReport.Parameters = new[] { parameter };
+                prop.Value = "OA作業(日報)";
+                dailyReport.Report = "OA作業(日報)";
+                dailyReport.Properties = new[] { prop };
+                CreateLinkedReport(dailyReport);
 
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    //return;
-                }
+
+                hourlyReport.Parameters = new[] { parameter };
+                prop.Value = "OA作業(日報)";
+                hourlyReport.Report = "OA作業(時報)";
+                hourlyReport.Properties = new[] { prop };
+                CreateLinkedReport(hourlyReport);
 
                 //郵件作業
-                prop.Value = "郵件作業";
-                linkReport.Report = "郵件作業";
-                linkReport.Properties = new[] { prop };
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "Exchange_FSDashboard" };
+
+                prop.Value = "郵件作業(年月週報)";
+                linkReport.Report = "郵件作業(年月週報)";
+                linkReport.Properties = new[] { prop };
                 linkReport.Parameters = new[] { parameter };
+                CreateLinkedReport(linkReport);
 
-                _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
+                dailyReport.Parameters = new[] { parameter };
+                prop.Value = "郵件作業(日報)";
+                dailyReport.Report = "郵件作業(日報)";
+                dailyReport.Properties = new[] { prop };
+                CreateLinkedReport(dailyReport);
 
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    //return;
-                }
+
+                hourlyReport.Parameters = new[] { parameter };
+                prop.Value = "郵件作業(日報)";
+                hourlyReport.Report = "郵件作業(時報)";
+                hourlyReport.Properties = new[] { prop };
+                CreateLinkedReport(hourlyReport);
 
                 //ERP作業
-                prop.Value = "ERP作業";
-                linkReport.Report = "ERP作業";
-                linkReport.Properties = new[] { prop };
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "ERP_FSDashboard" };
+                prop.Value = "ERP作業(年月週報)";
+                linkReport.Report = "ERP作業(年月週報)";
+                linkReport.Properties = new[] { prop };
                 linkReport.Parameters = new[] { parameter };
+                CreateLinkedReport(linkReport);
 
-                _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
+                dailyReport.Parameters = new[] { parameter };
+                prop.Value = "ERP作業(日報)";
+                dailyReport.Report = "ERP作業(日報)";
+                dailyReport.Properties = new[] { prop };
+                CreateLinkedReport(dailyReport);
 
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    //return;
-                }
+
+                hourlyReport.Parameters = new[] { parameter };
+                prop.Value = "ERP作業(日報)";
+                hourlyReport.Report = "ERP作業(時報)";
+                hourlyReport.Properties = new[] { prop };
+                CreateLinkedReport(hourlyReport);
 
                 //對外網站
-                prop.Value = "搜尋平台";
-                linkReport.Report = "搜尋平台";
-                linkReport.Properties = new[] { prop };
                 //set Default Parameter
                 parameter.DefaultValues = new[] { "TPEIS_FADashboard" };
+                prop.Value = "搜尋平台(年月週報)";
+                linkReport.Report = "搜尋平台(年月週報)";
+                linkReport.Properties = new[] { prop };
                 linkReport.Parameters = new[] { parameter };
+                CreateLinkedReport(linkReport);
 
-                _installationStatus = reportingServiceHelper.CreateLinkedReport(linkReport);
+                dailyReport.Parameters = new[] { parameter };
+                prop.Value = "搜尋平台(日報)";
+                dailyReport.Report = "搜尋平台(日報)";
+                dailyReport.Properties = new[] { prop };
+                CreateLinkedReport(dailyReport);
 
-                if (!_installationStatus.Status)
-                {
-                    ErrorOperation(_installationStatus);
-                    //return;
-                }
+
+                hourlyReport.Parameters = new[] { parameter };
+                prop.Value = "搜尋平台(日報)";
+                hourlyReport.Report = "搜尋平台(時報)";
+                hourlyReport.Properties = new[] { prop };
+                CreateLinkedReport(hourlyReport);
             }
         }
 
@@ -882,8 +945,6 @@ namespace Foreshow.Reports.Install
                     return;
                 }
 
-                CreateLinkedReport("/FPG/大陸", "/FPG/Fpg_Report_cn");
-
 
 
                 _myLogger.Add("Install Daily cn.");
@@ -907,6 +968,9 @@ namespace Foreshow.Reports.Install
                     ErrorOperation(_installationStatus);
                     return;
                 }
+
+
+                CreateLinkedReport("/FPG/大陸", "/FPG/Fpg_Report_cn", "/FPG/Fpg_Report_Daily_cn", "/FPG/Fpg_Report_Hourly_cn");
 
                 _myLogger.Add("install Report for cn - Done");
                 _myLogger.AddLine();

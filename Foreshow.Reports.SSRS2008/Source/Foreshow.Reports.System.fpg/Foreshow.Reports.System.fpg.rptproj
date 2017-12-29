@@ -9,24 +9,36 @@
   </DataSources>
   <Reports>
     <ProjectItem>
-      <Name>Fpg_Report_cn.rdl</Name>
-      <FullPath>Fpg_Report_cn.rdl</FullPath>
+      <Name>Fpg_Report_Daily_cn.d.rdl</Name>
+      <FullPath>Fpg_Report_Daily_cn.d.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Fpg_Report_tw.rdl</Name>
-      <FullPath>Fpg_Report_tw.rdl</FullPath>
+      <Name>Fpg_Report_Daily_tw.rdl</Name>
+      <FullPath>Fpg_Report_Daily_tw.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Fpg_Report_Daily_cn.rdl</Name>
-      <FullPath>Fpg_Report_Daily_cn.rdl</FullPath>
+      <Name>Fpg_Report_Hourly_cn.d.rdl</Name>
+      <FullPath>Fpg_Report_Hourly_cn.d.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
       <Name>Fpg_Report_Hourly_tw.rdl</Name>
       <FullPath>Fpg_Report_Hourly_tw.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Fpg_Report_Daily_tw.rdl</Name>
-      <FullPath>Fpg_Report_Daily_tw.rdl</FullPath>
+      <Name>Fpg_Report_Hourly_tw_byHour.rdl</Name>
+      <FullPath>Fpg_Report_Hourly_tw_byHour.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Fpg_Report_tw.rdl</Name>
+      <FullPath>Fpg_Report_tw.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Fpg_Report_cn.rdl</Name>
+      <FullPath>Fpg_Report_cn.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Fpg_Report_Daily_cn.rdl</Name>
+      <FullPath>Fpg_Report_Daily_cn.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
       <Name>Fpg_Report_Hourly_cn.rdl</Name>

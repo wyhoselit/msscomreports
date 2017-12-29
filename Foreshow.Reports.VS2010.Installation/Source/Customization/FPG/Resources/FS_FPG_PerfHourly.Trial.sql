@@ -49,7 +49,13 @@ set nocount on
   
   
 	-- comment: sp_password 
-if @EndDate is null set @EndDate = GETDATE()
+  if @EndDate is null 
+	begin set @EndDate =  CONVERT(DATETIME, CONVERT(varchar(11),GETDATE(), 111 ) + ' 23:59:59', 111)
+	end
+	Else
+	begin
+		set @EndDate = CONVERT(DATETIME, CONVERT(varchar(11),@EndDate, 111 ) + ' 23:59:59', 111)
+	end
 
 Declare @TimeZoneOffset int
 SELECT @TimeZoneOffset = DATEDIFF(MINUTE,GetDate(),GetUTCDate());
