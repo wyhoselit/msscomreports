@@ -195,6 +195,9 @@ namespace Foreshow.Reports.Install
         {
             ProcessRunning();
 
+            //reset _installationStatus;
+            _installationStatus = new OperationStatus();
+
             string header = "安裝 Foreshow 客制報表？";
             string message = "tw DB:\t\t" + DBServer.Text
                              + "\ntw Database:\t" + DB.Text

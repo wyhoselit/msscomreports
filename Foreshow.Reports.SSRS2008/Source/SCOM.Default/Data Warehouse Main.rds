@@ -3,7 +3,7 @@
   <Name>Data Warehouse Main</Name>
   <ConnectionProperties>
     <Extension>SQL</Extension>
-    <ConnectString>Data Source=10.0.0.129;Initial Catalog=OperationsManagerDW</ConnectString>
+    <ConnectString>Data Source=10.2.10.26;Initial Catalog=OperationsManagerDW</ConnectString>
   </ConnectionProperties>
   <DataSourceID>91ae15c9-414c-4633-a30d-fefd8c9a8872</DataSourceID>
 </RptDataSource>

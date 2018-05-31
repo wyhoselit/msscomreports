@@ -15,14 +15,26 @@
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
           <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
         </ConnectionNode>
+        <ConnectionNode Name="10.2.10.26:scomadmin">
+          <Created>2018-05-28T11:51:50.859625+08:00</Created>
+          <Type>SQL</Type>
+          <Server>10.2.10.26</Server>
+          <UserName>scomadmin</UserName>
+          <Authentication>SQL</Authentication>
+          <InitialDB>OperationsManagerDW</InitialDB>
+          <LoginTimeout>15</LoginTimeout>
+          <ExecutionTimeout>0</ExecutionTimeout>
+          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
+          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
+        </ConnectionNode>
       </Items>
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="SCOM.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>SCOM.sql</FullPath>
         </FileNode>
         <FileNode Name="Rule.sql">
@@ -32,9 +44,9 @@
           <FullPath>Rule.sql</FullPath>
         </FileNode>
         <FileNode Name="Performance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>Performance.sql</FullPath>
         </FileNode>
         <FileNode Name="SCOM.Maintenance.sql">
@@ -49,10 +61,16 @@
           <AssociatedConnUserName />
           <FullPath>SCOM.Maintenance.DW.sql</FullPath>
         </FileNode>
+        <FileNode Name="Computer_Database_list.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>Computer_Database_list.sql</FullPath>
+        </FileNode>
         <FileNode Name="Server.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>Server.sql</FullPath>
         </FileNode>
       </Items>

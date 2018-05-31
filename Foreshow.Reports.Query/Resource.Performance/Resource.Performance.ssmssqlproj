@@ -74,15 +74,15 @@
           <FullPath>FS_SRP_PerfUsageReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_GetComputerList.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRP_GetComputerList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_TracePerf.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRP_TracePerf.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRP_SystemAnalysisReport.sql">
