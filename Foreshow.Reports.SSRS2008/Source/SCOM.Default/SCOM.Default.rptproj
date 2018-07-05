@@ -9,6 +9,18 @@
   </DataSources>
   <Reports>
     <ProjectItem>
+      <Name>Application Failure Analysis.rdl</Name>
+      <FullPath>Application Failure Analysis.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Microsoft.SystemCenter.DataWarehouse.Report.Alert.rdl</Name>
+      <FullPath>Microsoft.SystemCenter.DataWarehouse.Report.Alert.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Microsoft.SystemCenter.DataWarehouse.Report.AlertDetail.rdl</Name>
+      <FullPath>Microsoft.SystemCenter.DataWarehouse.Report.AlertDetail.rdl</FullPath>
+    </ProjectItem>
+    <ProjectItem>
       <Name>Microsoft.SystemCenter.DataWarehouse.Report.Performance.rdl</Name>
       <FullPath>Microsoft.SystemCenter.DataWarehouse.Report.Performance.rdl</FullPath>
     </ProjectItem>
@@ -37,8 +49,8 @@
       <FullPath>MicrosoftSystemCenterDataWarehouseReportPerformanceDetail.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Application Failure Analysis.rdl</Name>
-      <FullPath>Application Failure Analysis.rdl</FullPath>
+      <Name>Report.Alert.TWM.rdl</Name>
+      <FullPath>Report.Alert.TWM.rdl</FullPath>
     </ProjectItem>
   </Reports>
   <Configurations>

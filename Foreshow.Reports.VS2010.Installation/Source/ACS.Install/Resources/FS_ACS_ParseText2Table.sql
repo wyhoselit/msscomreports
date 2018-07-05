@@ -108,7 +108,7 @@ GO
 
 
 
-GRANT SELECT ON dbo.[FS_ACS_ParseText2Table] TO OpsMgrReader
+GRANT SELECT ON dbo.[FS_ACS_ParseText2Table] TO AdtServer
 GO
 
 

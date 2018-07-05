@@ -42,10 +42,6 @@
       <FullPath>Foreshow.Reports.System.Resource.Usage.Monthly.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.TWMDCMS.rdl</Name>
-      <FullPath>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.TWMDCMS.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
       <Name>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</Name>
       <FullPath>Foreshow.Reports.System.Resource.Usage.PerfUsageReport.rdl</FullPath>
     </ProjectItem>

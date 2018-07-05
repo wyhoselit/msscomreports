@@ -38,10 +38,6 @@
       <FullPath>Foreshow.Reports.ACS.Domain.User.LoginLogout.Audit.rdl</FullPath>
     </ProjectItem>
     <ProjectItem>
-      <Name>Foreshow.Reports.ACS.Files.ACCESS.Audit - Copy.rdl</Name>
-      <FullPath>Foreshow.Reports.ACS.Files.ACCESS.Audit - Copy.rdl</FullPath>
-    </ProjectItem>
-    <ProjectItem>
       <Name>Foreshow.Reports.ACS.Files.ACCESS.Audit.rdl</Name>
       <FullPath>Foreshow.Reports.ACS.Files.ACCESS.Audit.rdl</FullPath>
     </ProjectItem>

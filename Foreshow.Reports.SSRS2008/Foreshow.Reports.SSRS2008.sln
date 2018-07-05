@@ -55,6 +55,12 @@ Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.NetIQ.Reports", "S
 EndProject
 Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.System.fpg", "Source\Foreshow.Reports.System.fpg\Foreshow.Reports.System.fpg.rptproj", "{1B30B293-AAE4-4D26-A12A-938EAAE284EC}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "TWM", "TWM", "{B5CEA6CA-FE34-4C3A-BBEA-EFBFAC8548AB}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.Twm.ACS.dcms", "Source\TWM\Foreshow.Reports.Twm.ACS.dcms\Foreshow.Reports.Twm.ACS.dcms.rptproj", "{41243167-9444-4CC2-8B0A-BCC677748D3E}"
+EndProject
+Project("{F14B399A-7131-4C87-9E4B-1186C45EF12D}") = "Foreshow.Reports.Twm.dcms", "Source\TWM\Foreshow.Reports.Twm.dcms\Foreshow.Reports.Twm.dcms.rptproj", "{99F31E61-751B-4050-8D62-1E385E5B40FD}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Default = Debug|Default
@@ -261,6 +267,28 @@ Global
 		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.ActiveCfg = Release
 		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.Build.0 = Release
 		{1B30B293-AAE4-4D26-A12A-938EAAE284EC}.Release|Default.Deploy.0 = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Debug|Default.ActiveCfg = DebugLocal
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Debug|Default.Build.0 = DebugLocal
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.DebugLocal|Default.Build.0 = DebugLocal
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Production|Default.ActiveCfg = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Production|Default.Build.0 = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Production|Default.Deploy.0 = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Release|Default.ActiveCfg = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Release|Default.Build.0 = Release
+		{41243167-9444-4CC2-8B0A-BCC677748D3E}.Release|Default.Deploy.0 = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Debug|Default.ActiveCfg = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Debug|Default.Build.0 = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Debug|Default.Deploy.0 = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.DebugLocal|Default.ActiveCfg = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.DebugLocal|Default.Build.0 = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.DebugLocal|Default.Deploy.0 = DebugLocal
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Production|Default.ActiveCfg = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Production|Default.Build.0 = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Production|Default.Deploy.0 = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Release|Default.ActiveCfg = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Release|Default.Build.0 = Release
+		{99F31E61-751B-4050-8D62-1E385E5B40FD}.Release|Default.Deploy.0 = Release
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -284,5 +312,7 @@ Global
 		{07E97CF7-3133-4053-8941-46EBB9A55B65} = {C3FCF805-ADF1-4112-8339-2F13C8E90D4D}
 		{ED4C44DC-ADD9-4C3A-BC09-FAD5CAC4E688} = {174177F8-E4FE-4E05-98FC-D2F14BAA49BF}
 		{607649F5-6FE1-4A10-BE3C-D97399428CB6} = {86C68831-985C-4366-9844-FC482FC77F5B}
+		{41243167-9444-4CC2-8B0A-BCC677748D3E} = {B5CEA6CA-FE34-4C3A-BBEA-EFBFAC8548AB}
+		{99F31E61-751B-4050-8D62-1E385E5B40FD} = {B5CEA6CA-FE34-4C3A-BBEA-EFBFAC8548AB}
 	EndGlobalSection
 EndGlobal

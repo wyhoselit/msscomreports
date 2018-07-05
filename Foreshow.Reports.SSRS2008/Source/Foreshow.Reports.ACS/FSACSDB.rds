@@ -3,7 +3,7 @@
   <Name>FSACSDB</Name>
   <ConnectionProperties>
     <Extension>SQL</Extension>
-    <ConnectString>Data Source=10.2.5.15;Initial Catalog=OperationsManagerAC.File</ConnectString>
+    <ConnectString>Data Source=10.2.10.26;Initial Catalog=OperationsManagerAC</ConnectString>
   </ConnectionProperties>
   <DataSourceID>29f80181-7bfb-4dc4-a241-c8c251ee8496</DataSourceID>
 </RptDataSource>
