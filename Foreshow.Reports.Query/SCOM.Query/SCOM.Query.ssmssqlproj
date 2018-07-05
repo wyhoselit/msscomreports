@@ -3,11 +3,11 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.10.20:sa">
-          <Created>2017-02-10T16:02:40.133789+08:00</Created>
+        <ConnectionNode Name="10.2.10.26:scomadmin">
+          <Created>2018-05-31T12:38:22.1153359+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.10.20</Server>
-          <UserName>sa</UserName>
+          <Server>10.2.10.26</Server>
+          <UserName>scomadmin</UserName>
           <Authentication>SQL</Authentication>
           <InitialDB>OperationsManagerDW</InitialDB>
           <LoginTimeout>15</LoginTimeout>
@@ -19,10 +19,22 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="AlertReport.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>AlertReport.sql</FullPath>
+        </FileNode>
+        <FileNode Name="Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet.sql</FullPath>
+        </FileNode>
         <FileNode Name="SCOM.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>SCOM.sql</FullPath>
         </FileNode>
         <FileNode Name="Rule.sql">
@@ -32,9 +44,9 @@
           <FullPath>Rule.sql</FullPath>
         </FileNode>
         <FileNode Name="Performance.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>Performance.sql</FullPath>
         </FileNode>
         <FileNode Name="SCOM.Maintenance.sql">
@@ -48,6 +60,12 @@
           <AssociatedConnSrvName />
           <AssociatedConnUserName />
           <FullPath>SCOM.Maintenance.DW.sql</FullPath>
+        </FileNode>
+        <FileNode Name="AlertReport_DCMS.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>AlertReport_DCMS.sql</FullPath>
         </FileNode>
         <FileNode Name="Server.sql">
           <AssociatedConnectionMoniker />

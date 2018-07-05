@@ -3,11 +3,11 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.10.20:sa">
-          <Created>2017-02-10T15:55:07.3183593+08:00</Created>
+        <ConnectionNode Name="10.2.10.26:scomadmin">
+          <Created>2018-06-13T11:54:05.4788438+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.10.20</Server>
-          <UserName>sa</UserName>
+          <Server>10.2.10.26</Server>
+          <UserName>scomadmin</UserName>
           <Authentication>SQL</Authentication>
           <InitialDB>OperationsManagerDW</InitialDB>
           <LoginTimeout>15</LoginTimeout>
@@ -20,75 +20,75 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="FS_SPTC_GETDATE.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SPTC_GETDATE.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetCPUInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SPTC_GetCPUInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetGroupList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetLDInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SPTC_GetLDInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetMEMInfo.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_GetMEMInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_ParseText2Table.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SPTC_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_PerfDaily.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_PerfDaily_Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_PerfDaily_Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_CPUReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_CPUReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_DISKReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_DISKReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_MEMReport.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_MEMReport.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SPTC_GetComputerList.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SPTC_GetComputerList.sql</FullPath>
         </FileNode>
       </Items>

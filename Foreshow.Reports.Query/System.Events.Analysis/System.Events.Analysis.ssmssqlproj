@@ -3,37 +3,13 @@
   <Items>
     <LogicalFolder Name="Connections" Type="2" Sorted="true">
       <Items>
-        <ConnectionNode Name="10.2.10.20:sa">
-          <Created>2017-05-16T14:03:37.4181015+08:00</Created>
+        <ConnectionNode Name="10.2.10.26:scomadmin">
+          <Created>2018-05-31T14:28:12.921+08:00</Created>
           <Type>SQL</Type>
-          <Server>10.2.10.20</Server>
-          <UserName>sa</UserName>
+          <Server>10.2.10.26</Server>
+          <UserName>scomadmin</UserName>
           <Authentication>SQL</Authentication>
           <InitialDB>OperationsManagerDW</InitialDB>
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.20.13:sa">
-          <Created>2017-05-12T11:20:10.3574844+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.20.13</Server>
-          <UserName>sa</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB>OperationsManagerDW</InitialDB>
-          <LoginTimeout>15</LoginTimeout>
-          <ExecutionTimeout>0</ExecutionTimeout>
-          <ConnectionProtocol>NotSpecified</ConnectionProtocol>
-          <ApplicationName>Microsoft SQL Server Management Studio - Query</ApplicationName>
-        </ConnectionNode>
-        <ConnectionNode Name="10.2.20.13:scomreport">
-          <Created>2017-05-17T12:41:26.3042735+08:00</Created>
-          <Type>SQL</Type>
-          <Server>10.2.20.13</Server>
-          <UserName>scomreport</UserName>
-          <Authentication>SQL</Authentication>
-          <InitialDB />
           <LoginTimeout>15</LoginTimeout>
           <ExecutionTimeout>0</ExecutionTimeout>
           <ConnectionProtocol>NotSpecified</ConnectionProtocol>
@@ -44,21 +20,21 @@
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
         <FileNode Name="FS_SEA_4776.dev.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SEA_4776.dev.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EVENTS.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.20.13:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.20.13</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SEA_EVENTS.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EVENTS_Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SEA_EVENTS_Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_ParseText2Table.sql">
@@ -68,9 +44,9 @@
           <FullPath>FS_SEA_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EventAnalysis.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SEA_EventAnalysis.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_GetGroupList.sql">
@@ -86,9 +62,9 @@
           <FullPath>FS_SEA_GetComputerList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EVENTS_AccountUsage.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SEA_EVENTS_AccountUsage.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_Event_Compare.sql">
@@ -98,16 +74,22 @@
           <FullPath>FS_Event_Compare.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_EVENTS_AccountUsage_Trial.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SEA_EVENTS_AccountUsage_Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SEA_4624.sql">
-          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.20:False:sa</AssociatedConnectionMoniker>
-          <AssociatedConnSrvName>10.2.10.20</AssociatedConnSrvName>
-          <AssociatedConnUserName>sa</AssociatedConnUserName>
+          <AssociatedConnectionMoniker />
+          <AssociatedConnSrvName />
+          <AssociatedConnUserName />
           <FullPath>FS_SEA_4624.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_SEA_EventAnalysis_Dcms.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>P:\Projects\SCOMReports\Foreshow.Reports.Query\Reports.Twm\FS_SEA_EventAnalysis_Dcms.sql</FullPath>
         </FileNode>
       </Items>
     </LogicalFolder>
