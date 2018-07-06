@@ -1,0 +1,84 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ParameterBlock xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings" columns="6">
+  <Controls xmlns="http://schemas.microsoft.com/mom/reporting/2007/ReportParameterSettings">
+    <Control rowSpan="4" columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.RelativeDateTimePicker">
+      <ReportParameters>
+        <ReportParameter name="TimeZone" binding="TimeZone">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.TimeZone</Prompt>
+        </ReportParameter>
+        <ReportParameter name="TimeZoneName" binding="TimeZoneName" />
+        <ReportParameter name="StartDate_BaseType" binding="StartDate_BaseType" />
+        <ReportParameter name="StartDate_BaseValue" binding="StartDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.StartDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="StartDate_OffsetType" binding="StartDate_OffsetType" />
+        <ReportParameter name="StartDate_OffsetValue" binding="StartDate_OffsetValue" />
+        <ReportParameter name="EndDate_BaseType" binding="EndDate_BaseType" />
+        <ReportParameter name="EndDate_BaseValue" binding="EndDate_BaseValue">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EndDateTime</Prompt>
+        </ReportParameter>
+        <ReportParameter name="EndDate_OffsetType" binding="EndDate_OffsetType" />
+        <ReportParameter name="EndDate_OffsetValue" binding="EndDate_OffsetValue" />
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="4" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="UserGroup">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.UserGroup</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control rowSpan="4" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="Servers">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.Servers</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="ReportTitle">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.ReportTitle</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="EventIdLevels">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventIdLevels</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.CheckedListBox">
+      <ReportParameters>
+        <ReportParameter name="EventChannels">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventChannels</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+    <Control columnSpan="2" type="Microsoft.SystemCenter.DataWarehouse.Report.ParameterControl.TextBox">
+      <ReportParameters>
+        <ReportParameter name="EventIds">
+          <Prompt>Microsoft.SystemCenter.DataWarehouse.Report.Library!Microsoft.SystemCenter.DataWarehouse.Report.ParameterPrompt.EventIds</Prompt>
+        </ReportParameter>
+      </ReportParameters>
+    </Control>
+  </Controls>
+</ParameterBlock>
+<Parameters>
+          <Parameter Name="ReportTitle">
+            <Value>SQL Login Failed</Value>
+          </Parameter>
+          <Parameter Name="EventIds">
+            <Value>18450,18451,18452,18456,18457,18458,18459,18460,18470,18471,18486,18487,18488</Value>
+          </Parameter>
+          <Parameter Name="EventIdLevels">
+            <Value>1</Value>
+            <Value>16</Value>
+            <Value>2</Value>
+            <Value>0</Value>
+          </Parameter>
+          <Parameter Name="EventChannels">
+            <Value>-1</Value>
+          </Parameter>
+        </Parameters>
