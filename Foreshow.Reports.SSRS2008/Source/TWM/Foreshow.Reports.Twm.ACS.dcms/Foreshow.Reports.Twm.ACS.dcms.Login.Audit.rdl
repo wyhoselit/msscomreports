@@ -1,20 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
-  <Description>Windows 網域內帳號登入稽核紀錄20140723002</Description>
+  <Description>Windows 網域內帳號登入稽核紀錄</Description>
   <Author>Foreshow</Author>
   <DataSources>
     <DataSource Name="DB_Audit">
-      <DataSourceReference>FSACSDB</DataSourceReference>
+      <DataSourceReference>/FSACSDB</DataSourceReference>
       <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
       <rd:SecurityType>None</rd:SecurityType>
     </DataSource>
     <DataSource Name="FSACSDB">
       <ConnectionProperties>
         <DataProvider>SQL</DataProvider>
-        <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";"</ConnectString>
+        <ConnectString>="data source=" &amp; Parameters!DBServer.Value &amp; ";initial catalog="&amp; Parameters!DBName.Value &amp; ";Integrated Security=SSPI;"</ConnectString>
       </ConnectionProperties>
       <rd:DataSourceID>a001ffbf-9d42-4d45-a29d-8dbfcea44bca</rd:DataSourceID>
-      <rd:SecurityType>DataBase</rd:SecurityType>
+      <rd:SecurityType>None</rd:SecurityType>
     </DataSource>
   </DataSources>
   <DataSets>

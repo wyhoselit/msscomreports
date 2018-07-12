@@ -44,7 +44,7 @@ namespace Foreshow.Reports.Helper
                 var cmd = new SqlCommand(sqlcmd, _sqlconn);
                 using (var reader = cmd.ExecuteReader())
                     while (reader.Read())
-                        existingSP.Add(reader.GetOrdinal("Name").ToString());
+                        existingSP.Add(reader.GetString(0));
                 _sqlconn.Close();
                 //IEnumerable<string> difference = spNames.Except(existingSP);
                 //if (!difference.Any()) { }
@@ -55,6 +55,8 @@ namespace Foreshow.Reports.Helper
                     optStatus.Message = String.Format("Number of search SP({0}) not match Database SP({1})"
                                                             , spNames.Count
                                                             , existingSP.Count);
+                    optStatus.Message += "\n Search \n" + String.Join("\n", spNames.ToArray());
+                    optStatus.Message += "\n Return \n" + String.Join("\n ", existingSP.ToArray());
                 }
                 optStatus.OperationID = existingSP.Count;
 
@@ -257,7 +259,7 @@ namespace Foreshow.Reports.Helper
                 catch (SqlException se)
                 {
                     if (_sqlconn.State != System.Data.ConnectionState.Closed) _sqlconn.Close();
-                    return OperationStatus.CreateFromException("Excute Query Error", se);
+                    return OperationStatus.CreateFromException("Excute Query Error " + thiscmd , se);
                 }
                 catch (Exception e)
                 {

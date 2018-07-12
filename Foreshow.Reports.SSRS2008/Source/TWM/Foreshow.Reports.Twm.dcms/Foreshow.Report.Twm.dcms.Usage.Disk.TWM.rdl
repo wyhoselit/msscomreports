@@ -1209,7 +1209,7 @@ from t</CommandText>
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>Admin</Value>
+                                  <Value />
                                   <Style>
                                     <FontFamily>DFKai-SB</FontFamily>
                                     <FontSize>11pt</FontSize>
@@ -2315,7 +2315,7 @@ from t</CommandText>
             <Paragraph>
               <TextRuns>
                 <TextRun>
-                  <Value>版本: 20170705-001</Value>
+                  <Value>版本: 20180705-001</Value>
                   <Style>
                     <FontSize>8pt</FontSize>
                     <Color>LightGrey</Color>

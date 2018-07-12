@@ -4,7 +4,7 @@
   <Author>Foreshow@2018</Author>
   <DataSources>
     <DataSource Name="DB_Audit">
-      <DataSourceReference>FSACSDB</DataSourceReference>
+      <DataSourceReference>/FSACSDB</DataSourceReference>
       <rd:DataSourceID>af9550fa-ab95-48d8-b2a9-9b313efb0c5e</rd:DataSourceID>
       <rd:SecurityType>None</rd:SecurityType>
     </DataSource>

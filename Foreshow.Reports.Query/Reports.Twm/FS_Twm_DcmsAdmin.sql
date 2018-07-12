@@ -23,7 +23,7 @@ SET ANSI_NULLS OFF
 GO
 
 CREATE FUNCTION FS_Twm_DcmsAdmin
-( @path nvarchar(1000), @defaultname nvarchar(1000) ="", @displayname nvarchar(1000) ="" )
+( @path nvarchar(1000), @defaultname nvarchar(1000) ='', @displayname nvarchar(1000) ='' )
 RETURNS nvarchar(1000)
 AS
 BEGIN

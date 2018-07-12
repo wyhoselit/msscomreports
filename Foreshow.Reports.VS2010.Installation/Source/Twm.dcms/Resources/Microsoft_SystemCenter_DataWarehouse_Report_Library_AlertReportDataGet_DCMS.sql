@@ -1,6 +1,8 @@
-USE [OperationsManagerDW]
-GO
 
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
 /*
 exec Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS 
 	@LanguageCode=N'CHT'

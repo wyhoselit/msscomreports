@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+  <Description>每日新增事件報表 </Description>
   <Author>Foreshow@2018</Author>
   <DataSources>
     <DataSource Name="DataWarehouseMain">
@@ -1480,7 +1481,7 @@ FROM         vManagementGroup</CommandText>
                                 <Actions>
                                   <Action>
                                     <Drillthrough>
-                                      <ReportName>Microsoft.SystemCenter.DataWarehouse.Report.AlertDetail</ReportName>
+                                      <ReportName>/Microsoft.SystemCenter.DataWarehouse.Report.Library/Microsoft.SystemCenter.DataWarehouse.Report.AlertDetail</ReportName>
                                       <Parameters>
                                         <Parameter Name="SiteName">
                                           <Value>=Parameters!SiteName.Value</Value>
@@ -1538,6 +1539,7 @@ FROM         vManagementGroup</CommandText>
                               <Width>2.05in</Width>
                               <DataElementOutput>NoOutput</DataElementOutput>
                               <Style>
+                                <Border />
                                 <PaddingLeft>2pt</PaddingLeft>
                                 <PaddingRight>2pt</PaddingRight>
                                 <PaddingTop>2pt</PaddingTop>
@@ -2886,7 +2888,7 @@ FROM         vManagementGroup</CommandText>
           <Paragraph>
             <TextRuns>
               <TextRun>
-                <Value>版本: 20180705-001</Value>
+                <Value>版本: 20180706-001</Value>
                 <Style>
                   <FontSize>8pt</FontSize>
                   <Color>Silver</Color>

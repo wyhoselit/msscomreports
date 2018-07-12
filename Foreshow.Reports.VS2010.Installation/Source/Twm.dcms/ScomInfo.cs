@@ -630,12 +630,23 @@ namespace Foreshow.Reports.Install
                 _myLogger.AddLine();
                 ISQLHelper sqlHelper = new SqlHelper(databaseSetting);
                 List<string> functionNames = GetFunctionNames();
+                var result = new OperationStatus();
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_ParseText2Table);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetComputerList);
 
                 sqlHelper.CreateStoreProcedure(Resources.FS_SEA_ParseText2Table);
                 sqlHelper.CreateStoreProcedure(Resources.FS_SEA_GetComputerList);
+                result = sqlHelper.CreateStoreProcedure(Resources.FS_Twm_DcmsAdmin);
+                    
+                if (!result.Status)
+                {
+                    _myLogger.Add("FS_Twm_DcmsAdmin Error ");
+                    _myLogger.Add(result.Message);
+
+                    //ErrorOperation(_installationStatus);
+                    //return;
+                }
 
                 List<string> spNames = GetSPNames();
 
@@ -668,20 +679,28 @@ namespace Foreshow.Reports.Install
                 sqlHelper.CreateStoreProcedure(Resources.Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS);
 
 
-                _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
-                if (!_installationStatus.Status)
+                var spStatus = sqlHelper.CheckSPFunctionsExist(spNames);
+
+                if (!spStatus.Status)
                 {
-                    ErrorOperation(_installationStatus);
-                    return;
+                    _myLogger.Add("SP Check Error ");
+                    _myLogger.Add(spStatus.Message);
+
+                    //ErrorOperation(_installationStatus);
+                    //return;
                 }
-                _installationStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
-                if (!_installationStatus.Status)
+                var funStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
+                if (!funStatus.Status)
                 {
-                    ErrorOperation(_installationStatus);
-                    return;
+                    _myLogger.Add("Function Check Error");
+                    _myLogger.Add(funStatus.Message);
+
+                    //ErrorOperation(_installationStatus);
+                    //return;
                 }
                 _myLogger.Add("預存程序建立完成 @ " + databaseSetting.DataSource);
                 _myLogger.AddLine();
+
             }
         }
 
