@@ -9,7 +9,7 @@ GO
 /*
 declare @from datetime
 set @from  = dateadd(dd,-7,getdate()) 
-EXEC	 [dbo].[FS_ACS_LoginFail_DCMS]
+EXEC	 [dbo].[FS_ACS_DCMS_LoginFail]
 		@StartDate = @from    -- '2012/10/5' --
 		,@EndDate =  '2012/10/6' --dateadd(dd,0,getdate()),
 		,@EventMachine = NULL -- 'SCOM%' -- NULL
@@ -20,14 +20,14 @@ EXEC	 [dbo].[FS_ACS_LoginFail_DCMS]
 	    ,@LoginType  = '2,8,10,3' --NULL
 		,@maxrow = 100
 */
-IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_ACS_LoginFail_DCMS')
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_ACS_DCMS_LoginFail')
 	BEGIN
-		EXECUTE ('CREATE PROCEDURE dbo.FS_ACS_LoginFail_DCMS AS RETURN 1')
+		EXECUTE ('CREATE PROCEDURE dbo.FS_ACS_DCMS_LoginFail AS RETURN 1')
 	END 
 GO
 
 ALTER
- PROCEDURE dbo.FS_ACS_LoginFail_DCMS
+ PROCEDURE dbo.FS_ACS_DCMS_LoginFail
 	@StartDate datetime,
 	@EndDate datetime = NULL,
 	@EventMachine nvarchar(max) = Null,
@@ -89,13 +89,13 @@ WITH ACSData AS
 		,[LogonType] = String01
 		FROM             AdtServer.dvAll5  (NOLOCK)
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@user_SID,',') include_usersid
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@user_SID,',') include_usersid
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@UserAccount,',') userAccount
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserAccount,',') userAccount
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@UserDomain,',') userDomain
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserDomain,',') userDomain
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@EventMachine,',') MachineFilter
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@EventMachine,',') MachineFilter
 	WHERE
 	(
 		(CreationTime BETWEEN @StartDate AND @EndDate)
@@ -111,7 +111,7 @@ WITH ACSData AS
 			@EventMachineExclude = ''
 		or @EventMachineExclude is null
 		or 
-			EventMachine NOT IN  (select txt_value from dbo.FS_ACS_ParseText2Table(@EventMachineExclude,',') )  
+			EventMachine NOT IN  (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@EventMachineExclude,',') )  
 		)
 		AND 
 			(
@@ -122,7 +122,7 @@ WITH ACSData AS
 				@LoginType = '' or
 				@LoginType = '<ALL>' 
 				or @LoginType = '-1'
-				or String01 in (select Int_Value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
+				or String01 in (select Int_Value from dbo.FS_ACS_DCMS_ParseText2Table(@LoginType,',') ) 
 				)
 	) -- Event
 	AND
@@ -191,8 +191,8 @@ select
 		WHEN  11 Then 'CachedInteractive' 
 		Else 'Unknown' 
 	 END )
- ,EventDesc = dbo.FS_ACS_EVENTDESCRIPTION(EventId,'F')
- , Admin = dbo.FS_Twm_DcmsAdmin(EventMachine, default, default)  
+ ,EventDesc = dbo.FS_ACS_DCMS_EVENTDESCRIPTION(EventId,'F')
+ , Admin = dbo.FS_ACS_Dcms_Admin(EventMachine, default, default)  
 From
 (
 select
@@ -219,6 +219,6 @@ QuitError:
 END
 GO
 
-GRANT EXECUTE ON dbo.[FS_ACS_LoginFail_DCMS] TO AdtServer
+GRANT EXECUTE ON dbo.[FS_ACS_DCMS_LoginFail] TO AdtServer
 GO
 

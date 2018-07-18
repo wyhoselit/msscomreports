@@ -1,15 +1,15 @@
- IF OBJECT_ID('dbo.FS_ACS_DelimitedSplit8K') IS NOT NULL 
-	DROP FUNCTION dbo.FS_ACS_DelimitedSplit8K
+ IF OBJECT_ID('dbo.FS_ACS_DCMS_DelimitedSplit8K') IS NOT NULL 
+	DROP FUNCTION dbo.FS_ACS_DCMS_DelimitedSplit8K
  GO
  /*
- CREATE FUNCTION dbo.FS_ACS_DelimitedSplit8K
+ CREATE FUNCTION dbo.FS_ACS_DCMS_DelimitedSplit8K
 /***************************************************************************************************
  Purpose:
  Split a given string at a given delimiter and return a list of the split elements (items).
 
  Usage Example:
  SELECT *
-   FROM dbo.FS_ACS_DelimitedSplit8K(@StringToSplit, @Delimiter)
+   FROM dbo.FS_ACS_DCMS_DelimitedSplit8K(@StringToSplit, @Delimiter)
 
  Returns:
  iTVF containing the following:
@@ -61,7 +61,7 @@ cteTally(N) AS (SELECT ROW_NUMBER() OVER (ORDER BY N) FROM E4)
 
 */
 -- http://www.sqlservercentral.com/articles/Tally+Table/72993/
-CREATE FUNCTION dbo.[FS_ACS_DelimitedSplit8K]
+CREATE FUNCTION dbo.[FS_ACS_DCMS_DelimitedSplit8K]
 --===== Define I/O parameters
         (@pString VARCHAR(8000), @pDelimiter CHAR(1))
 RETURNS TABLE WITH SCHEMABINDING AS
@@ -93,5 +93,5 @@ cteStart(N1) AS (--==== This returns N+1 (starting position of each "element" ju
 
 
 GO
-GRANT SELECT ON dbo.[FS_ACS_DelimitedSplit8K] TO AdtServer
+GRANT SELECT ON dbo.[FS_ACS_DCMS_DelimitedSplit8K] TO AdtServer
 GO

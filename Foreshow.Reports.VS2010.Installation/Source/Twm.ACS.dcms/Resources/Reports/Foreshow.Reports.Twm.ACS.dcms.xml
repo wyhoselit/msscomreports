@@ -2,7 +2,7 @@
   <Manifest>
     <Identity>
       <ID>Foreshow.Reports.Twm.ACS.dcms</ID>
-      <Version>7.1.0.726</Version>
+      <Version>7.1.0.728</Version>
     </Identity>
     <Name>Foreshow.Reports.Twm.ACS.dcms</Name>
     <References>
@@ -7116,6 +7116,31 @@ QDKHQnGAECk+QqF5ymZKAGFG8awq0stnBGUEMPc8pjOeqU2iGA+9rY7o8id0kt2u8mgjiu/IAke1PH8e
             <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
               <maml:title>Configuration</maml:title>
               <maml:para> 需要定期執行 Dcms.Connector.exe 並且相關db 要有  dbo.Fs_DcmsContacts 的資料表.</maml:para>
+            </maml:section>
+          </MamlContent>
+        </KnowledgeArticle>
+        <KnowledgeArticle ElementID="Foreshow.Reports.Twm.ACS.dcms.Login.Audit" Visible="true">
+          <MamlContent>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Summary</maml:title>
+              <maml:para>網域內帳號登入稽核紀錄 Security Event ID: 528, 540, 4624 </maml:para>
+            </maml:section>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Configuration</maml:title>
+              <maml:para>需要定期執行 Dcms.Connector.exe 並且相關db 要有  dbo.Fs_DcmsContacts 的資料表.</maml:para>
+              <maml:para />
+            </maml:section>
+          </MamlContent>
+        </KnowledgeArticle>
+        <KnowledgeArticle ElementID="Foreshow.Reports.Twm.ACS.dcms.Login.Fail.Audit" Visible="true">
+          <MamlContent>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Summary</maml:title>
+              <maml:para>網域內登入失敗稽核紀錄(使用者帳號統計) Security Event ID: 529-537, 539, 4625</maml:para>
+            </maml:section>
+            <maml:section xmlns:maml="http://schemas.microsoft.com/maml/2004/10">
+              <maml:title>Configuration</maml:title>
+              <maml:para>需要定期執行 Dcms.Connector.exe 並且相關db 要有  dbo.Fs_DcmsContacts 的資料表</maml:para>
             </maml:section>
           </MamlContent>
         </KnowledgeArticle>

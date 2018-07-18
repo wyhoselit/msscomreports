@@ -1,6 +1,3 @@
---USE [OperationsManagerAC]
---GO
-
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
@@ -13,7 +10,7 @@ select top 100 * from AdtServer.dvAll5 with ( NOLOCK ) where eventid in (528, 54
 
 declare @from datetime
 set @from  = dateadd(dd,-7,getdate()) 
-EXEC	 [dbo].[FS_ACS_Login_DCMS]
+EXEC	 [dbo].[FS_ACS_DCMS_Login]
 		@StartDate =  @from --'2012/10/5' --dateadd(dd,-2,getdate())
 		,@EndDate =  '2012/10/6' --dateadd(dd,0,getdate())
 		,@EventMachine = NULL
@@ -31,17 +28,17 @@ EXEC	 [dbo].[FS_ACS_Login_DCMS]
 */
 
 -- =============================================
---IF OBJECT_ID ( 'dbo.FS_ACS_Login_DCMS', 'P' ) IS NOT NULL 
---    DROP PROCEDURE dbo.FS_ACS_Login_DCMS;
+--IF OBJECT_ID ( 'dbo.FS_ACS_DCMS_Login', 'P' ) IS NOT NULL 
+--    DROP PROCEDURE dbo.FS_ACS_DCMS_Login;
 -- GO
-IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_ACS_Login_DCMS')
+IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = 'P' AND name = 'FS_ACS_DCMS_Login')
 	BEGIN
-		EXECUTE ('CREATE PROCEDURE dbo.FS_ACS_Login_DCMS AS RETURN 1')
+		EXECUTE ('CREATE PROCEDURE dbo.FS_ACS_DCMS_Login AS RETURN 1')
 	END
 GO
 
 ALTER
- PROCEDURE dbo.FS_ACS_Login_DCMS
+ PROCEDURE dbo.FS_ACS_DCMS_Login
 	@StartDate datetime,
 	@EndDate datetime = NULL,
 	@EventMachine nvarchar(max) = Null,
@@ -107,13 +104,13 @@ SELECT
 --	,[AuthenticationPackage] = String09
 	FROM             AdtServer.dvAll5 with ( NOLOCK )
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@user_SID,',') include_usersid
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@user_SID,',') include_usersid
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserAccount,',') userAccount
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserAccount,',') userAccount
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserDomain,',') userDomain
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserDomain,',') userDomain
 	CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@EventMachine,',') MachineFilter
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@EventMachine,',') MachineFilter
 WHERE 
 (        
 	(CreationTime BETWEEN @StartDate AND @EndDate ) 
@@ -129,7 +126,7 @@ WHERE
 				@LoginType = '' or
 				CHARINDEX('<ALL>', @LoginType )>0
 				or @LoginType = '-1'
-				or String01 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
+				or String01 in (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@LoginType,',') ) 
 				)
 	AND
 	 (
@@ -141,7 +138,7 @@ WHERE
 				 then left( (case when len(eventid) =3 then PrimaryUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then PrimaryUser else TargetUser end))-1)
 				else ( case when len(eventid) =3 then PrimaryUser else TargetUser end)
 			end
-			 NOT in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+			 NOT in  (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@UserAccountExclude,',') ) 
 	 )
 ) -- Event
 
@@ -199,13 +196,13 @@ SELECT
 	 
 	FROM             AdtServer.dvAll5  with ( NOLOCK )
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@user_SID,',') include_usersid
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@user_SID,',') include_usersid
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserAccount,',') userAccount
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserAccount,',') userAccount
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserDomain,',') userDomain
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserDomain,',') userDomain
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@EventMachine,',') MachineFilter
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@EventMachine,',') MachineFilter
 WHERE 
 (        
 	(CreationTime BETWEEN @StartDate AND @EndDate ) 
@@ -221,7 +218,7 @@ WHERE
 				@LoginType = '' or
 				@LoginType = '-1' or
 				CHARINDEX('<ALL>', @LoginType) > 0 
-				or String01 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
+				or String01 in (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@LoginType,',') ) 
 				)
 	AND
 	 (
@@ -233,7 +230,7 @@ WHERE
 				 then left( (case when len(eventid) =3 then ClientUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then ClientUser else TargetUser end))-1)
 				else ( case when len(eventid) =3 then ClientUser else TargetUser end)
 			end
-		NOT  in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+		NOT  in  (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@UserAccountExclude,',') ) 
 	 )
 ) -- Event
 	AND
@@ -289,13 +286,13 @@ SELECT
 --	,[AuthenticationPackage] = String13
 	FROM             AdtServer.dvAll5 with  ( NOLOCK )
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@user_SID,',') include_usersid
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@user_SID,',') include_usersid
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserAccount,',') userAccount
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserAccount,',') userAccount
 	CROSS
-	APPLY dbo.FS_ACS_DelimitedSplit8K(@UserDomain,',') userDomain
+	APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@UserDomain,',') userDomain
 		CROSS
-		APPLY dbo.FS_ACS_DelimitedSplit8K(@EventMachine,',') MachineFilter
+		APPLY dbo.FS_ACS_DCMS_DelimitedSplit8K(@EventMachine,',') MachineFilter
 WHERE 
 (        
 	(CreationTime BETWEEN @StartDate AND @EndDate ) 
@@ -311,7 +308,7 @@ WHERE
 				@LoginType = '' or
 				CHARINDEX('<ALL>',@LoginType )>0
 				or @LoginType = '-1'
-				or String02 in (select txt_value from dbo.FS_ACS_ParseText2Table(@LoginType,',') ) 
+				or String02 in (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@LoginType,',') ) 
 				)
 	AND
 	 
@@ -324,7 +321,7 @@ WHERE
 				 then left( (case when len(eventid) =3 then PrimaryUser else TargetUser end) ,charindex('@',( case when len(eventid) =3 then PrimaryUser else TargetUser end))-1)
 				else ( case when len(eventid) =3 then PrimaryUser else TargetUser end)
 			end
-			NOT	in  (select txt_value from dbo.FS_ACS_ParseText2Table(@UserAccountExclude,',') ) 
+			NOT	in  (select txt_value from dbo.FS_ACS_DCMS_ParseText2Table(@UserAccountExclude,',') ) 
 	 )
 ) -- Event
 	AND
@@ -391,7 +388,7 @@ select
 		WHEN  11 Then 'CachedInteractive' 
 		Else 'Unknown' 
 	 END )
- , Admin = dbo.FS_Twm_DcmsAdmin(EventMachine, default, default)  
+ , Admin = dbo.FS_Twm_Dcms_Admin(EventMachine, default, default)  
 	 	  From
 (
 select 
@@ -418,6 +415,6 @@ QuitError:
 END
 GO
 
-GRANT EXECUTE ON dbo.[FS_ACS_Login_DCMS] TO AdtServer
+GRANT EXECUTE ON dbo.[FS_ACS_DCMS_Login] TO AdtServer
 GO
 

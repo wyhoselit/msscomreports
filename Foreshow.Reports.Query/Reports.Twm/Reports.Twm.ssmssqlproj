@@ -74,45 +74,45 @@
           <FullPath>FS_SRU_DiskReport_Dcms.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_GetGroupList.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_GetGroupList.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_GetLDInfo.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_GetLDInfo.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_ParseText2Table.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_ParseText2Table.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfDaily.Trail.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfDaily.Trail.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfDaily.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfDaily.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfHourly.Trial.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfHourly.Trial.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_SRU_PerfHourly.sql">
-          <AssociatedConnectionMoniker />
-          <AssociatedConnSrvName />
-          <AssociatedConnUserName />
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
           <FullPath>FS_SRU_PerfHourly.sql</FullPath>
         </FileNode>
         <FileNode Name="FS_Twm_DcmsAdmin.sql">

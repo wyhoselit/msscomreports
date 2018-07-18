@@ -4,17 +4,17 @@
 /*
 select * from fs_dcmsContacts;
 
-	select Admin = dbo.FS_Twm_DcmsAdmin('FSRD-SQL2016.FSRD.Foreshow' ,'FSRD-SQL2016.FSRD.Foreshow','SQL Server 2016 Event Log Collection Target');
-	select Admin =  dbo.FS_Twm_DcmsAdmin('FSHCVPN' ,default,default);
-	select  Admin = dbo.FS_Twm_DcmsAdmin('FSHCVPN' ,'OperationsManagerTPGCN',default);
-	select  Admin = dbo.FS_Twm_DcmsAdmin('FSRD-SQL2016.FSRD.Foreshow;MSSQLSERVER' ,'OperationsManagerTPGCN','SQL Server 2016 DB');
+	select Admin = dbo.FS_ACS_Dcms_Admin('FSRD-SQL2016.FSRD.Foreshow' ,'FSRD-SQL2016.FSRD.Foreshow','SQL Server 2016 Event Log Collection Target');
+	select Admin =  dbo.FS_ACS_Dcms_Admin('FSHCVPN' ,default,default);
+	select  Admin = dbo.FS_ACS_Dcms_Admin('FSHCVPN' ,'OperationsManagerTPGCN',default);
+	select  Admin = dbo.FS_ACS_Dcms_Admin('FSRD-SQL2016.FSRD.Foreshow;MSSQLSERVER' ,'OperationsManagerTPGCN','SQL Server 2016 DB');
 */
 -- Date:		2018/6/13
 -- =============================================
 
 
-IF OBJECT_ID ( N'dbo.FS_Twm_DcmsAdmin', N'FN' ) IS NOT NULL 
-    DROP Function dbo.FS_Twm_DcmsAdmin;
+IF OBJECT_ID ( N'dbo.FS_ACS_Dcms_Admin', N'FN' ) IS NOT NULL 
+    DROP Function dbo.FS_ACS_Dcms_Admin;
 GO
 
 SET QUOTED_IDENTIFIER OFF 
@@ -22,8 +22,8 @@ GO
 SET ANSI_NULLS OFF 
 GO
 
-CREATE FUNCTION FS_Twm_DcmsAdmin
-( @path nvarchar(1000), @defaultname nvarchar(1000) ="", @displayname nvarchar(1000) ="" )
+CREATE FUNCTION FS_ACS_Dcms_Admin
+( @path nvarchar(1000), @defaultname nvarchar(1000) ='', @displayname nvarchar(1000) ='' )
 RETURNS nvarchar(1000)
 AS
 BEGIN
@@ -45,5 +45,5 @@ END
 GO
 
 
-GRANT EXECUTE ON dbo.FS_Twm_DcmsAdmin TO AdtServer
+GRANT EXECUTE ON dbo.FS_ACS_Dcms_Admin TO AdtServer
 GO

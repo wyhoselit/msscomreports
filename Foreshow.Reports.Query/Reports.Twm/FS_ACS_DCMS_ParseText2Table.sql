@@ -1,12 +1,12 @@
-IF OBJECT_ID ( N'dbo.FS_ACS_ParseText2Table', N'TF' ) IS NOT NULL 
-    DROP Function dbo.FS_ACS_ParseText2Table;
+IF OBJECT_ID ( N'dbo.FS_ACS_DCMS_ParseText2Table', N'TF' ) IS NOT NULL 
+    DROP Function dbo.FS_ACS_DCMS_ParseText2Table;
 GO							    
 
 SET QUOTED_IDENTIFIER OFF 
 GO
 SET ANSI_NULLS OFF 
 GO
-create   function dbo.FS_ACS_ParseText2Table
+create   function dbo.FS_ACS_DCMS_ParseText2Table
  (
  @p_SourceText  varchar(8000)
  ,@p_Delimeter varchar(100) = ',' --default to comma delimited.
@@ -108,7 +108,7 @@ GO
 
 
 
-GRANT SELECT ON dbo.[FS_ACS_ParseText2Table] TO AdtServer
+GRANT SELECT ON dbo.[FS_ACS_DCMS_ParseText2Table] TO AdtServer
 GO
 
 
