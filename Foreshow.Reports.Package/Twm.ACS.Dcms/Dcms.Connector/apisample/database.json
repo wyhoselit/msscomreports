@@ -1,0 +1,42 @@
+{
+    "0": {
+        "SN": "2051",
+        "DB_NAME": "PPI",
+        "HOSTNAME": "R910DCMS",
+        "ADM1": "PaulaYu",
+        "ADM1_PHONE": "09????????",
+        "ADM2": "ClarkWang",
+        "ADM2_PHONE": "09????????",
+        "DATA_DT": "2014-02-11"
+    },
+	"1": {
+        "SN": "2052",
+        "DB_NAME": "PPI2052",
+        "HOSTNAME": "R910DCMS",
+        "ADM1": "PaulaYu",
+        "ADM1_PHONE": "09????????",
+        "ADM2": "ClarkWang",
+        "ADM2_PHONE": "09????????",
+        "DATA_DT": "2014-02-11"
+    },
+	"2": {
+        "SN": "2053",
+        "DB_NAME": "distribution",
+        "HOSTNAME": "VMD018",
+        "ADM1": "PaulaYu",
+        "ADM1_PHONE": "09????????",
+        "ADM2": "ClarkWang",
+        "ADM2_PHONE": "09????????",
+        "DATA_DT": "2014-02-11"
+    },
+	"3": {
+        "SN": "2054",
+        "DB_NAME": "dbOSC",
+        "HOSTNAME": "VME045",
+        "ADM1": "PaulaYu",
+        "ADM1_PHONE": "09????????",
+        "ADM2": "ClarkWang",
+        "ADM2_PHONE": "09????????",
+        "DATA_DT": "2014-02-11"
+    }
+}

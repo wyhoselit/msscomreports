@@ -101,7 +101,7 @@
       <Query>
         <DataSourceName>FSACSDB</DataSourceName>
         <CommandType>StoredProcedure</CommandType>
-        <CommandText>FS_ACS_Login_DCMS</CommandText>
+        <CommandText>FS_ACS_DCMS_Login</CommandText>
         <QueryParameters>
           <QueryParameter Name="@StartDate">
             <Value>=iif(isnothing(Parameters!StartDate.Value),
@@ -2944,7 +2944,7 @@ End Function
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>Version: 20180705001</Value>
+                      <Value>Version: 20180717002</Value>
                       <Style>
                         <Color>LightGrey</Color>
                       </Style>
