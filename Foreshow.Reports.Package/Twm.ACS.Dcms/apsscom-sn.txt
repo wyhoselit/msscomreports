@@ -1,0 +1,8 @@
+
+ACS
+Management Server: HVG019
+DB Server: HVH023
+Management Group:  APSSCOM
+Domain: APS3.net
+ManagementPack: Foreshow.Reports.Twm.ACS.dcms.mp
+Serial: 72ED-3AC7-7A3F-B922-ACC9-2B6E-45B8-F0A9

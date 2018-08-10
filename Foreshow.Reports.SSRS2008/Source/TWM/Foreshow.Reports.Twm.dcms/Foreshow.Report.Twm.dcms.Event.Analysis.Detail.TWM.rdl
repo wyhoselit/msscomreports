@@ -21,7 +21,7 @@
         <DataSourceName>DataWarehouseMain</DataSourceName>
         <CommandText>SELECT   '[ALL]' as Name
 UNION
-select  Name FROM  dbo.FS_SEA_GetComputerList (@UserGroup)     
+select  Name FROM  dbo.FS_SEA_DCMS_GetComputerList (@UserGroup)     
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
@@ -78,7 +78,7 @@ Order by Name</CommandText>
       <Query>
         <DataSourceName>DataWarehouseMain</DataSourceName>
         <CommandType>StoredProcedure</CommandType>
-        <CommandText>FS_SEA_EventAnalysis_DCMS</CommandText>
+        <CommandText>FS_SEA_DCMS_EventAnalysis</CommandText>
         <QueryParameters>
           <QueryParameter Name="@StartDate">
             <Value>=iif(isnothing(Parameters!StartDate.Value),
@@ -137,7 +137,7 @@ DisplayName nvarchar(max)
 )
 
 insert into @GroupList
-exec FS_SEA_getGrouplist
+exec FS_SEA_DCMS_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList
@@ -186,27 +186,6 @@ Order By DisplayName ASC</CommandText>
 UNION
 select EventChannelRowId as Id, EventChannelTitle as Title from EventChannel
 Order by Title</CommandText>
-        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
-      </Query>
-    </DataSet>
-    <DataSet Name="DCMSData">
-      <Fields>
-        <Field Name="hostname">
-          <DataField>hostname</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-        <Field Name="Admin">
-          <DataField>Admin</DataField>
-          <rd:TypeName>System.String</rd:TypeName>
-        </Field>
-      </Fields>
-      <Query>
-        <DataSourceName>DataWarehouseMain</DataSourceName>
-        <CommandText>select hostname = 'RD-HV01.FSRD.Foreshow', Admin = 'hv01 admin'
-UNION ALL
-select hostname = 'RD-SCOMMS.FSRD.Foreshow', Admin = 'scom admin'
-UNION ALL
-select hostname = 'FSRD-SQL2016.FSRD.Foreshow', Admin = 'hv01 admin'</CommandText>
         <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
       </Query>
     </DataSet>

@@ -445,19 +445,19 @@ namespace Foreshow.Reports.Install
         private static List<string> GetSPNames()
         {
             var spName = new List<string>();
-            
-            spName.Add("FS_SEA_GetGroupList");
-            spName.Add("FS_SEA_EVENTS");
 
-            spName.Add("FS_SEA_EventAnalysis_DCMS");
+            spName.Add("FS_SEA_DCMS_GetGroupList");
+            spName.Add("FS_SEA_DCMS_EVENTS");
+
+            spName.Add("FS_SEA_DCMS_EventAnalysis");
 
             //Disk
-            spName.Add("FS_SRU_GetGroupList");
-            spName.Add("FS_SRU_PerfDaily");
-            spName.Add("FS_SRU_PerfHourly");
-            
-            spName.Add("FS_SRU_GetLDInfo");
-            spName.Add("FS_SRU_DiskReport_Dcms");
+            spName.Add("FS_SRU_DCMS_GetGroupList");
+            spName.Add("FS_SRU_DCMS_PerfDaily");
+            spName.Add("FS_SRU_DCMS_PerfHourly");
+
+            spName.Add("FS_SRU_DCMS_GetLDInfo");
+            spName.Add("FS_SRU_DCMS_DiskReport");
             //Alert
             spName.Add("Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS");
 
@@ -467,12 +467,12 @@ namespace Foreshow.Reports.Install
         private static List<string> GetFunctionNames()
         {
             var functionName = new List<string>();
-            functionName.Add("FS_SRU_ParseText2Table");
-            functionName.Add("FS_SRU_GetComputerList");
-            functionName.Add("FS_SEA_ParseText2Table");
-            functionName.Add("FS_SEA_GetComputerList");
+            functionName.Add("FS_SRU_DCMS_ParseText2Table");
+            functionName.Add("FS_SRU_DCMS_GetComputerList");
+            functionName.Add("FS_SEA_DCMS_ParseText2Table");
+            functionName.Add("FS_SEA_DCMS_GetGroupList");
 
-            functionName.Add("FS_Twm_DcmsAdmin"); 
+            functionName.Add("FS_Twm_Dcms_Admin"); 
 
             return functionName;
         }
@@ -513,6 +513,8 @@ namespace Foreshow.Reports.Install
             Exit.Enabled = true;
             InstallReport.Enabled = true;
             UninstallReport.Enabled = true;
+            _installationStatus = new OperationStatus();
+            _unstallationStatus = new OperationStatus();
         }
 
         private void ErrorOperation(OperationStatus optStatus)
@@ -632,12 +634,12 @@ namespace Foreshow.Reports.Install
                 List<string> functionNames = GetFunctionNames();
                 var result = new OperationStatus();
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_ParseText2Table);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetComputerList);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_ParseText2Table);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_GetComputerList);
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_ParseText2Table);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_GetComputerList);
-                result = sqlHelper.CreateStoreProcedure(Resources.FS_Twm_DcmsAdmin);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_ParseText2Table);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_GetComputerList);
+                result = sqlHelper.CreateStoreProcedure(Resources.FS_Twm_Dcms_Admin);
                     
                 if (!result.Status)
                 {
@@ -650,53 +652,53 @@ namespace Foreshow.Reports.Install
 
                 List<string> spNames = GetSPNames();
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetGroupList);
-                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_GetGroupList);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_GetGroupList);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_GetGroupList);
 
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_GetLDInfo);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_GetLDInfo);
 
                 // If Trial
                 if (!(_trialVersion.Status || serialno.Text.Equals(Trialsn)))
                 {
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SEA_EVENTS);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_PerfDaily);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_PerfHourly);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_EVENTS);
                 }
                 else
                 {
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfDaily_Trail);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_PerfHourly_Trial);
-                    sqlHelper.CreateStoreProcedure(Resources.FS_SEA_EVENTS_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_PerfDaily_Trail);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_PerfHourly_Trial);
+                    sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_EVENTS_Trial);
                 }
 
                 // Disk
-                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DiskReport_Dcms);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SRU_DCMS_DiskReport);
 
                 //Event, sql
-                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_EventAnalysis_DCMS);
+                sqlHelper.CreateStoreProcedure(Resources.FS_SEA_DCMS_EventAnalysis);
 
                 //Alert
                 sqlHelper.CreateStoreProcedure(Resources.Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS);
 
 
-                var spStatus = sqlHelper.CheckSPFunctionsExist(spNames);
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(spNames);
 
-                if (!spStatus.Status)
+                if (!_installationStatus.Status)
                 {
                     _myLogger.Add("SP Check Error ");
-                    _myLogger.Add(spStatus.Message);
+                    _myLogger.Add(_installationStatus.Message);
 
-                    //ErrorOperation(_installationStatus);
-                    //return;
+                    ErrorOperation(_installationStatus);
+                    return;
                 }
-                var funStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
-                if (!funStatus.Status)
+                _installationStatus = sqlHelper.CheckSPFunctionsExist(functionNames);
+                if (!_installationStatus.Status)
                 {
                     _myLogger.Add("Function Check Error");
-                    _myLogger.Add(funStatus.Message);
+                    _myLogger.Add(_installationStatus.Message);
 
-                    //ErrorOperation(_installationStatus);
-                    //return;
+                    ErrorOperation(_installationStatus);
+                    return;
                 }
                 _myLogger.Add("預存程序建立完成 @ " + databaseSetting.DataSource);
                 _myLogger.AddLine();
@@ -730,7 +732,7 @@ namespace Foreshow.Reports.Install
             _myLogger.AddLine();
             _myLogger.Add("Remove StoreProcedure....");
             ISQLHelper sqlHelper = new SqlHelper(GetDBsetting());
-            //_unstallationStatus = sqlHelper.DropStoreProcedure(GetSPNames());
+            _unstallationStatus = sqlHelper.DropStoreProcedure(GetSPNames());
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add("Uninstall StoreProcedure Error: {0}".FormatString(_unstallationStatus.Message));
@@ -748,7 +750,7 @@ namespace Foreshow.Reports.Install
 
             _myLogger.AddLine();
             _myLogger.Add("Remove Functions....");
-            //_unstallationStatus = sqlHelper.DropFunctions(GetFunctionNames());
+            _unstallationStatus = sqlHelper.DropFunctions(GetFunctionNames());
             if (!_unstallationStatus.Status)
             {
                 _myLogger.Add("Uninstall Function Error: {0}".FormatString(_unstallationStatus.Message));

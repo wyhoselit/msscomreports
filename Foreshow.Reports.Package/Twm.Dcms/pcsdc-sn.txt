@@ -1,0 +1,8 @@
+=====================================
+Management Server: HVG003
+DB Server: VMJ004
+Management Group: PCSDCSCOM
+Domain: pcsdc.com.tw
+ManagementPack: Foreshow.Reports.Twm.dcms.mp
+Serial: CA28-E4E8-5F7C-1EC4-056F-0E5A-602F-455F
+=====================================

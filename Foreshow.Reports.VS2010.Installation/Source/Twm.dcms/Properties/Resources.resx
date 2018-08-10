@@ -118,57 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="FS_SEA_EventAnalysis_DCMS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SEA_EventAnalysis_DCMS.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SEA_EVENTS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\resources\fs_sea_events.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SEA_EVENTS_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SEA_EVENTS_Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SEA_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SEA_GetComputerList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SEA_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SEA_GetGroupList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SEA_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SEA_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_DiskReport_Dcms" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_DiskReport_Dcms.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_GetComputerList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_GetGroupList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_GetLDInfo" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_GetLDInfo.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_PerfDaily" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfDaily.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_PerfDaily_Trail" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfDaily.Trail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_PerfHourly" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfHourly.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_SRU_PerfHourly_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_SRU_PerfHourly.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="FS_Twm_DcmsAdmin" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\FS_Twm_DcmsAdmin.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
-  <data name="Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
-  </data>
   <data name="_001_dcms_db" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\img\001-dcms-db.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
@@ -186,5 +135,56 @@
   </data>
   <data name="_06_ReportDisk" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\img\06-ReportDisk.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
+  <data name="FS_SEA_DCMS_EventAnalysis" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_EventAnalysis.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SEA_DCMS_EVENTS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_EVENTS.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SEA_DCMS_EVENTS_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_EVENTS_Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SEA_DCMS_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_GetComputerList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SEA_DCMS_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_GetGroupList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SEA_DCMS_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SEA_DCMS_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_DiskReport" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_DiskReport.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_GetComputerList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_GetComputerList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_GetGroupList" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_GetGroupList.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_GetLDInfo" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_GetLDInfo.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_ParseText2Table" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_ParseText2Table.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_PerfDaily" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_PerfDaily.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_PerfDaily_Trail" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_PerfDaily.Trail.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_PerfHourly" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_PerfHourly.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_SRU_DCMS_PerfHourly_Trial" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_SRU_DCMS_PerfHourly.Trial.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="FS_Twm_Dcms_Admin" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\FS_Twm_Dcms_Admin.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
+  </data>
+  <data name="Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\resources\microsoft_systemcenter_datawarehouse_report_library_alertreportdataget_dcms.sql;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;big5</value>
   </data>
 </root>

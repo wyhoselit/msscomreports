@@ -141,29 +141,29 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Report.ico" />
+    <None Include="Resources\FS_Twm_Dcms_Admin.sql" />
+    <None Include="Resources\FS_SRU_DCMS_PerfHourly.Trial.sql" />
+    <None Include="Resources\FS_SRU_DCMS_PerfHourly.sql" />
+    <None Include="Resources\FS_SRU_DCMS_PerfDaily.Trail.sql" />
+    <None Include="Resources\FS_SRU_DCMS_PerfDaily.sql" />
+    <None Include="Resources\FS_SRU_DCMS_ParseText2Table.sql" />
+    <None Include="Resources\FS_SRU_DCMS_GetLDInfo.sql" />
+    <None Include="Resources\FS_SRU_DCMS_GetGroupList.sql" />
+    <None Include="Resources\FS_SRU_DCMS_GetComputerList.sql" />
+    <None Include="Resources\FS_SRU_DCMS_DiskReport.sql" />
+    <None Include="Resources\FS_SEA_DCMS_ParseText2Table.sql" />
+    <None Include="Resources\FS_SEA_DCMS_GetGroupList.sql" />
+    <None Include="Resources\FS_SEA_DCMS_GetComputerList.sql" />
+    <None Include="Resources\FS_SEA_DCMS_EVENTS_Trial.sql" />
+    <None Include="Resources\FS_SEA_DCMS_EVENTS.sql" />
+    <None Include="Resources\FS_SEA_DCMS_EventAnalysis.sql" />
     <None Include="Resources\Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS.sql" />
-    <None Include="Resources\FS_SEA_EVENTS.sql" />
-    <None Include="Resources\FS_SRU_DiskReport_Dcms.sql" />
-    <None Include="Resources\FS_Twm_DcmsAdmin.sql" />
-    <None Include="Resources\FS_SEA_EVENTS_Trial.sql" />
-    <None Include="Resources\FS_SRU_GetComputerList.sql" />
-    <None Include="Resources\FS_SEA_GetGroupList.sql" />
-    <None Include="Resources\FS_SEA_GetComputerList.sql" />
-    <None Include="Resources\FS_SEA_ParseText2Table.sql" />
-    <None Include="Resources\FS_SEA_EventAnalysis_DCMS.sql" />
     <None Include="Resources\img\06-ReportDisk.png" />
     <None Include="Resources\img\001-dcms-db.png" />
     <None Include="Resources\img\02-AllReports.png" />
     <None Include="Resources\img\03-ReportAlerts.png" />
     <None Include="Resources\img\04-ReportSQL.png" />
     <None Include="Resources\img\05-ReportEvent.png" />
-    <None Include="Resources\FS_SRU_PerfHourly.Trial.sql" />
-    <None Include="Resources\FS_SRU_PerfDaily.Trail.sql" />
-    <None Include="Resources\FS_SRU_PerfHourly.sql" />
-    <None Include="Resources\FS_SRU_PerfDaily.sql" />
-    <None Include="Resources\FS_SRU_GetLDInfo.sql" />
-    <None Include="Resources\FS_SRU_GetGroupList.sql" />
-    <None Include="Resources\FS_SRU_ParseText2Table.sql" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Foreshow.Reports.Helper\Foreshow.Reports.Helper.csproj">

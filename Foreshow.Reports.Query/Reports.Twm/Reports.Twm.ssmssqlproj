@@ -19,6 +19,54 @@
     </LogicalFolder>
     <LogicalFolder Name="Queries" Type="0" Sorted="true">
       <Items>
+        <FileNode Name="FS_ACS_DCMS_DelimitedSplit8K.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_DelimitedSplit8K.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_EVENTDESCRIPTION.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_EVENTDESCRIPTION.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_Login.Trial.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_Login.Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_Login.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_Login.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_LoginFail.Trial.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_LoginFail.Trial.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_LoginFail.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_LoginFail.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_DCMS_ParseText2Table.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_DCMS_ParseText2Table.sql</FullPath>
+        </FileNode>
+        <FileNode Name="FS_ACS_Dcms_Admin.sql">
+          <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
+          <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>
+          <AssociatedConnUserName>scomadmin</AssociatedConnUserName>
+          <FullPath>FS_ACS_Dcms_Admin.sql</FullPath>
+        </FileNode>
         <FileNode Name="FS_ACS_DelimitedSplit8K.sql">
           <AssociatedConnectionMoniker>8c91a03d-f9b4-46c0-a305-b5dcc79ff907:10.2.10.26:False:scomadmin</AssociatedConnectionMoniker>
           <AssociatedConnSrvName>10.2.10.26</AssociatedConnSrvName>

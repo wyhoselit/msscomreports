@@ -40,7 +40,7 @@
       <Query>
         <DataSourceName>DataWarehouseMain</DataSourceName>
         <CommandType>StoredProcedure</CommandType>
-        <CommandText>FS_SRU_DiskReport_DCMS</CommandText>
+        <CommandText>FS_SRU_DCMS_DiskReport</CommandText>
         <QueryParameters>
           <QueryParameter Name="@StartDate">
             <Value>=iif(isnothing(Parameters!StartDate.Value),
@@ -100,7 +100,7 @@ Code.ToReportDate(Code.ToDbDate(Code.GetReportEndDate()))
         <DataSourceName>DataWarehouseMain</DataSourceName>
         <CommandText>SELECT   '[ALL]' as Name
 UNION
-select  Name FROM  dbo.FS_SRU_GetComputerList (@UserGroup)     
+select  Name FROM  dbo.FS_SRU_DCMS_GetComputerList (@UserGroup)     
 Order by Name</CommandText>
         <QueryParameters>
           <QueryParameter Name="@UserGroup">
@@ -132,7 +132,7 @@ DisplayName nvarchar(max)
 )
 
 insert into @GroupList
-exec FS_SRU_getGrouplist
+exec FS_SRU_DCMS_getGrouplist
 
 
 select  ManagedEntityRowID,DisplayName from @GroupList

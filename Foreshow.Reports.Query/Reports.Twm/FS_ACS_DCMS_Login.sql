@@ -388,7 +388,8 @@ select
 		WHEN  11 Then 'CachedInteractive' 
 		Else 'Unknown' 
 	 END )
- , Admin = dbo.FS_Twm_Dcms_Admin(EventMachine, default, default)  
+	 
+ , Admin = dbo.FS_ACS_Dcms_Admin(EventMachine, default, default)  
 	 	  From
 (
 select 

@@ -130,7 +130,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///-- Date:		2018/7/4
         ////*
-        ///EXEC 	[dbo].[FS_SEA_EventAnalysis_DCMS]
+        ///EXEC 	[dbo].[FS_SEA_DCMS_EventAnalysis]
         ///		@StartDate = &apos;2018/7/1&apos;
         ///		,@EndDate = &apos;2013/5/27&apos;
         ///		,@UserGroup=&apos;137&apos;
@@ -139,12 +139,12 @@ namespace Foreshow.Reports.Install.Properties {
         ///		 ,@EventLevels = &apos;1&apos;
         ///*/
         ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_EventAnalysis_DCMS&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_DCMS_EventAnalysis&apos;)
         ///	BE [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_EventAnalysis_DCMS {
+        internal static string FS_SEA_DCMS_EventAnalysis {
             get {
-                return ResourceManager.GetString("FS_SEA_EventAnalysis_DCMS", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_EventAnalysis", resourceCulture);
             }
         }
         
@@ -160,7 +160,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///select EventChannelRowId as Id, EventChannelTitle as Title from EventChannel
         ///
-        ///exec dbo.FS_SEA_EVENTS 
+        ///exec dbo.FS_SEA_DCMS_EVENTS 
         ///		@StartDate = &apos;2016/5/10&apos;
         ///		--,@EndDate = &apos;2013/5/27&apos;
         ///		--,@UserGroup=&apos;137&apos;
@@ -168,11 +168,11 @@ namespace Foreshow.Reports.Install.Properties {
         ///		--,@EventIds = &apos;&apos;
         ///		,@EventChannel = &apos;3,4&apos; ;
         ///*/
-        ///IF NOT EXISTS (SELECT * FROM sysobjects W [rest of string was truncated]&quot;;.
+        ///IF NOT EXISTS (SELECT * FROM sysobje [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_EVENTS {
+        internal static string FS_SEA_DCMS_EVENTS {
             get {
-                return ResourceManager.GetString("FS_SEA_EVENTS", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_EVENTS", resourceCulture);
             }
         }
         
@@ -187,7 +187,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Date:		2016/5/25
         ///-- =============================================
         ///
-        ///exec dbo.FS_SEA_EVENTS 
+        ///exec dbo.FS_SEA_DCMS_EVENTS 
         ///		,@StartDate = &apos;2013/5/20&apos;
         ///		,@EndDate = &apos;2013/5/27&apos;
         ///		,@UserGroup=&apos;137&apos;
@@ -195,13 +195,13 @@ namespace Foreshow.Reports.Install.Properties {
         ///		,@EventIds = &apos;&apos;
         ///		,@EventChannel = &apos;3,4&apos; ; ;
         ///*/
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_EVENTS&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_DCMS_EVENTS&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE d [rest of string was truncated]&quot;;.
+        ///		EXECUTE (&apos;CREATE P [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_EVENTS_Trial {
+        internal static string FS_SEA_DCMS_EVENTS_Trial {
             get {
-                return ResourceManager.GetString("FS_SEA_EVENTS_Trial", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_EVENTS_Trial", resourceCulture);
             }
         }
         
@@ -215,7 +215,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
         ///exec FS_SEA_GetGroupList
-        ///SELECT * FROM [FS_SEA_GetComputerList] (
+        ///SELECT * FROM [FS_SEA_DCMS_GetComputerList] (
         ///		--&apos;137&apos;
         ///		&apos;4970,4972&apos; 
         ///		-- &apos;521&apos;
@@ -223,18 +223,16 @@ namespace Foreshow.Reports.Install.Properties {
         ///*/
         ///-- Date:		2014/7/3
         ///-- =============================================
-        ///IF OBJECT_ID ( N&apos;dbo.FS_SEA_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
-        ///    DROP Function dbo.FS_SEA_GetComputerList;
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SEA_DCMS_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SEA_DCMS_GetComputerList;
         ///GO
         ///
         ///
-        ///CREATE FUNCTION dbo.FS_SEA_GetComputerList
-        ///	(
-        ///	@UserGroup n [rest of string was truncated]&quot;;.
+        ///CREATE FUNCTION dbo.FS_SEA_DCMS_GetComputerLis [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_GetComputerList {
+        internal static string FS_SEA_DCMS_GetComputerList {
             get {
-                return ResourceManager.GetString("FS_SEA_GetComputerList", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_GetComputerList", resourceCulture);
             }
         }
         
@@ -247,40 +245,38 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
-        ///exec FS_SEA_GetGroupList
+        ///exec FS_SEA_DCMS_GetGroupList
         ///*/
         ///-- Date:		2010/12/15
         ///-- =============================================
         ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_GetGroupList&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SEA_DCMS_GetGroupList&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_GetGroupList] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SEA_DCMS_GetGroupList] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
-        ///ALTER PROCEDURE dbo.FS_SEA_GetGroupList
+        ///ALTER PROCEDURE dbo.FS_SEA_DCMS_GetGroupList
         ///WITH ENCRYPTION 
         ///AS
-        ///BEGIN
-        ///
-        ///  DECLARE @E [rest of string was truncated]&quot;;.
+        ///B [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_GetGroupList {
+        internal static string FS_SEA_DCMS_GetGroupList {
             get {
-                return ResourceManager.GetString("FS_SEA_GetGroupList", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_GetGroupList", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_SEA_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
-        ///    DROP Function dbo.FS_SEA_ParseText2Table;
+        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_SEA_DCMS_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SEA_DCMS_ParseText2Table;
         ///GO
         ///
         ///SET QUOTED_IDENTIFIER OFF 
         ///GO
         ///SET ANSI_NULLS OFF 
         ///GO
-        ///create   function dbo.FS_SEA_ParseText2Table 
+        ///create   function dbo.FS_SEA_DCMS_ParseText2Table 
         /// (
         /// @p_SourceText  varchar(8000)
         /// ,@p_Delimeter varchar(100) = &apos;,&apos; --default to comma delimited.
@@ -295,11 +291,11 @@ namespace Foreshow.Reports.Install.Properties {
         /// )
         ///AS
         ////*
-        ///************************************ [rest of string was truncated]&quot;;.
+        ///********************* [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SEA_ParseText2Table {
+        internal static string FS_SEA_DCMS_ParseText2Table {
             get {
-                return ResourceManager.GetString("FS_SEA_ParseText2Table", resourceCulture);
+                return ResourceManager.GetString("FS_SEA_DCMS_ParseText2Table", resourceCulture);
             }
         }
         
@@ -314,7 +310,7 @@ namespace Foreshow.Reports.Install.Properties {
         ////*
         ///declare @from datetime
         ///set @from  = dateadd(m,-1,getdate()) 
-        ///EXEC 	[dbo].[FS_SRU_DiskReport_DCMS]
+        ///EXEC 	[dbo].[FS_SRU_DCMS_DiskReport]
         ///		@SLAOnly =&apos;false&apos;
         ///		,@StartDate = @from  -- &apos;2018/1/1&apos;
         ///		,@EndDate = &apos;2016/12/25&apos;
@@ -326,9 +322,9 @@ namespace Foreshow.Reports.Install.Properties {
         ///*/
         ///-- ============= [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_DiskReport_Dcms {
+        internal static string FS_SRU_DCMS_DiskReport {
             get {
-                return ResourceManager.GetString("FS_SRU_DiskReport_Dcms", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_DiskReport", resourceCulture);
             }
         }
         
@@ -341,8 +337,8 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
-        ///exec FS_SRU_GetGroupList
-        ///SELECT * FROM [FS_SRU_GetComputerList] (
+        ///exec FS_SRU_DCMS_GetGroupList
+        ///SELECT * FROM [FS_SRU_DCMS_GetComputerList] (
         ///		--&apos;137&apos;
         ///		&apos;4970,4972&apos; 
         ///		-- &apos;521&apos;
@@ -350,18 +346,16 @@ namespace Foreshow.Reports.Install.Properties {
         ///*/
         ///-- Date:		2014/7/3
         ///-- =============================================
-        ///IF OBJECT_ID ( N&apos;dbo.FS_SRU_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
-        ///    DROP Function dbo.FS_SRU_GetComputerList;
+        ///IF OBJECT_ID ( N&apos;dbo.FS_SRU_DCMS_GetComputerList&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SRU_DCMS_GetComputerList;
         ///GO
         ///
         ///
-        ///CREATE FUNCTION dbo.FS_SRU_GetComputerList
-        ///	(
-        ///	@UserGroup n [rest of string was truncated]&quot;;.
+        ///CREATE FUNCTION dbo.FS_SRU_DCMS_GetComput [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_GetComputerList {
+        internal static string FS_SRU_DCMS_GetComputerList {
             get {
-                return ResourceManager.GetString("FS_SRU_GetComputerList", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_GetComputerList", resourceCulture);
             }
         }
         
@@ -374,26 +368,24 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- =============================================
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
-        ///exec FS_SRU_GetGroupList
+        ///exec FS_SRU_DCMS_GetGroupList
         ///*/
         ///-- Date:		2014/7/3
         ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_GetGroupList&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_DCMS_GetGroupList&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetGroupList] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_DCMS_GetGroupList] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
-        ///ALTER PROCEDURE dbo.FS_SRU_GetGroupList
+        ///ALTER PROCEDURE dbo.FS_SRU_DCMS_GetGroupList
         ///WITH ENCRYPTION 
         ///AS
-        ///BEGIN
-        ///
-        ///  DECLARE @Error [rest of string was truncated]&quot;;.
+        ///BEGIN [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_GetGroupList {
+        internal static string FS_SRU_DCMS_GetGroupList {
             get {
-                return ResourceManager.GetString("FS_SRU_GetGroupList", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_GetGroupList", resourceCulture);
             }
         }
         
@@ -407,38 +399,37 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ////*
         ///
-        ///dbo.[FS_SRU_GetLDInfo]
+        ///dbo.[FS_SRU_DCMS_GetLDInfo]
         ///
         ///*/
         ///-- Date:		2012/03/01
         ///-- =============================================
         ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_GetLDInfo&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_DCMS_GetLDInfo&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_GetLDInfo] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_DCMS_GetLDInfo] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
-        ///ALTER PROCEDURE dbo.FS_SRU_GetLDInfo
-        ///    @TopHostId nvarchar(max) = NULL,
-        ///	@Path nvarc [rest of string was truncated]&quot;;.
+        ///ALTER PROCEDURE dbo.FS_SRU_DCMS_GetLDInfo
+        ///    @TopHostId nvarchar(max) = [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_GetLDInfo {
+        internal static string FS_SRU_DCMS_GetLDInfo {
             get {
-                return ResourceManager.GetString("FS_SRU_GetLDInfo", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_GetLDInfo", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_SRU_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
-        ///    DROP Function dbo.FS_SRU_ParseText2Table;
+        ///   Looks up a localized string similar to IF OBJECT_ID ( N&apos;dbo.FS_SRU_DCMS_ParseText2Table&apos;, N&apos;TF&apos; ) IS NOT NULL 
+        ///    DROP Function dbo.FS_SRU_DCMS_ParseText2Table;
         ///GO
         ///
         ///SET QUOTED_IDENTIFIER OFF 
         ///GO
         ///SET ANSI_NULLS OFF 
         ///GO
-        ///create   function dbo.FS_SRU_ParseText2Table 
+        ///create   function dbo.FS_SRU_DCMS_ParseText2Table 
         /// (
         /// @p_SourceText  varchar(8000)
         /// ,@p_Delimeter varchar(100) = &apos;,&apos; --default to comma delimited.
@@ -453,11 +444,11 @@ namespace Foreshow.Reports.Install.Properties {
         /// )
         ///AS
         ////*
-        ///************************************ [rest of string was truncated]&quot;;.
+        ///********************* [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_ParseText2Table {
+        internal static string FS_SRU_DCMS_ParseText2Table {
             get {
-                return ResourceManager.GetString("FS_SRU_ParseText2Table", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_ParseText2Table", resourceCulture);
             }
         }
         
@@ -471,7 +462,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///-- Date:		2014/7/3
         ////*
-        ///exec FS_SRU_PerfDaily
+        ///exec FS_SRU_DCMS_PerfDaily
         ///		@StartDate = &apos;2013/5/20&apos;
         ///		,@EndDate = &apos;2013/5/27&apos;
         ///		,@UserGroup=&apos;137&apos;
@@ -481,11 +472,11 @@ namespace Foreshow.Reports.Install.Properties {
         ///
         ///*/
         ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P [rest of string was truncated]&quot;;.
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_PerfDaily {
+        internal static string FS_SRU_DCMS_PerfDaily {
             get {
-                return ResourceManager.GetString("FS_SRU_PerfDaily", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_PerfDaily", resourceCulture);
             }
         }
         
@@ -499,22 +490,21 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Author:		&lt;Foreshow,Slowhand&gt;
         ///-- Date:		2014/9/24
         ///-- =============================================
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfDaily&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_DCMS_PerfDaily&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfDaily] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_DCMS_PerfDaily] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
         ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfDaily
+        /// PROCEDURE dbo.FS_SRU_DCMS_PerfDaily
         ///	@StartDate datetime,
         ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Null,
-        ///	 [rest of string was truncated]&quot;;.
+        ///	@UserGroup nvarchar( [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_PerfDaily_Trail {
+        internal static string FS_SRU_DCMS_PerfDaily_Trail {
             get {
-                return ResourceManager.GetString("FS_SRU_PerfDaily_Trail", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_PerfDaily_Trail", resourceCulture);
             }
         }
         
@@ -533,21 +523,21 @@ namespace Foreshow.Reports.Install.Properties {
         ///
         ///-- =============================================
         ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfHourly&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_DCMS_PerfHourly&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfHourly] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_DCMS_PerfHourly] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
         ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfHourly
+        /// PROCEDURE dbo.FS_SRU_DCMS_PerfHourly
         ///	@StartDate datetime,
         ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar [rest of string was truncated]&quot;;.
+        ///	@Use [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_PerfHourly {
+        internal static string FS_SRU_DCMS_PerfHourly {
             get {
-                return ResourceManager.GetString("FS_SRU_PerfHourly", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_PerfHourly", resourceCulture);
             }
         }
         
@@ -562,21 +552,21 @@ namespace Foreshow.Reports.Install.Properties {
         ///-- Date:		2014/9/24
         ///-- =============================================
         ///
-        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_PerfHourly&apos;)
+        ///IF NOT EXISTS (SELECT * FROM sysobjects WHERE type = &apos;P&apos; AND name = &apos;FS_SRU_DCMS_PerfHourly&apos;)
         ///	BEGIN
-        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_PerfHourly] AS RETURN 1&apos;)
+        ///		EXECUTE (&apos;CREATE PROCEDURE dbo.[FS_SRU_DCMS_PerfHourly] AS RETURN 1&apos;)
         ///	END
         ///GO
         ///
         ///ALTER
-        /// PROCEDURE dbo.FS_SRU_PerfHourly
+        /// PROCEDURE dbo.FS_SRU_DCMS_PerfHourly
         ///	@StartDate datetime,
         ///	@EndDate datetime = NULL,
-        ///	@UserGroup nvarchar(max) = Nul [rest of string was truncated]&quot;;.
+        ///	@UserGroup nvar [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_SRU_PerfHourly_Trial {
+        internal static string FS_SRU_DCMS_PerfHourly_Trial {
             get {
-                return ResourceManager.GetString("FS_SRU_PerfHourly_Trial", resourceCulture);
+                return ResourceManager.GetString("FS_SRU_DCMS_PerfHourly_Trial", resourceCulture);
             }
         }
         
@@ -587,21 +577,23 @@ namespace Foreshow.Reports.Install.Properties {
         ////*
         ///select * from fs_dcmsContacts;
         ///
-        ///	select Admin = dbo.FS_Twm_DcmsAdmin(&apos;FSRD-SQL2016.FSRD.Foreshow&apos; ,&apos;FSRD-SQL2016.FSRD.Foreshow&apos;,&apos;SQL Server 2016 Event Log Collection Target&apos;);
-        ///	select Admin =  dbo.FS_Twm_DcmsAdmin(&apos;FSHCVPN&apos; ,default,default);
-        ///	select  Admin = dbo.FS_Twm_DcmsAdmin(&apos;FSHCVPN&apos; ,&apos;OperationsManagerTPGCN&apos;,default);
-        ///	select  Admin = dbo.FS_Twm_DcmsAdmin(&apos;FSRD-SQL2016.FSRD.Foreshow;MSSQLSERVER&apos; ,&apos;Operations [rest of string was truncated]&quot;;.
+        ///	select Admin = dbo.FS_Twm_Dcms_Admin(&apos;FSRD-SQL2016.FSRD.Foreshow&apos; ,&apos;FSRD-SQL2016.FSRD.Foreshow&apos;,&apos;SQL Server 2016 Event Log Collection Target&apos;);
+        ///	select Admin =  dbo.FS_Twm_Dcms_Admin(&apos;FSHCVPN&apos; ,default,default);
+        ///	select  Admin = dbo.FS_Twm_Dcms_Admin(&apos;FSHCVPN&apos; ,&apos;OperationsManagerTPGCN&apos;,default);
+        ///	select  Admin = dbo.FS_Twm_Dcms_Admin(&apos;FSRD-SQL2016.FSRD.Foreshow;MSSQLSERVER&apos; ,&apos;Operat [rest of string was truncated]&quot;;.
         /// </summary>
-        internal static string FS_Twm_DcmsAdmin {
+        internal static string FS_Twm_Dcms_Admin {
             get {
-                return ResourceManager.GetString("FS_Twm_DcmsAdmin", resourceCulture);
+                return ResourceManager.GetString("FS_Twm_Dcms_Admin", resourceCulture);
             }
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to USE [OperationsManagerDW]
+        ///   Looks up a localized string similar to 
+        ///SET ANSI_NULLS ON
         ///GO
-        ///
+        ///SET QUOTED_IDENTIFIER ON
+        ///GO
         ////*
         ///exec Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS 
         ///	@LanguageCode=N&apos;CHT&apos;
@@ -612,7 +604,7 @@ namespace Foreshow.Reports.Install.Properties {
         ///	,@ObjectList=N&apos;&lt;Data&gt;&lt;Objects&gt;&lt;Object Use=&quot;Containment&quot;&gt;287&lt;/Object&gt;&lt;/Objects&gt;&lt;/Data&gt;&apos;
         ///	,@SiteName=NULL
         ///
-        ///exec Microsoft_SystemCenter_DataWa [rest of string was truncated]&quot;;.
+        ///exec Microso [rest of string was truncated]&quot;;.
         /// </summary>
         internal static string Microsoft_SystemCenter_DataWarehouse_Report_Library_AlertReportDataGet_DCMS {
             get {

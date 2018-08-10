@@ -144,7 +144,7 @@ SELECT
     ISNULL(vDisplayString.Name,vManagedEntityType.ManagedEntityTypeDefaultName)AS DisplayName,
 	vManagementGroup.ManagementGroupDefaultName,vManagementGroup.ManagementGroupGuid,
 	vManagedEntityTypeImage.Image
-	,Admin = dbo.FS_Twm_DcmsAdmin(vManagedEntity.Path, vManagedEntity.ManagedEntityDefaultName, vDisplayString.Name)
+	,Admin = dbo.FS_Twm_Dcms_Admin(vManagedEntity.Path, vManagedEntity.ManagedEntityDefaultName, vDisplayString.Name)
 FROM
 	#TempAlert AS TempAlert INNER JOIN
     vManagedEntity ON TempAlert.ManagedEntityRowId = vManagedEntity.ManagedEntityRowId INNER JOIN 
